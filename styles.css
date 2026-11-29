@@ -176,10 +176,10 @@ ul.ruled.no li::before { content: "✕"; color: var(--accent); }
 .gallery.n1 { grid-template-columns: 1fr; }
 .gallery.n2 { grid-template-columns: 1fr 1fr; }
 .gallery .figure img { aspect-ratio: auto; height: 380px; }
-/* three photos: two side by side, the last one full width and uncropped (group photo) */
-.gallery.n3 { grid-template-columns: 1fr 1fr; }
-.gallery.n3 .figure:last-child { grid-column: 1 / -1; }
-.gallery.n3 .figure:last-child img { height: auto; }
+/* three photos: one row, same height, every photo shown in full (no cropping) */
+.gallery.n3 { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.gallery.n3 .figure img { height: 340px; width: auto; max-width: 100%; object-fit: contain; }
+.gallery.n3 .figure figcaption { width: 0; min-width: 100%; }
 .essay { font-family: var(--serif); font-size: 1.3rem; line-height: 1.55; max-width: 34em; color: var(--ink); }
 section.tight { padding-top: 0; }
 
@@ -227,6 +227,7 @@ footer .social { margin-top: 8px; }
 .formkit-spinner { display: none; }
 
 @media (max-width: 960px) {
+  .gallery.n3 .figure img { height: 240px; }
   .about-grid { grid-template-columns: 1fr 1fr; }
   .about-grid .facts { grid-column: 1 / -1; }
   .cols-ruled { grid-template-columns: 1fr 1fr; row-gap: 28px; }
@@ -254,13 +255,15 @@ footer .social { margin-top: 8px; }
   .gallery .figure:first-child { grid-column: 1 / -1; }
   .gallery .figure img { height: 260px; }
   .gallery.n3 .figure:first-child { grid-column: auto; }
-  .gallery.n3 .figure:last-child img { height: auto; }
+  .gallery.n3 .figure img { height: 240px; }
   .post-list li.has-thumb { grid-template-columns: 1fr; gap: 14px; }
   .post-list li.has-thumb .thumb { order: -1; }
   .sec-h { flex-wrap: wrap; }
 }
 @media (max-width: 480px) {
-  .gallery, .gallery.n2, .gallery.n3 { grid-template-columns: 1fr; }
+  .gallery, .gallery.n2 { grid-template-columns: 1fr; }
+  .gallery.n3 { gap: 12px; }
+  .gallery.n3 .figure img { height: 190px; }
   .actions .btn { width: 100%; text-align: center; }
 }
 .approach .essay { margin-bottom: 40px; }
