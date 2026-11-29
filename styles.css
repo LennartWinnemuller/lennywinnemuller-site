@@ -241,7 +241,7 @@ footer .social { margin-top: 8px; }
   .mast-top { justify-content: center; }
   nav.menu { gap: 2px 18px; }
   .opening-grid, .program-grid, .about-grid, .about-grid.two, .about-head, .two-text { grid-template-columns: 1fr; gap: 32px; }
-  .opening .figure.tall img { aspect-ratio: 4 / 3; }
+  .opening .figure.tall img { aspect-ratio: auto; height: auto; }
   .about-grid .portrait, .about-head .portrait { max-width: 360px; }
   .front { grid-template-columns: 1fr; }
   .front article { padding: 0 0 22px; margin-bottom: 22px; border-left: 0; border-bottom: 1px solid var(--hair); }
