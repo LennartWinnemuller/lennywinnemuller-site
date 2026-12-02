@@ -119,6 +119,15 @@ def figure(src, caption, cls='figure', alt=None, eager=False):
     return f'<figure class="{cls}"><img src="{e(src)}" alt="{e(alt or caption or "Lenny Winnemuller")}"{load}>{cap}</figure>'
 
 
+def analytics():
+    """Cloudflare Web Analytics: cookieless visitor stats. Only added once a token is set in Site settings."""
+    token = str(S.get('analytics_token') or '').strip()
+    if not token:
+        return ''
+    beacon = html.escape(json.dumps({"token": token}))
+    return f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{beacon}'></script>\n"
+
+
 def page(path, title, desc, body, active=None, graph=None, announce=True, og_type='website', image=None):
     head_ld = ''
     if graph:
@@ -153,7 +162,7 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{og_image}">
-{head_ld}</head>
+{head_ld}{analytics()}</head>
 <body>
 {ann}<header class="mast">
   <div class="wrap">

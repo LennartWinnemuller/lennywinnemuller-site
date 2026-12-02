@@ -49,6 +49,7 @@ collections:
           - { label: "Banner link (web address)", name: announce_url, widget: string, required: false, hint: "Leave empty to link to your intro call." }
           - { label: "Footer line under your name", name: footer_tagline, widget: string }
           - { label: "Email address", name: email, widget: string }
+          - { label: "Cloudflare Web Analytics token (visitor stats)", name: analytics_token, widget: string, required: false, hint: "Paste the token from Cloudflare > Web Analytics. Leave empty to turn visitor stats off." }
           - { label: "Instagram link", name: instagram, widget: string, required: false }
           - { label: "X (Twitter) link", name: x, widget: string, required: false }
           - { label: "LinkedIn link", name: linkedin, widget: string, required: false }
