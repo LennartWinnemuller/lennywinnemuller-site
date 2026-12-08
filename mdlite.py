@@ -32,7 +32,12 @@ def parse_front_matter(text):
     return data, body
 
 
+ESC = {'*': '\x01', '_': '\x02', '[': '\x03', ']': '\x04'}
+
+
 def _inline(t):
+    # A backslash before * _ [ ] shows the character itself instead of formatting.
+    t = re.sub(r'\\([*_\[\]])', lambda m: ESC[m.group(1)], t)
     t = html.escape(t, quote=False)
     t = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)', r'<img src="\2" alt="\1">', t)
     t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', r'<a href="\2">\1</a>', t)
@@ -40,7 +45,18 @@ def _inline(t):
     t = re.sub(r'__(.+?)__', r'<strong>\1</strong>', t)
     t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', t)
     t = re.sub(r'(?<![\w_])_(?!\s)(.+?)(?<!\s)_(?![\w_])', r'<em>\1</em>', t)
+    for ch, mark in ESC.items():
+        t = t.replace(mark, ch)
     return t
+
+
+YOUTUBE = re.compile(r'^<?https?://(?:www\.|m\.)?(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})\S*?>?$')
+
+
+def video(video_id):
+    return (f'<figure class="figure video"><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/{video_id}" '
+            'title="YouTube video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" '
+            'allowfullscreen></iframe></div></figure>')
 
 
 def markdown(text):
@@ -73,7 +89,12 @@ def markdown(text):
         h = re.match(r'^(#{1,6})\s+(.*)$', s)
         ul = re.match(r'^[-*+]\s+(.*)$', s)
         ol = re.match(r'^(\d+)[.)]\s+(.*)$', s)
-        if h:
+        yt = YOUTUBE.match(s)
+        if yt and not para:
+            # A YouTube link on a line of its own becomes an embedded video.
+            flush()
+            out.append(video(yt.group(1)))
+        elif h:
             flush()
             n = len(h.group(1))
             out.append(f'<h{n}>{_inline(h.group(2).strip())}</h{n}>')
