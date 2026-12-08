@@ -1,7 +1,6 @@
 ---
 title: 600 metres between a Yes and a No
 date: 2026-12-08
-series: Road to 10k
 url: 600-metres-between-a-yes-and-a-no
 description: Israel struck six gunmen near the Syrian border with a helicopter
   missile. Whether that counts as a strike on Syria comes down to 600 metres,

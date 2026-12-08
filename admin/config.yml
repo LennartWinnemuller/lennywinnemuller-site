@@ -29,7 +29,6 @@ collections:
     fields:
       - { label: Title, name: title, widget: string }
       - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
-      - { label: "Series (optional, e.g. Road to 10k)", name: series, widget: string, required: false, hint: "Shown above the title. Leave empty if the post is not part of a series." }
       - { label: "Short URL (optional, e.g. france-bond-yields)", name: url, widget: string, required: false, hint: "The web address becomes lennywinnemuller.com/updates/<this>/. Leave empty to use the long default. Changing it later keeps the old address working." }
       - { label: "Short summary (shown in the list and in Google)", name: description, widget: text }
       - { label: "Picture for the list and social media (optional)", name: image, widget: image, required: false, choose_url: true, hint: "Leave empty to use the first image in the text." }

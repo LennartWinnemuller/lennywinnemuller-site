@@ -213,7 +213,6 @@ def load_posts():
             'date_label': d.strftime('%A ') + str(d.day) + d.strftime(' %B %Y'),
             'week': f'Week {week}, {year}',
             'title': str(m['title']).strip(),
-            'series': str(m.get('series') or '').strip(),
             'description': str(m.get('description', '')).strip(),
             'body': markdown(body),
             'cover': str(m.get('image') or '').strip(),
@@ -542,7 +541,7 @@ def build_post(p):
   <article class="post">
     <header class="post-head">
       <div class="wrap prose">
-        <p class="kicker"><a href="/updates/">Market updates</a> · {e(p['series']) + ' · ' if p['series'] else ''}{p['week']}</p>
+        <p class="kicker"><a href="/updates/">Market updates</a> · {p['week']}</p>
         <h1>{e(p['title'])}</h1>
         <p class="deck">{e(p['description'])}</p>
         <p class="byline">By <a href="/about/">Lenny Winnemuller</a> · <time datetime="{p['date']}">{p['date_label']}</time></p>
