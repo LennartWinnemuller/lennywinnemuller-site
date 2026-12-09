@@ -90,7 +90,11 @@ def markdown(text):
         ul = re.match(r'^[-*+]\s+(.*)$', s)
         ol = re.match(r'^(\d+)[.)]\s+(.*)$', s)
         yt = YOUTUBE.match(s)
-        if yt and not para:
+        if re.match(r'^(-{3,}|\*{3,}|_{3,})$', s):
+            # A line of three or more dashes is a divider.
+            flush()
+            out.append('<hr>')
+        elif yt and not para:
             # A YouTube link on a line of its own becomes an embedded video.
             flush()
             out.append(video(yt.group(1)))
