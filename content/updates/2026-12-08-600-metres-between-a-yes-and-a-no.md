@@ -95,3 +95,28 @@ That puts me against some strong players. A big trader called Raskell holds No, 
 Going against people like that is tricky. They might know something I don't, or simply weigh the geolocation more heavily than I do.
 
 But I'm a contrarian by nature, and I have no problem being on the other side of them.
+
+---
+
+## Update, December 9, 2026
+
+A crucial skill when predicting and anticipating volatility: updating fast and correctly on new information.
+
+A few hours after my post, the [Times of Israel published an article](https://www.timesofisrael.com/israels-spin-on-a-deadly-border-clash-cant-mask-questions-over-its-syria-policy/) that confirmed my analysis.
+
+TOI reports the same location as the geopolitical blogger:
+
+- Times of Israel: the gunmen were killed "some 600 meters inside Israeli territory."
+
+The IDF and Defence Minister Katz claim the incident happened in land Israel controls and secures but doesn't claim:
+
+- IDF: killed "in the buffer zone in southern Syria."
+- Defence Minister Katz: "the security zone in southern Syria."
+
+For my thesis, this makes a Yes resolution more ambiguous. The rules say:
+
+> "If conflicting reports remain, the incident will be adjudicated based on the totality of information," and "no single statement... will govern where it is contradicted by the totality of information."
+
+The TOI article, combined with the rule on conflicting reports, changes the probabilities. My new estimate: 35% Yes.
+
+Since my analysis, the bids for Yes in the order book stepped up, and the market priced Yes at 48%. After this news I sold my position with a 28% gain, because the price was now above my estimated fair value.
