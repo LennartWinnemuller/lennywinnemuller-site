@@ -15,7 +15,7 @@ In early December, Yes jumped to 87% after Israel killed six gunmen near the Syr
 
 ![](/images/600-metres-chart.jpg)
 
-## Step 1: Read the rules
+## Reading the rules
 
 Lessons learned in the past. Rules are the contract.
 
@@ -29,7 +29,7 @@ The sources. Official information from the governments and militaries of Israel 
 
 ![](/images/600-metres-rules-2.jpg)
 
-## Step 2: Missile or gun?
+## Missile or gun?
 
 On December 4, an IDF helicopter took out six armed men near Wadi al-Raqqad, in the Yarmouk basin.
 
@@ -40,7 +40,7 @@ The IDF released the footage, and it is clear: a missile leaves the helicopter. 
 https://www.youtube.com/watch?v=jWEXKPy1ouE
 *Watch the footage: [youtube.com/watch?v=jWEXKPy1ouE](https://www.youtube.com/watch?v=jWEXKPy1ouE)*
 
-## Step 3: Whose territory?
+## Whose territory?
 
 The second big question: where did it happen? On Syrian or Israeli territory? Here there's a big grey area.
 
@@ -49,7 +49,7 @@ The second big question: where did it happen? On Syrian or Israeli territory? He
 
 So the question isn't "did Israel strike?" It's "on which side of a line, and who says so?"
 
-## Step 4: The officials vs. the blogger
+## The officials vs. the blogger
 
 Israel's defence minister Israel Katz says the strike happened *"in the security zone in southern Syria"*: the area Israel controls but doesn't claim, east of the Purple Line. That would be a Yes. The IDF only says the cell *approached* the security zone, without saying from which side. That's ambiguous. Syria's state news agency SANA speaks of an *"area occupied by Israel."* But Ben Tzion Macales, an analyst on X who geolocated the IDF footage, matched the IDF's own video to a spot about 600 metres west of the Purple Line, near the Israeli border fence, some 3 km from the village of Nov. That is the Golan, claimed by both Israel and Syria: a No. He gives two reasons why Katz and the IDF don't say so. Political: Katz uses the incident to justify the security zone in Syria, and gunmen reaching Israel's fence would show the zone didn't stop them. Image: admitting a 600-metre infiltration into Israeli-held territory looks like a border failure.
 
@@ -79,7 +79,7 @@ Israel's defence minister Israel Katz says the strike happened *"in the security
 
 *Read the thread: [x.com/BenTzionMacales/status/2129303654549033051](https://x.com/BenTzionMacales/status/2129303654549033051)*
 
-## Step 5: Put a weight on it
+## Putting a number on it
 
 Two things are true at the same time.
 
