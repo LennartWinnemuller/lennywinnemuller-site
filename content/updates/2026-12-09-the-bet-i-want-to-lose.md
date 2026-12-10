@@ -56,6 +56,12 @@ Source: [Obozrevatel, Dec 2](https://www.obozrevatel.com/ukr/section-politics-ne
 
 There is very little time left until the deadline of December 15, 2026. The negotiations aren't fully settled. The prisoners have to be moved. It's winter. And there's little goodwill between Russia and Ukraine right now. Combine that with the base rate and the fact that the names may not even be agreed on yet, and it all looks difficult.
 
+## The other side of the story
+
+Kyiv is more optimistic. On December 9, Kyrylo Budanov, head of the Office of the President, said Ukraine expects the exchange "at the end of the week", and earlier he named December 14 as the target. He also said there is contact with Russia almost every day. Moscow has not confirmed any date. Kyiv's optimism is probably the reason the market still prices a Yes at around 14%.
+
+Source: [RBC-Ukraine, Dec 9](https://newsukraine.rbc.ua/news/ukraine-expects-prisoner-swap-with-russia-1796819874.html)
+
 ## Assigning probabilities
 
 The scenario that would beat me is a surprise 1,000+ swap this weekend, pushed through by the Americans. Possible, but unlikely.
