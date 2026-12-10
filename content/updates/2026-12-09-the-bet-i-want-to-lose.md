@@ -3,7 +3,7 @@ title: The bet I want to lose
 date: 2026-12-09
 url: the-bet-i-want-to-lose
 description: A 1,000+ prisoner swap between Russia and Ukraine was agreed four weeks ago. I'm betting it won't happen by December 15, and I hope I'm wrong.
-image: /images/prison-wall-watchtower.jpg
+image: /images/ukraine-russia-flags.jpg
 ---
 ## Why I'm betting against a good outcome
 
@@ -63,6 +63,10 @@ Kyiv is more optimistic. On December 9, Kyrylo Budanov, head of the Office of th
 Source: [RBC-Ukraine, Dec 9](https://newsukraine.rbc.ua/news/ukraine-expects-prisoner-swap-with-russia-1796819874.html)
 
 Source: [Suspilne, Dec 7](https://suspilne.media/1462033-budanov-spodivaetsa-na-obmin-polonenimi-do-kinca-tizna-i-rozrahovue-na-novu-zustric-sodo-zaversenna-vijni/)
+
+And even if Budanov is right about the date, the number is the problem. In November he himself described the swap as "a thousand, in batches of a few hundred, several stages." A first exchange on December 14 is possible, but moving 1,000 people across the line in a single day has not happened in this war's recent swaps. The more likely outcome is a first batch of a few hundred, which would be good news for those families but still a No for this market.
+
+Source: [RBC-Ukraine, Nov 25](https://www.rbc.ua/rus/news/velikiy-obmin-polonenimi-ukrayini-ta-rf-bude-1795618930.html)
 
 ## Assigning probabilities
 
