@@ -1,12 +1,12 @@
 {
-  "hero_eyebrow": "Teacher · Amsterdam",
-  "hero_title": "I teach how to *think* about markets",
-  "hero_text": "Long-term investing, thinking in probabilities, and how geopolitics and psychology move markets. I teach it in classes, in my writing and one-on-one. Education only, no investment advice.",
+  "hero_eyebrow": "Investing, finance and geopolitics · Amsterdam",
+  "hero_title": "Make better *investment* decisions",
+  "hero_text": "I'm a specialist in investing, finance and geopolitics. I teach how to trade volatility, how to think in probabilities and how to make better investment decisions, in classes, in my writing and one-on-one. Education only, no investment advice.",
   "hero_button": "What I teach",
   "hero_button_call": "Mentorship",
   "updates_title": "Latest writing",
   "about_button": "More about me",
-  "about_title": "I teach how markets, probability and psychology fit together",
+  "about_title": "Investing, finance and geopolitics, seen through probability",
   "updates_button": "All market updates",
   "program_cards": [
     {
@@ -35,10 +35,10 @@
   "program_intro": "Six months of weekly 1:1 coaching. You develop and defend your own investment theses, and run a $100,000 paper portfolio from week one.",
   "photo": "/images/lt.jpg",
   "updates_eyebrow": "Market updates",
-  "seo_title": "Lennart Winnemuller | Investing, probability and markets",
+  "seo_title": "Lennart Winnemuller | Investing, finance and geopolitics",
   "about_eyebrow": "About me",
   "updates_intro": "Weekly updates on what moved the markets and what it means for long-term investors",
-  "seo_description": "Lennart Winnemuller teaches long-term investing, thinking in probabilities and how geopolitics and psychology move markets. Education only, no investment advice.",
+  "seo_description": "Lennart Winnemuller is a specialist in investing, finance and geopolitics. He teaches trading volatility, thinking in probabilities and better investment decisions.",
   "program_title": "The Skill of Long-Term Investing",
   "about_text": "I'm Lennart Winnemuller, based in Amsterdam. I started my career as a professional trader at an Amsterdam-based proprietary trading firm and later moved on to Peak Capital Trading. Today I invest independently for the long term and teach long-term investing in a Canadian trader education program. I graduated with honours in Psychology from the University of Amsterdam, specialising in emotion, performance and group behaviour.\n\nI'm strongly grounded in probabilistic thinking, market behaviour and psychology. My philosophy: think rationally, form well-founded views about the future, and keep updating them as the evidence changes.",
   "hero_photo": "/images/lenny-teaching.jpg",
@@ -62,28 +62,24 @@
   "program_photo": "/images/live-class.jpg",
   "program_caption": "Six months of weekly 1:1 coaching, with a $100,000 paper portfolio from week one.",
   "teach_eyebrow": "What I teach",
-  "teach_title": "Different subjects, one way of thinking",
+  "teach_title": "Better decisions in uncertain markets",
   "teach_intro": "Think rationally, put numbers on uncertainty, and keep updating as the evidence changes.",
   "teach_topics": [
     {
-      "title": "Long-term investing",
-      "text": "Understanding businesses, valuing them and building a disciplined, personal investing process."
+      "title": "Trading volatility",
+      "text": "How to read volatile markets: what drives big price swings, how to manage risk, and how to stay calm when prices move fast."
     },
     {
       "title": "Thinking in probabilities",
-      "text": "Turning uncertain situations into numbers, weighing the evidence and updating when the facts change."
+      "text": "Turning uncertain situations into numbers, weighing the evidence and updating when the facts change. I put a probability on my own forecasts and review them in public."
     },
     {
-      "title": "Markets and geopolitics",
-      "text": "How wars, elections and policy reach prices, bond yields and your own wallet."
+      "title": "Better investment decisions",
+      "text": "Understanding businesses, valuing them and building a disciplined, personal process for the long term."
     },
     {
-      "title": "Market psychology",
-      "text": "How people decide under pressure, and why crowds make markets overshoot in both directions."
-    },
-    {
-      "title": "Forecasting in public",
-      "text": "Putting a probability on my own forecasts and reviewing them openly, misses included."
+      "title": "Geopolitics and markets",
+      "text": "How wars, elections and policy reach prices, bond yields and your own wallet, and the psychology behind how markets react."
     }
   ]
 }
