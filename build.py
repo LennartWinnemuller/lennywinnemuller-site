@@ -406,7 +406,7 @@ def build_updates():
   </section>
   {cta_band()}
 '''
-    blog = {"@type": "Blog", "@id": SITE + "/updates/#blog", "name": "Weekly Market Updates by Lennart Winnemuller", "url": SITE + "/updates/", "author": {"@id": PERSON_ID}, "inLanguage": "en"}
+    blog = {"@type": "Blog", "@id": SITE + "/updates/#blog", "name": "Market updates by Lennart Winnemuller", "url": SITE + "/updates/", "author": {"@id": PERSON_ID}, "inLanguage": "en"}
     page('/updates/', u['seo_title'], u['seo_description'], body, active='/updates/', graph=[blog, PERSON])
 
 
