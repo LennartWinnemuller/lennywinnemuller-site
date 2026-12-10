@@ -1,6 +1,6 @@
 # lennywinnemuller.com
 
-Static site for Lenny Winnemuller, hosted on Netlify. Netlify runs `python3 build.py` on every push and publishes `public/`.
+Static site for Lennart Winnemuller, hosted on Netlify. Netlify runs `python3 build.py` on every push and publishes `public/`.
 
 Everything is editable in the editor at https://lennywinnemuller.com/admin:
 

@@ -123,6 +123,8 @@ ol.numbered.two-up li:last-child { border-bottom: 0; }
 .cols-ruled { display: grid; grid-template-columns: repeat(4, 1fr); }
 .cols-ruled.n2 { grid-template-columns: repeat(2, 1fr); }
 .cols-ruled.n3 { grid-template-columns: repeat(3, 1fr); }
+.cols-ruled.n5 { grid-template-columns: repeat(5, 1fr); }
+#teaching .cols-ruled { margin-top: 28px; }
 .cols-ruled .col { padding: 0 22px; border-left: 1px solid var(--hair); }
 .cols-ruled .col:first-child { padding-left: 0; border-left: 0; }
 .cols-ruled .col:last-child { padding-right: 0; }
@@ -210,6 +212,13 @@ section.tight { padding-top: 0; }
 .post .prose .deck { font-size: 1.4rem; color: var(--muted); }
 .post-disclaimer { font-family: var(--sans); font-size: .85rem; color: var(--muted); border-top: 1px solid var(--hair); padding-top: 1.2em; margin-top: 2.4em; }
 .post .prose .textlink { font-family: var(--sans); }
+.post .prose .more-updates { border-top: 1px solid var(--rule); margin-top: 2.4em; padding-top: 1em; }
+.post .prose .more-updates h2 { font-size: 1.3rem; margin: 0 0 .6em; }
+.post .prose .more-updates ul { list-style: none; padding: 0; margin: 0; }
+.post .prose .more-updates li { border-bottom: 1px solid var(--hair); padding: .6em 0; }
+.post .prose .more-updates .date { font-family: var(--sans); font-size: .8rem; color: var(--muted); margin: 0; }
+.post .prose .more-updates a { color: var(--ink); text-decoration: none; }
+.post .prose .more-updates a:hover { text-decoration: underline; }
 .post + .cta-band { padding-top: 40px; }
 
 /* footer */
@@ -233,7 +242,7 @@ footer .social { margin-top: 8px; }
   .gallery.n3 .figure img { height: 240px; }
   .about-grid { grid-template-columns: 1fr 1fr; }
   .about-grid .facts { grid-column: 1 / -1; }
-  .cols-ruled { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .cols-ruled, .cols-ruled.n5 { grid-template-columns: 1fr 1fr; row-gap: 28px; }
   .cols-ruled .col:nth-child(odd) { padding-left: 0; border-left: 0; }
   .cols-ruled .col:nth-child(even) { padding-right: 0; }
 }
@@ -249,7 +258,7 @@ footer .social { margin-top: 8px; }
   .front { grid-template-columns: 1fr; }
   .front article { padding: 0 0 22px; margin-bottom: 22px; border-left: 0; border-bottom: 1px solid var(--hair); }
   .front article:last-child { border-bottom: 0; margin-bottom: 0; }
-  .cols-ruled, .cols-ruled.n2, .cols-ruled.n3 { grid-template-columns: 1fr; }
+  .cols-ruled, .cols-ruled.n2, .cols-ruled.n3, .cols-ruled.n5 { grid-template-columns: 1fr; }
   .cols-ruled .col { padding: 0 !important; border-left: 0 !important; }
   ol.numbered.two-up { grid-template-columns: 1fr; }
   ol.numbered.two-up li:last-child { border-bottom: 1px solid var(--hair); }

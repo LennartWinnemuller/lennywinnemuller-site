@@ -11,14 +11,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'public')
 SITE = 'https://lennywinnemuller.com'
 PERSON_ID = SITE + '/#lenny'
-NAV = [('/about/', 'About me'), ('/updates/', 'Market updates'), ('/program/', 'Six-month program')]
+NAV = [('/about/', 'About me'), ('/updates/', 'Market updates'), ('/mentorship/', 'Mentorship')]
 
 
 def load(name):
     return json.load(open(os.path.join(HERE, 'content', 'pages', name + '.json'), encoding='utf-8'))
 
 
-C = {n: load(n) for n in ['site', 'home', 'about', 'updates', 'program']}
+C = {n: load(n) for n in ['site', 'home', 'about', 'updates', 'program', 'mentorship']}
 S = C['site']
 
 
@@ -46,15 +46,18 @@ PHOTO = absolute(C['about'].get('photo') or C['home'].get('photo'))
 SOCIAL = [(name, S.get(key)) for key, name in [('instagram', 'Instagram'), ('x', 'X'), ('linkedin', 'LinkedIn')] if S.get(key)]
 
 PERSON = {
-    "@type": "Person", "@id": PERSON_ID, "name": "Lenny Winnemuller", "url": SITE + "/",
-    "image": PHOTO, "jobTitle": "Long-term investing coach",
-    "description": "Coach who teaches long-term investing as a skill through a personal six-month coaching program. Education and coaching only, no investment advice.",
+    "@type": "Person", "@id": PERSON_ID, "name": "Lennart Winnemuller", "alternateName": ["Lenny Winnemuller", "Lenny"], "url": SITE + "/",
+    "image": PHOTO, "jobTitle": "Investment, finance and geopolitics specialist",
+    "description": "Specialist in investing, finance and geopolitics who teaches trading volatility, thinking in probabilities and better investment decisions, through classes, writing and one-on-one mentorship. Education and coaching only, no investment advice.",
     "email": "mailto:" + S['email'],
     "address": {"@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL"},
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Amsterdam"},
-    "knowsAbout": ["Long-term investing", "Investor psychology", "Group behavior", "Behavioral finance", "Portfolio management"],
+    "knowsAbout": ["Investing", "Finance", "Geopolitics", "Volatility", "Trading", "Long-term investing", "Probabilistic thinking", "Forecasting", "Market psychology",
+                   "Investor psychology", "Behavioral finance", "Valuation", "Macroeconomics", "Portfolio management"],
     "sameAs": [url for _, url in SOCIAL],
 }
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Lennart Winnemuller",
+           "publisher": {"@id": PERSON_ID}, "inLanguage": "en"}
 SERVICE = {
     "@type": "Service", "@id": SITE + "/program/#service", "name": "Six-Month Coaching Program in Long-Term Investing",
     "serviceType": "Investing education and coaching", "provider": {"@id": PERSON_ID}, "url": SITE + "/program/",
@@ -103,7 +106,7 @@ def columns(items, label_key=None):
     for c in items:
         label = f'<p class="col-label">{e(c[label_key])}</p>' if label_key else ''
         out += f'<div class="col">{label}<h3>{e(c["title"])}</h3><p>{e(c["text"])}</p></div>'
-    return f'<div class="cols-ruled n{min(len(items), 4)}">{out}</div>'
+    return f'<div class="cols-ruled n{len(items) if len(items) == 5 else min(len(items), 4)}">{out}</div>'
 
 
 def social_links(sep=' · '):
@@ -116,7 +119,7 @@ def figure(src, caption, cls='figure', alt=None, eager=False):
         return ''
     cap = f'<figcaption>{e(caption)}</figcaption>' if str(caption or '').strip() else ''
     load = '' if eager else ' loading="lazy"'
-    return f'<figure class="{cls}"><img src="{e(src)}" alt="{e(alt or caption or "Lenny Winnemuller")}"{load}>{cap}</figure>'
+    return f'<figure class="{cls}"><img src="{e(src)}" alt="{e(alt or caption or "Lennart Winnemuller")}"{load}>{cap}</figure>'
 
 
 def analytics():
@@ -156,18 +159,21 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
-<link rel="alternate" type="application/rss+xml" title="Market updates by Lenny Winnemuller" href="/updates/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Market updates by Lennart Winnemuller" href="/updates/feed.xml">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{og_image}">
+<meta property="og:site_name" content="Lennart Winnemuller">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 {head_ld}{analytics()}</head>
 <body>
 {ann}<header class="mast">
   <div class="wrap">
     <div class="mast-top"><span>Amsterdam · Education and coaching, no investment advice</span><span>{latest}</span></div>
-    <a class="brand" href="/">Lenny Winnemuller</a>
+    <a class="brand" href="/">Lennart Winnemuller</a>
     <nav class="menu" aria-label="Main">{nav}</nav>
   </div>
 </header>
@@ -180,14 +186,14 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
   <div class="wrap">
     <div class="foot">
       <div>
-        <p class="foot-name">Lenny Winnemuller</p>
+        <p class="foot-name">Lennart Winnemuller</p>
         <p>{e(S['footer_tagline'])}<br><a href="mailto:{e(S['email'])}">{e(S['email'])}</a></p>
         {social_links()}
       </div>
       <nav class="fnav" aria-label="Footer">{fnav}</nav>
     </div>
     <div class="disclaimer">{md(S['disclaimer'])}</div>
-    <p>© {datetime.date.today().year} Lenny Winnemuller</p>
+    <p>© {datetime.date.today().year} Lennart Winnemuller</p>
   </div>
 </footer>
 </body>
@@ -210,6 +216,8 @@ def load_posts():
         url = re.sub(r'[^a-z0-9]+', '-', str(m.get('url') or '').lower()).strip('-')
         posts.append({
             'date': d.isoformat(),
+            # Optional 'updated' date in the front matter, for posts edited after publishing.
+            'updated': str(m.get('updated') or d.isoformat())[:10],
             'date_label': d.strftime('%A ') + str(d.day) + d.strftime(' %B %Y'),
             'week': f'Week {week}, {year}',
             'title': str(m['title']).strip(),
@@ -269,7 +277,7 @@ def build_home():
     if str(h.get('quote') or '').strip():
         quote = f'''
   <section class="quote-sec">
-    <div class="wrap"><blockquote class="pull">“{e(h['quote'])}”<cite>{e(h.get('quote_author') or 'Lenny Winnemuller')}</cite></blockquote></div>
+    <div class="wrap"><blockquote class="pull">“{e(h['quote'])}”<cite>{e(h.get('quote_author') or 'Lennart Winnemuller')}</cite></blockquote></div>
   </section>'''
     body = f'''
   <section class="opening">
@@ -278,10 +286,19 @@ def build_home():
         <p class="kicker">{e(h['hero_eyebrow'])}</p>
         <h1>{md_inline(h['hero_title'])}</h1>
         <p class="deck">{e(h['hero_text'])}</p>
-        <div class="actions">{link_button(h['hero_button'], '/program/')}{link_button(h['hero_button_call'], S['cta_link'], False)}</div>
+        <div class="actions">{link_button(h['hero_button'], '#teaching')}{link_button(h['hero_button_call'], '/mentorship/', False)}</div>
       </div>
       {figure(h.get('hero_photo'), h.get('hero_caption'), 'figure tall', eager=True)}
     </div></div>
+  </section>
+
+  <section id="teaching">
+    <div class="wrap">
+      {sec_head(h['teach_eyebrow'])}
+      <h3 class="subhead">{e(h['teach_title'])}</h3>
+      <p class="deck small">{e(h['teach_intro'])}</p>
+      {columns(h['teach_topics'])}
+    </div>
   </section>
 
   <section id="updates">
@@ -295,7 +312,7 @@ def build_home():
     <div class="wrap">
       {sec_head(h['about_eyebrow'], '/about/', h['about_button'])}
       <div class="about-grid">
-        {figure(h['photo'], None, 'figure portrait', alt='Portrait of Lenny Winnemuller')}
+        {figure(h['photo'], None, 'figure portrait', alt='Portrait of Lennart Winnemuller')}
         <div class="body">
           <h3>{e(h['about_title'])}</h3>
           {md(h['about_text'])}
@@ -307,13 +324,14 @@ def build_home():
 {quote}
   <section id="program">
     <div class="wrap">
-      {sec_head(h['program_eyebrow'], '/program/', h['program_button'])}
+      {sec_head(h['program_eyebrow'], '/mentorship/', 'Mentorship')}
       <div class="program-grid">
         {figure(h.get('program_photo'), h.get('program_caption'))}
         <div>
           <h3 class="subhead">{e(h['program_title'])}</h3>
           <p class="deck small">{e(h['program_intro'])}</p>
           {numbered(h['program_cards'])}
+          <p>{link_button(h['program_button'], '/program/', False)}</p>
         </div>
       </div>
     </div>
@@ -321,7 +339,7 @@ def build_home():
 
   {cta_band()}
 '''
-    page('/', h['seo_title'], h['seo_description'], body, graph=[PERSON, SERVICE])
+    page('/', h['seo_title'], h['seo_description'], body, graph=[WEBSITE, PERSON, SERVICE])
 
 
 def build_about():
@@ -331,7 +349,7 @@ def build_about():
     body = f'''
   <section class="pagehead">
     <div class="wrap about-head">
-      {figure(a['photo'], None, 'figure portrait', alt='Portrait of Lenny Winnemuller', eager=True)}
+      {figure(a['photo'], None, 'figure portrait', alt='Portrait of Lennart Winnemuller', eager=True)}
       <div>
         <p class="kicker">{e(a['eyebrow'])}</p>
         <h1>{e(a['title'])}</h1>
@@ -388,7 +406,7 @@ def build_updates():
   </section>
   {cta_band()}
 '''
-    blog = {"@type": "Blog", "@id": SITE + "/updates/#blog", "name": "Weekly Market Updates by Lenny Winnemuller", "url": SITE + "/updates/", "author": {"@id": PERSON_ID}, "inLanguage": "en"}
+    blog = {"@type": "Blog", "@id": SITE + "/updates/#blog", "name": "Market updates by Lennart Winnemuller", "url": SITE + "/updates/", "author": {"@id": PERSON_ID}, "inLanguage": "en"}
     page('/updates/', u['seo_title'], u['seo_description'], body, active='/updates/', graph=[blog, PERSON])
 
 
@@ -493,7 +511,7 @@ def build_program():
     <div class="wrap">
       {sec_head(p['coach_eyebrow'], '/about/', p['coach_button'])}
       <div class="about-grid two">
-        {figure(p['coach_photo'], None, 'figure portrait', alt='Lenny Winnemuller teaching')}
+        {figure(p['coach_photo'], None, 'figure portrait', alt='Lennart Winnemuller teaching')}
         <div class="body dropcap">
           <h3>{e(p['coach_title'])}</h3>
           {md(p['coach_text'])}
@@ -511,7 +529,40 @@ def build_program():
 
   {cta_band(p['cta_eyebrow'], p['cta_title'], p['cta_text'], p['cta_button'], p['cta_link'])}
 '''
-    page('/program/', p['seo_title'], p['seo_description'], body, active='/program/', graph=[SERVICE, faq_ld, PERSON])
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Mentorship", "item": SITE + "/mentorship/"},
+        {"@type": "ListItem", "position": 2, "name": p['title'], "item": SITE + "/program/"}]}
+    page('/program/', p['seo_title'], p['seo_description'], body, active='/mentorship/', graph=[SERVICE, faq_ld, crumbs, PERSON])
+
+
+def build_mentorship():
+    m, h = C['mentorship'], C['home']
+    body = f'''
+  <section class="pagehead">
+    <div class="wrap narrow">
+      <p class="kicker">{e(m['eyebrow'])}</p>
+      <h1>{e(m['title'])}</h1>
+      <p class="deck">{e(m['intro'])}</p>
+    </div>
+  </section>
+
+  <section id="program">
+    <div class="wrap">
+      {sec_head(m['program_eyebrow'], '/program/', m['program_button'])}
+      <div class="program-grid">
+        {figure(h.get('program_photo'), h.get('program_caption'))}
+        <div>
+          <h2 class="subhead">{e(h['program_title'])}</h2>
+          <p class="deck small">{e(h['program_intro'])}</p>
+          {numbered(h['program_cards'])}
+          <div class="actions">{link_button(m['program_button'], '/program/')}{link_button(S['cta_button'], S['cta_link'], False)}</div>
+          <p class="muted small">{e(m['note'])}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+'''
+    page('/mentorship/', m['seo_title'], m['seo_description'], body, active='/mentorship/', graph=[SERVICE, PERSON])
 
 
 def captioned_images(body_html):
@@ -536,7 +587,18 @@ def build_post(p):
     article = {"@type": "BlogPosting", "@id": SITE + p['path'] + "#article", "headline": p['title'],
                "description": p['description'], "datePublished": p['date'], "author": {"@id": PERSON_ID},
                "publisher": {"@id": PERSON_ID}, "isPartOf": {"@id": SITE + "/updates/#blog"},
-               "mainEntityOfPage": SITE + p['path'], "inLanguage": "en", "image": absolute(p['image']) if p['image'] else PHOTO}
+               "dateModified": p['updated'], "mainEntityOfPage": SITE + p['path'], "inLanguage": "en",
+               "image": absolute(p['image']) if p['image'] else PHOTO}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Market updates", "item": SITE + "/updates/"},
+        {"@type": "ListItem", "position": 3, "name": p['title'], "item": SITE + p['path']}]}
+    # Links to other updates keep readers (and search engines) moving through the site.
+    others = [q for q in POSTS if q['path'] != p['path']][:3]
+    more = ''
+    if others:
+        items = ''.join(f'<li>{post_meta(q, True)}<a href="{q["path"]}">{e(q["title"])}</a></li>' for q in others)
+        more = f'<nav class="more-updates" aria-label="More market updates"><h2>More market updates</h2><ul>{items}</ul></nav>'
     body = f'''
   <article class="post">
     <header class="post-head">
@@ -544,20 +606,21 @@ def build_post(p):
         <p class="kicker"><a href="/updates/">Market updates</a> · {p['week']}</p>
         <h1>{e(p['title'])}</h1>
         <p class="deck">{e(p['description'])}</p>
-        <p class="byline">By <a href="/about/">Lenny Winnemuller</a> · <time datetime="{p['date']}">{p['date_label']}</time></p>
+        <p class="byline">By <a href="/about/">Lennart Winnemuller</a> · <time datetime="{p['date']}">{p['date_label']}</time></p>
       </div>
     </header>
     <div class="wrap prose">
       {figure(p['cover'], None, 'figure cover', alt=p['title'], eager=True) if p['cover'] and p['cover'] not in p['body'] else ''}
       {captioned_images(p['body'])}
       <p class="post-disclaimer">{e(S['update_disclaimer'])}</p>
+      {more}
       <p><a class="textlink" href="/updates/">← All market updates</a></p>
     </div>
   </article>
   {cta_band()}
 '''
-    page(p['path'], f"{p['title']} | {p['week']} | Lenny Winnemuller", p['description'], body,
-         active='/updates/', graph=[article, PERSON], og_type='article', image=p['image'])
+    page(p['path'], f"{p['title']} | Lennart Winnemuller", p['description'], body,
+         active='/updates/', graph=[article, crumbs, PERSON], og_type='article', image=p['image'])
 
 
 def build_feed():
@@ -572,7 +635,7 @@ def build_feed():
     feed = f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Market updates by Lenny Winnemuller</title>
+    <title>Market updates by Lennart Winnemuller</title>
     <link>{SITE}/updates/</link>
     <description>{e(C['updates']['intro'])}</description>
     <language>en</language>{items}
@@ -583,8 +646,8 @@ def build_feed():
 
 
 def build_404():
-    page('/404/', 'Page not found | Lenny Winnemuller', 'This page does not exist.',
-         '<section class="pagehead"><div class="wrap narrow"><h1>Page not found</h1><p class="deck">This page doesn\'t exist. Go to the <a href="/">homepage</a> or the <a href="/program/">six-month program</a>.</p></div></section>')
+    page('/404/', 'Page not found | Lennart Winnemuller', 'This page does not exist.',
+         '<section class="pagehead"><div class="wrap narrow"><h1>Page not found</h1><p class="deck">This page doesn\'t exist. Go to the <a href="/">homepage</a> or read about <a href="/mentorship/">mentorship</a>.</p></div></section>')
     shutil.move(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html'))
     os.rmdir(os.path.join(OUT, '404'))
 
@@ -599,22 +662,28 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
-    for f in ['styles.css', 'favicon.svg', 'robots.txt', 'llms.txt', '_redirects']:
+    for f in ['styles.css', 'favicon.svg', 'robots.txt', '_redirects']:
         shutil.copy(os.path.join(HERE, f), OUT)
+    # llms.txt: the hand-written summary, with the list of market updates kept up to date automatically.
+    llms = open(os.path.join(HERE, 'llms.txt'), encoding='utf-8').read()
+    listing = ''.join(f"- [{p['title']}]({SITE}{p['path']}) ({p['date']}): {p['description']}\n" for p in POSTS)
+    llms = llms.replace('{{UPDATES}}\n', listing)
+    open(os.path.join(OUT, 'llms.txt'), 'w', encoding='utf-8').write(llms)
     with open(os.path.join(OUT, '_redirects'), 'a', encoding='utf-8') as r:
         for p in POSTS:
             if p['old_path']:
                 r.write(f"\n{p['old_path']}  {p['path']}  301")
     shutil.copytree(os.path.join(HERE, 'admin'), os.path.join(OUT, 'admin'))
     shutil.copytree(os.path.join(HERE, 'static'), OUT, dirs_exist_ok=True)
-    build_home(); build_about(); build_updates(); build_program(); build_privacy(); build_404()
+    build_home(); build_about(); build_updates(); build_program(); build_mentorship(); build_privacy(); build_404()
     for p in POSTS:
         build_post(p)
     build_feed()
-    paths = ['/', '/about/', '/updates/', '/program/', '/privacy/'] + [p['path'] for p in POSTS]
+    paths = ['/', '/about/', '/updates/', '/mentorship/', '/program/', '/privacy/'] + [p['path'] for p in POSTS]
     dates = {p['path']: p['date'] for p in POSTS}
     if POSTS:
         dates['/updates/'] = dates['/'] = POSTS[0]['date']
+        dates.update({p['path']: p['updated'] for p in POSTS})
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{SITE}{p}</loc>' + (f'<lastmod>{dates[p]}</lastmod>' if p in dates else '') + '</url>\n' for p in paths)
     sm += '</urlset>\n'
