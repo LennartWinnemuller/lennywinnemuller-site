@@ -58,9 +58,11 @@ There is very little time left until the deadline of December 15, 2026. The nego
 
 ## The other side of the story
 
-Kyiv is more optimistic. On December 9, Kyrylo Budanov, head of the Office of the President, said Ukraine expects the exchange "at the end of the week", and earlier he named December 14 as the target. He also said there is contact with Russia almost every day. Moscow has not confirmed any date. Kyiv's optimism is probably the reason the market still prices a Yes at around 14%.
+Kyiv is more optimistic. On December 9, Kyrylo Budanov, head of the Office of the President, said Ukraine expects the exchange "at the end of the week", and earlier he named December 14 as the target. He added that it would "not necessarily" happen "all at once", so the swap may come in parts. He also said there is contact with Russia almost every day. Moscow has not confirmed any date. Kyiv's optimism is probably the reason the market still prices a Yes at around 14%.
 
 Source: [RBC-Ukraine, Dec 9](https://newsukraine.rbc.ua/news/ukraine-expects-prisoner-swap-with-russia-1796819874.html)
+
+Source: [Suspilne, Dec 7](https://suspilne.media/1462033-budanov-spodivaetsa-na-obmin-polonenimi-do-kinca-tizna-i-rozrahovue-na-novu-zustric-sodo-zaversenna-vijni/)
 
 ## Assigning probabilities
 
