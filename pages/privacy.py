@@ -4,7 +4,7 @@ body = '''
   <h1>Privacy Policy</h1>
   <p class="muted">Last updated: 2 December 2026</p>
 
-  <p>This website is run by Lenny Winnemuller, based in Amsterdam, the Netherlands. I respect your privacy and only collect what I need.</p>
+  <p>This website is run by Lennart Winnemuller, based in Amsterdam, the Netherlands. I respect your privacy and only collect what I need.</p>
 
   <h2>What I collect</h2>
   <p>When you sign up for the workshop or the newsletter, I collect your <strong>first name</strong> and <strong>email address</strong>. I don't collect anything else, and this website doesn't use tracking or advertising cookies.</p>
@@ -34,9 +34,9 @@ body = '''
   <p>You have the right to access, correct or delete your data, and to withdraw your consent at any time. Email me at <a href="mailto:info@lennywinnemuller.com">info@lennywinnemuller.com</a> and I'll handle your request within one month. If you have a complaint, you can also contact the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>
 
   <h2>Contact</h2>
-  <p>Lenny Winnemuller · Amsterdam, the Netherlands · <a href="mailto:info@lennywinnemuller.com">info@lennywinnemuller.com</a></p>
+  <p>Lennart Winnemuller · Amsterdam, the Netherlands · <a href="mailto:info@lennywinnemuller.com">info@lennywinnemuller.com</a></p>
 
     </div>
   </section>
 '''
-ns['PAGE'] = dict(path='/privacy/', title='Privacy Policy | Lenny Winnemuller', desc='How Lenny Winnemuller handles your personal data when you sign up for the workshop or newsletter.', body=body)
+ns['PAGE'] = dict(path='/privacy/', title='Privacy Policy | Lennart Winnemuller', desc='How Lennart Winnemuller handles your personal data when you sign up for the workshop or newsletter.', body=body)

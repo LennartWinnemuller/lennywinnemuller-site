@@ -46,7 +46,7 @@ PHOTO = absolute(C['about'].get('photo') or C['home'].get('photo'))
 SOCIAL = [(name, S.get(key)) for key, name in [('instagram', 'Instagram'), ('x', 'X'), ('linkedin', 'LinkedIn')] if S.get(key)]
 
 PERSON = {
-    "@type": "Person", "@id": PERSON_ID, "name": "Lenny Winnemuller", "alternateName": ["Lennart Winnemuller", "Lenny"], "url": SITE + "/",
+    "@type": "Person", "@id": PERSON_ID, "name": "Lennart Winnemuller", "alternateName": ["Lenny Winnemuller", "Lenny"], "url": SITE + "/",
     "image": PHOTO, "jobTitle": "Long-term investing coach",
     "description": "Coach who teaches long-term investing as a skill through a personal six-month coaching program. Education and coaching only, no investment advice.",
     "email": "mailto:" + S['email'],
@@ -56,7 +56,7 @@ PERSON = {
                    "Investor psychology", "Behavioral finance", "Valuation", "Macroeconomics", "Portfolio management"],
     "sameAs": [url for _, url in SOCIAL],
 }
-WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Lenny Winnemuller",
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Lennart Winnemuller",
            "publisher": {"@id": PERSON_ID}, "inLanguage": "en"}
 SERVICE = {
     "@type": "Service", "@id": SITE + "/program/#service", "name": "Six-Month Coaching Program in Long-Term Investing",
@@ -119,7 +119,7 @@ def figure(src, caption, cls='figure', alt=None, eager=False):
         return ''
     cap = f'<figcaption>{e(caption)}</figcaption>' if str(caption or '').strip() else ''
     load = '' if eager else ' loading="lazy"'
-    return f'<figure class="{cls}"><img src="{e(src)}" alt="{e(alt or caption or "Lenny Winnemuller")}"{load}>{cap}</figure>'
+    return f'<figure class="{cls}"><img src="{e(src)}" alt="{e(alt or caption or "Lennart Winnemuller")}"{load}>{cap}</figure>'
 
 
 def analytics():
@@ -159,13 +159,13 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
-<link rel="alternate" type="application/rss+xml" title="Market updates by Lenny Winnemuller" href="/updates/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Market updates by Lennart Winnemuller" href="/updates/feed.xml">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{og_image}">
-<meta property="og:site_name" content="Lenny Winnemuller">
+<meta property="og:site_name" content="Lennart Winnemuller">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 {head_ld}{analytics()}</head>
@@ -173,7 +173,7 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
 {ann}<header class="mast">
   <div class="wrap">
     <div class="mast-top"><span>Amsterdam · Education and coaching, no investment advice</span><span>{latest}</span></div>
-    <a class="brand" href="/">Lenny Winnemuller</a>
+    <a class="brand" href="/">Lennart Winnemuller</a>
     <nav class="menu" aria-label="Main">{nav}</nav>
   </div>
 </header>
@@ -186,14 +186,14 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
   <div class="wrap">
     <div class="foot">
       <div>
-        <p class="foot-name">Lenny Winnemuller</p>
+        <p class="foot-name">Lennart Winnemuller</p>
         <p>{e(S['footer_tagline'])}<br><a href="mailto:{e(S['email'])}">{e(S['email'])}</a></p>
         {social_links()}
       </div>
       <nav class="fnav" aria-label="Footer">{fnav}</nav>
     </div>
     <div class="disclaimer">{md(S['disclaimer'])}</div>
-    <p>© {datetime.date.today().year} Lenny Winnemuller</p>
+    <p>© {datetime.date.today().year} Lennart Winnemuller</p>
   </div>
 </footer>
 </body>
@@ -277,7 +277,7 @@ def build_home():
     if str(h.get('quote') or '').strip():
         quote = f'''
   <section class="quote-sec">
-    <div class="wrap"><blockquote class="pull">“{e(h['quote'])}”<cite>{e(h.get('quote_author') or 'Lenny Winnemuller')}</cite></blockquote></div>
+    <div class="wrap"><blockquote class="pull">“{e(h['quote'])}”<cite>{e(h.get('quote_author') or 'Lennart Winnemuller')}</cite></blockquote></div>
   </section>'''
     body = f'''
   <section class="opening">
@@ -303,7 +303,7 @@ def build_home():
     <div class="wrap">
       {sec_head(h['about_eyebrow'], '/about/', h['about_button'])}
       <div class="about-grid">
-        {figure(h['photo'], None, 'figure portrait', alt='Portrait of Lenny Winnemuller')}
+        {figure(h['photo'], None, 'figure portrait', alt='Portrait of Lennart Winnemuller')}
         <div class="body">
           <h3>{e(h['about_title'])}</h3>
           {md(h['about_text'])}
@@ -339,7 +339,7 @@ def build_about():
     body = f'''
   <section class="pagehead">
     <div class="wrap about-head">
-      {figure(a['photo'], None, 'figure portrait', alt='Portrait of Lenny Winnemuller', eager=True)}
+      {figure(a['photo'], None, 'figure portrait', alt='Portrait of Lennart Winnemuller', eager=True)}
       <div>
         <p class="kicker">{e(a['eyebrow'])}</p>
         <h1>{e(a['title'])}</h1>
@@ -396,7 +396,7 @@ def build_updates():
   </section>
   {cta_band()}
 '''
-    blog = {"@type": "Blog", "@id": SITE + "/updates/#blog", "name": "Weekly Market Updates by Lenny Winnemuller", "url": SITE + "/updates/", "author": {"@id": PERSON_ID}, "inLanguage": "en"}
+    blog = {"@type": "Blog", "@id": SITE + "/updates/#blog", "name": "Weekly Market Updates by Lennart Winnemuller", "url": SITE + "/updates/", "author": {"@id": PERSON_ID}, "inLanguage": "en"}
     page('/updates/', u['seo_title'], u['seo_description'], body, active='/updates/', graph=[blog, PERSON])
 
 
@@ -501,7 +501,7 @@ def build_program():
     <div class="wrap">
       {sec_head(p['coach_eyebrow'], '/about/', p['coach_button'])}
       <div class="about-grid two">
-        {figure(p['coach_photo'], None, 'figure portrait', alt='Lenny Winnemuller teaching')}
+        {figure(p['coach_photo'], None, 'figure portrait', alt='Lennart Winnemuller teaching')}
         <div class="body dropcap">
           <h3>{e(p['coach_title'])}</h3>
           {md(p['coach_text'])}
@@ -563,7 +563,7 @@ def build_post(p):
         <p class="kicker"><a href="/updates/">Market updates</a> · {p['week']}</p>
         <h1>{e(p['title'])}</h1>
         <p class="deck">{e(p['description'])}</p>
-        <p class="byline">By <a href="/about/">Lenny Winnemuller</a> · <time datetime="{p['date']}">{p['date_label']}</time></p>
+        <p class="byline">By <a href="/about/">Lennart Winnemuller</a> · <time datetime="{p['date']}">{p['date_label']}</time></p>
       </div>
     </header>
     <div class="wrap prose">
@@ -576,7 +576,7 @@ def build_post(p):
   </article>
   {cta_band()}
 '''
-    page(p['path'], f"{p['title']} | Lenny Winnemuller", p['description'], body,
+    page(p['path'], f"{p['title']} | Lennart Winnemuller", p['description'], body,
          active='/updates/', graph=[article, crumbs, PERSON], og_type='article', image=p['image'])
 
 
@@ -592,7 +592,7 @@ def build_feed():
     feed = f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Market updates by Lenny Winnemuller</title>
+    <title>Market updates by Lennart Winnemuller</title>
     <link>{SITE}/updates/</link>
     <description>{e(C['updates']['intro'])}</description>
     <language>en</language>{items}
@@ -603,7 +603,7 @@ def build_feed():
 
 
 def build_404():
-    page('/404/', 'Page not found | Lenny Winnemuller', 'This page does not exist.',
+    page('/404/', 'Page not found | Lennart Winnemuller', 'This page does not exist.',
          '<section class="pagehead"><div class="wrap narrow"><h1>Page not found</h1><p class="deck">This page doesn\'t exist. Go to the <a href="/">homepage</a> or the <a href="/program/">six-month program</a>.</p></div></section>')
     shutil.move(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html'))
     os.rmdir(os.path.join(OUT, '404'))
