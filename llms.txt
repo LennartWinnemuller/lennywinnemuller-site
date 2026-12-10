@@ -1,4 +1,4 @@
-# Lenny Winnemuller
+# Lenny Winnemuller (Lennart Winnemuller)
 
 > Lenny Winnemuller is an Amsterdam-based coach who teaches long-term investing as a skill. He offers a personal six-month coaching program for people who already know the financial markets and want to build a disciplined, personal long-term investing system. This is education and coaching only: Lenny gives no investment advice and no buy or sell recommendations.
 
@@ -13,9 +13,11 @@
 - LinkedIn: https://www.linkedin.com/in/lennartwinnemuller
 
 ## Market updates
-- A weekly note for long-term investors on what moved the markets and what it means for long-term investors. No tips, no advice.
-- Published weekly at https://lennywinnemuller.com/updates/
-- Latest: [Week 42, 2026: CoreWeave, the Gartner warning and rising US inflation](https://lennywinnemuller.com/updates/2026-10-17-coreweave-the-gartner-warning-and-rising-us-inflation/)
+- Articles for long-term investors that explain what moves the markets, from company news to geopolitics, and how to think about it in probabilities. Education only: no tips, no advice.
+- Published at https://lennywinnemuller.com/updates/ (RSS: https://lennywinnemuller.com/updates/feed.xml)
+
+### All updates, newest first
+{{UPDATES}}
 
 ## The six-month coaching program: The Skill of Long-Term Investing
 - Six months of personal 1:1 coaching, fully online, in four phases: foundation; understanding businesses and value; valuation and the thesis; behavior and independence

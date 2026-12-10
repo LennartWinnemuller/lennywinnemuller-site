@@ -46,15 +46,18 @@ PHOTO = absolute(C['about'].get('photo') or C['home'].get('photo'))
 SOCIAL = [(name, S.get(key)) for key, name in [('instagram', 'Instagram'), ('x', 'X'), ('linkedin', 'LinkedIn')] if S.get(key)]
 
 PERSON = {
-    "@type": "Person", "@id": PERSON_ID, "name": "Lenny Winnemuller", "url": SITE + "/",
+    "@type": "Person", "@id": PERSON_ID, "name": "Lenny Winnemuller", "alternateName": ["Lennart Winnemuller", "Lenny"], "url": SITE + "/",
     "image": PHOTO, "jobTitle": "Long-term investing coach",
     "description": "Coach who teaches long-term investing as a skill through a personal six-month coaching program. Education and coaching only, no investment advice.",
     "email": "mailto:" + S['email'],
     "address": {"@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL"},
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Amsterdam"},
-    "knowsAbout": ["Long-term investing", "Investor psychology", "Group behavior", "Behavioral finance", "Portfolio management"],
+    "knowsAbout": ["Long-term investing", "Probabilistic thinking", "Forecasting", "Geopolitics", "Market psychology",
+                   "Investor psychology", "Behavioral finance", "Valuation", "Macroeconomics", "Portfolio management"],
     "sameAs": [url for _, url in SOCIAL],
 }
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Lenny Winnemuller",
+           "publisher": {"@id": PERSON_ID}, "inLanguage": "en"}
 SERVICE = {
     "@type": "Service", "@id": SITE + "/program/#service", "name": "Six-Month Coaching Program in Long-Term Investing",
     "serviceType": "Investing education and coaching", "provider": {"@id": PERSON_ID}, "url": SITE + "/program/",
@@ -162,6 +165,9 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{og_image}">
+<meta property="og:site_name" content="Lenny Winnemuller">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 {head_ld}{analytics()}</head>
 <body>
 {ann}<header class="mast">
@@ -210,6 +216,8 @@ def load_posts():
         url = re.sub(r'[^a-z0-9]+', '-', str(m.get('url') or '').lower()).strip('-')
         posts.append({
             'date': d.isoformat(),
+            # Optional 'updated' date in the front matter, for posts edited after publishing.
+            'updated': str(m.get('updated') or d.isoformat())[:10],
             'date_label': d.strftime('%A ') + str(d.day) + d.strftime(' %B %Y'),
             'week': f'Week {week}, {year}',
             'title': str(m['title']).strip(),
@@ -321,7 +329,7 @@ def build_home():
 
   {cta_band()}
 '''
-    page('/', h['seo_title'], h['seo_description'], body, graph=[PERSON, SERVICE])
+    page('/', h['seo_title'], h['seo_description'], body, graph=[WEBSITE, PERSON, SERVICE])
 
 
 def build_about():
@@ -536,7 +544,18 @@ def build_post(p):
     article = {"@type": "BlogPosting", "@id": SITE + p['path'] + "#article", "headline": p['title'],
                "description": p['description'], "datePublished": p['date'], "author": {"@id": PERSON_ID},
                "publisher": {"@id": PERSON_ID}, "isPartOf": {"@id": SITE + "/updates/#blog"},
-               "mainEntityOfPage": SITE + p['path'], "inLanguage": "en", "image": absolute(p['image']) if p['image'] else PHOTO}
+               "dateModified": p['updated'], "mainEntityOfPage": SITE + p['path'], "inLanguage": "en",
+               "image": absolute(p['image']) if p['image'] else PHOTO}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Market updates", "item": SITE + "/updates/"},
+        {"@type": "ListItem", "position": 3, "name": p['title'], "item": SITE + p['path']}]}
+    # Links to other updates keep readers (and search engines) moving through the site.
+    others = [q for q in POSTS if q['path'] != p['path']][:3]
+    more = ''
+    if others:
+        items = ''.join(f'<li>{post_meta(q, True)}<a href="{q["path"]}">{e(q["title"])}</a></li>' for q in others)
+        more = f'<nav class="more-updates" aria-label="More market updates"><h2>More market updates</h2><ul>{items}</ul></nav>'
     body = f'''
   <article class="post">
     <header class="post-head">
@@ -551,13 +570,14 @@ def build_post(p):
       {figure(p['cover'], None, 'figure cover', alt=p['title'], eager=True) if p['cover'] and p['cover'] not in p['body'] else ''}
       {captioned_images(p['body'])}
       <p class="post-disclaimer">{e(S['update_disclaimer'])}</p>
+      {more}
       <p><a class="textlink" href="/updates/">← All market updates</a></p>
     </div>
   </article>
   {cta_band()}
 '''
-    page(p['path'], f"{p['title']} | {p['week']} | Lenny Winnemuller", p['description'], body,
-         active='/updates/', graph=[article, PERSON], og_type='article', image=p['image'])
+    page(p['path'], f"{p['title']} | Lenny Winnemuller", p['description'], body,
+         active='/updates/', graph=[article, crumbs, PERSON], og_type='article', image=p['image'])
 
 
 def build_feed():
@@ -599,8 +619,13 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
-    for f in ['styles.css', 'favicon.svg', 'robots.txt', 'llms.txt', '_redirects']:
+    for f in ['styles.css', 'favicon.svg', 'robots.txt', '_redirects']:
         shutil.copy(os.path.join(HERE, f), OUT)
+    # llms.txt: the hand-written summary, with the list of market updates kept up to date automatically.
+    llms = open(os.path.join(HERE, 'llms.txt'), encoding='utf-8').read()
+    listing = ''.join(f"- [{p['title']}]({SITE}{p['path']}) ({p['date']}): {p['description']}\n" for p in POSTS)
+    llms = llms.replace('{{UPDATES}}\n', listing)
+    open(os.path.join(OUT, 'llms.txt'), 'w', encoding='utf-8').write(llms)
     with open(os.path.join(OUT, '_redirects'), 'a', encoding='utf-8') as r:
         for p in POSTS:
             if p['old_path']:
@@ -615,6 +640,7 @@ def main():
     dates = {p['path']: p['date'] for p in POSTS}
     if POSTS:
         dates['/updates/'] = dates['/'] = POSTS[0]['date']
+        dates.update({p['path']: p['updated'] for p in POSTS})
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{SITE}{p}</loc>' + (f'<lastmod>{dates[p]}</lastmod>' if p in dates else '') + '</url>\n' for p in paths)
     sm += '</urlset>\n'
