@@ -5,6 +5,8 @@ url: the-bet-i-want-to-lose
 description: A 1,000+ prisoner swap between Russia and Ukraine was agreed four weeks ago. I'm betting it won't happen by December 15, and I hope I'm wrong.
 image: /images/prison-wall-watchtower.jpg
 ---
+## Why I'm betting against a good outcome
+
 This market is about the terrible war between Russia and Ukraine, and the prisoner exchange of 1,000+ people agreed in Abu Dhabi on November 11, 2026.
 
 I want the prisoner swap to happen, so that these poor souls can go home. I simply don't think it will happen before December 15. The negotiations are still going on, and base rate analysis tells me it's not realistic: prisoner exchanges of this size either happen quickly after the deal, or fall apart into small batches.
