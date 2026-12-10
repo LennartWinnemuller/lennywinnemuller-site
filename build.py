@@ -9,7 +9,7 @@ from mdlite import parse_front_matter, markdown
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'public')
-SITE = 'https://lennywinnemuller.com'
+SITE = 'https://lennartwinnemuller.com'
 PERSON_ID = SITE + '/#lenny'
 NAV = [('/about/', 'About me'), ('/updates/', 'Market updates'), ('/mentorship/', 'Mentorship')]
 
