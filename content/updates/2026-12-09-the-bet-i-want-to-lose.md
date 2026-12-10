@@ -64,8 +64,6 @@ Source: [RBC-Ukraine, Dec 9](https://newsukraine.rbc.ua/news/ukraine-expects-pri
 
 ## Assigning probabilities
 
-The scenario that would beat me is a surprise 1,000+ swap this weekend, pushed through by the Americans. Possible, but unlikely.
-
 My estimate: 6-7% Yes. At 86 cents for No, the market says about 14%.
 
 I hope I'm wrong.
