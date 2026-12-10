@@ -92,7 +92,6 @@ p.date { font-size: .78rem; color: var(--muted); margin: 0 0 4px; }
 /* about block */
 .about-grid { display: grid; grid-template-columns: 4fr 5fr 3fr; gap: 40px; align-items: start; }
 .about-grid.two { grid-template-columns: 4fr 8fr; }
-.about-grid .portrait img { filter: grayscale(1) contrast(1.04); }
 .body { font-family: var(--serif); font-size: 1.15rem; line-height: 1.6; }
 .body h3 { font-size: 1.6rem; }
 .dropcap > p:first-of-type::first-letter { float: left; font-size: 4.1em; line-height: .82; padding: 6px 9px 0 0; color: var(--ink); }
