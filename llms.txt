@@ -14,7 +14,7 @@
 
 ## Market updates
 - Articles for long-term investors that explain what moves the markets, from company news to geopolitics, and how to think about it in probabilities. Education only: no tips, no advice.
-- Published at https://lennywinnemuller.com/updates/ (RSS: https://lennywinnemuller.com/updates/feed.xml)
+- Published at https://lennartwinnemuller.com/updates/ (RSS: https://lennartwinnemuller.com/updates/feed.xml)
 
 ### All updates, newest first
 {{UPDATES}}
@@ -29,9 +29,9 @@
 - 10-day withdrawal with a full refund
 
 ## Links
-- [About Lennart](https://lennywinnemuller.com/about/)
-- [Market updates](https://lennywinnemuller.com/updates/)
-- [Mentorship](https://lennywinnemuller.com/mentorship/)
-- [Six-month program](https://lennywinnemuller.com/program/)
-- [Privacy policy](https://lennywinnemuller.com/privacy/)
+- [About Lennart](https://lennartwinnemuller.com/about/)
+- [Market updates](https://lennartwinnemuller.com/updates/)
+- [Mentorship](https://lennartwinnemuller.com/mentorship/)
+- [Six-month program](https://lennartwinnemuller.com/program/)
+- [Privacy policy](https://lennartwinnemuller.com/privacy/)
 - Contact: info@lennywinnemuller.com
