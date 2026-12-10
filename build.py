@@ -11,14 +11,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'public')
 SITE = 'https://lennywinnemuller.com'
 PERSON_ID = SITE + '/#lenny'
-NAV = [('/about/', 'About me'), ('/updates/', 'Market updates'), ('/program/', 'Six-month program')]
+NAV = [('/about/', 'About me'), ('/updates/', 'Market updates'), ('/mentorship/', 'Mentorship')]
 
 
 def load(name):
     return json.load(open(os.path.join(HERE, 'content', 'pages', name + '.json'), encoding='utf-8'))
 
 
-C = {n: load(n) for n in ['site', 'home', 'about', 'updates', 'program']}
+C = {n: load(n) for n in ['site', 'home', 'about', 'updates', 'program', 'mentorship']}
 S = C['site']
 
 
@@ -47,8 +47,8 @@ SOCIAL = [(name, S.get(key)) for key, name in [('instagram', 'Instagram'), ('x',
 
 PERSON = {
     "@type": "Person", "@id": PERSON_ID, "name": "Lennart Winnemuller", "alternateName": ["Lenny Winnemuller", "Lenny"], "url": SITE + "/",
-    "image": PHOTO, "jobTitle": "Long-term investing coach",
-    "description": "Coach who teaches long-term investing as a skill through a personal six-month coaching program. Education and coaching only, no investment advice.",
+    "image": PHOTO, "jobTitle": "Teacher in long-term investing, probabilistic thinking and markets",
+    "description": "Teacher in long-term investing, thinking in probabilities, geopolitics and market psychology, through classes, writing and one-on-one mentorship. Education and coaching only, no investment advice.",
     "email": "mailto:" + S['email'],
     "address": {"@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL"},
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Amsterdam"},
@@ -106,7 +106,7 @@ def columns(items, label_key=None):
     for c in items:
         label = f'<p class="col-label">{e(c[label_key])}</p>' if label_key else ''
         out += f'<div class="col">{label}<h3>{e(c["title"])}</h3><p>{e(c["text"])}</p></div>'
-    return f'<div class="cols-ruled n{min(len(items), 4)}">{out}</div>'
+    return f'<div class="cols-ruled n{len(items) if len(items) == 5 else min(len(items), 4)}">{out}</div>'
 
 
 def social_links(sep=' · '):
@@ -286,10 +286,19 @@ def build_home():
         <p class="kicker">{e(h['hero_eyebrow'])}</p>
         <h1>{md_inline(h['hero_title'])}</h1>
         <p class="deck">{e(h['hero_text'])}</p>
-        <div class="actions">{link_button(h['hero_button'], '/program/')}{link_button(h['hero_button_call'], S['cta_link'], False)}</div>
+        <div class="actions">{link_button(h['hero_button'], '#teaching')}{link_button(h['hero_button_call'], '/mentorship/', False)}</div>
       </div>
       {figure(h.get('hero_photo'), h.get('hero_caption'), 'figure tall', eager=True)}
     </div></div>
+  </section>
+
+  <section id="teaching">
+    <div class="wrap">
+      {sec_head(h['teach_eyebrow'])}
+      <h3 class="subhead">{e(h['teach_title'])}</h3>
+      <p class="deck small">{e(h['teach_intro'])}</p>
+      {columns(h['teach_topics'])}
+    </div>
   </section>
 
   <section id="updates">
@@ -315,13 +324,14 @@ def build_home():
 {quote}
   <section id="program">
     <div class="wrap">
-      {sec_head(h['program_eyebrow'], '/program/', h['program_button'])}
+      {sec_head(h['program_eyebrow'], '/mentorship/', 'Mentorship')}
       <div class="program-grid">
         {figure(h.get('program_photo'), h.get('program_caption'))}
         <div>
           <h3 class="subhead">{e(h['program_title'])}</h3>
           <p class="deck small">{e(h['program_intro'])}</p>
           {numbered(h['program_cards'])}
+          <p>{link_button(h['program_button'], '/program/', False)}</p>
         </div>
       </div>
     </div>
@@ -519,7 +529,40 @@ def build_program():
 
   {cta_band(p['cta_eyebrow'], p['cta_title'], p['cta_text'], p['cta_button'], p['cta_link'])}
 '''
-    page('/program/', p['seo_title'], p['seo_description'], body, active='/program/', graph=[SERVICE, faq_ld, PERSON])
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Mentorship", "item": SITE + "/mentorship/"},
+        {"@type": "ListItem", "position": 2, "name": p['title'], "item": SITE + "/program/"}]}
+    page('/program/', p['seo_title'], p['seo_description'], body, active='/mentorship/', graph=[SERVICE, faq_ld, crumbs, PERSON])
+
+
+def build_mentorship():
+    m, h = C['mentorship'], C['home']
+    body = f'''
+  <section class="pagehead">
+    <div class="wrap narrow">
+      <p class="kicker">{e(m['eyebrow'])}</p>
+      <h1>{e(m['title'])}</h1>
+      <p class="deck">{e(m['intro'])}</p>
+    </div>
+  </section>
+
+  <section id="program">
+    <div class="wrap">
+      {sec_head(m['program_eyebrow'], '/program/', m['program_button'])}
+      <div class="program-grid">
+        {figure(h.get('program_photo'), h.get('program_caption'))}
+        <div>
+          <h2 class="subhead">{e(h['program_title'])}</h2>
+          <p class="deck small">{e(h['program_intro'])}</p>
+          {numbered(h['program_cards'])}
+          <div class="actions">{link_button(m['program_button'], '/program/')}{link_button(S['cta_button'], S['cta_link'], False)}</div>
+          <p class="muted small">{e(m['note'])}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+'''
+    page('/mentorship/', m['seo_title'], m['seo_description'], body, active='/mentorship/', graph=[SERVICE, PERSON])
 
 
 def captioned_images(body_html):
@@ -604,7 +647,7 @@ def build_feed():
 
 def build_404():
     page('/404/', 'Page not found | Lennart Winnemuller', 'This page does not exist.',
-         '<section class="pagehead"><div class="wrap narrow"><h1>Page not found</h1><p class="deck">This page doesn\'t exist. Go to the <a href="/">homepage</a> or the <a href="/program/">six-month program</a>.</p></div></section>')
+         '<section class="pagehead"><div class="wrap narrow"><h1>Page not found</h1><p class="deck">This page doesn\'t exist. Go to the <a href="/">homepage</a> or read about <a href="/mentorship/">mentorship</a>.</p></div></section>')
     shutil.move(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html'))
     os.rmdir(os.path.join(OUT, '404'))
 
@@ -632,11 +675,11 @@ def main():
                 r.write(f"\n{p['old_path']}  {p['path']}  301")
     shutil.copytree(os.path.join(HERE, 'admin'), os.path.join(OUT, 'admin'))
     shutil.copytree(os.path.join(HERE, 'static'), OUT, dirs_exist_ok=True)
-    build_home(); build_about(); build_updates(); build_program(); build_privacy(); build_404()
+    build_home(); build_about(); build_updates(); build_program(); build_mentorship(); build_privacy(); build_404()
     for p in POSTS:
         build_post(p)
     build_feed()
-    paths = ['/', '/about/', '/updates/', '/program/', '/privacy/'] + [p['path'] for p in POSTS]
+    paths = ['/', '/about/', '/updates/', '/mentorship/', '/program/', '/privacy/'] + [p['path'] for p in POSTS]
     dates = {p['path']: p['date'] for p in POSTS}
     if POSTS:
         dates['/updates/'] = dates['/'] = POSTS[0]['date']

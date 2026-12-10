@@ -68,10 +68,20 @@ collections:
           - { label: "Top of the page: small line", name: hero_eyebrow, widget: string }
           - { label: "Top of the page: title", name: hero_title, widget: string }
           - { label: "Top of the page: text", name: hero_text, widget: text }
-          - { label: "Top of the page: program button", name: hero_button, widget: string }
-          - { label: "Top of the page: intro call link text", name: hero_button_call, widget: string }
+          - { label: "Top of the page: button (goes to 'What I teach')", name: hero_button, widget: string }
+          - { label: "Top of the page: link text (goes to Mentorship)", name: hero_button_call, widget: string }
           - { label: "Top of the page: photo", name: hero_photo, widget: image, choose_url: true, required: false }
           - { label: "Top of the page: photo caption", name: hero_caption, widget: string, required: false }
+          - { label: "What I teach: section name", name: teach_eyebrow, widget: string }
+          - { label: "What I teach: title", name: teach_title, widget: string }
+          - { label: "What I teach: intro", name: teach_intro, widget: text }
+          - label: "What I teach: subjects (up to 5 side by side)"
+            name: teach_topics
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
           - { label: "About me: section name", name: about_eyebrow, widget: string }
           - { label: "About me: title", name: about_title, widget: string }
           - { label: "About me: text", name: about_text, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
@@ -146,6 +156,18 @@ collections:
           - *seo_title
           - *seo_desc
 
+      - name: mentorship
+        label: "Mentorship"
+        file: content/pages/mentorship.json
+        fields:
+          - { label: "Small line above the title", name: eyebrow, widget: string }
+          - { label: Title, name: title, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: "Six-month program: section name", name: program_eyebrow, widget: string, hint: "Photo, title, intro and list come from the Program fields on the homepage." }
+          - { label: "Six-month program: button", name: program_button, widget: string }
+          - { label: "Note under the buttons", name: note, widget: text }
+          - { label: "Google title", name: seo_title, widget: string }
+          - { label: "Google description", name: seo_description, widget: text }
       - name: program
         label: "Six-month program"
         file: content/pages/program.json
