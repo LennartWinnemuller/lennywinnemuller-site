@@ -5,6 +5,18 @@ url: the-bet-i-want-to-lose
 description: A 1,000+ prisoner swap between Russia and Ukraine was agreed four weeks ago. I'm betting it won't happen by December 15, and I hope I'm wrong.
 image: /images/ukraine-russia-brick-wall.jpg
 ---
+## Update, December 11
+
+After a call with Putin, Trump announced that the prisoner swap is finalized: 1,702 people from each side, 3,404 in total. According to the Kremlin, Putin proposed to carry it out on December 15 and 16. Kyiv hasn't confirmed the date yet.
+
+This changes my number, but less than the market thinks. Everything that is released before the end of December 15 counts toward the 1,000. Anything on December 16 is too late. If Putin's "15 or 16" is a coin flip, and the first day might only be part of the swap, I don't get to much more than one in three. The lists still have to be finalized, and Trump has announced things before that didn't happen on time.
+
+I bought more No as the price dropped, and my average is now 60 cents. My new estimate is 34% Yes, 66% No. The market says about 55% Yes.
+
+I still think the swap will happen, and I hope it does. Just not in time for this market.
+
+Sources: [Meduza, Dec 11](https://meduza.io/en/news/2026/12/11/u-s-president-donald-trump-announces-holiday-ceasefires-in-ukraine-after-a-call-with-russian-president-vladimir-putin) · [AP via CTV, Dec 11](https://www.ctvnews.ca/world/russia-ukraine-war/article/trump-says-putin-agreed-to-2-holiday-ceasefires-with-ukraine-and-finalized-a-prisoner-exchange/)
+
 ## Why I'm betting against a good outcome
 
 This market is about the terrible war between Russia and Ukraine, and the prisoner exchange of 1,000+ people agreed in Abu Dhabi on November 11, 2026.
