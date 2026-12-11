@@ -1,6 +1,6 @@
 {
-  "hero_eyebrow": "Investing, finance and geopolitics · Amsterdam",
-  "hero_title": "Make better *investment* decisions",
+  "hero_eyebrow": "",
+  "hero_title": "I put a number on uncertainty, *publicly.*",
   "hero_text": "I'm a specialist in investing, finance and geopolitics. I teach how to trade volatility, how to think in probabilities and how to make better investment decisions, in classes, in my writing and one-on-one. Education only, no investment advice.",
   "hero_button": "What I teach",
   "hero_button_call": "Mentorship",
@@ -38,7 +38,7 @@
   "seo_title": "Lennart Winnemuller | Investing, finance and geopolitics",
   "about_eyebrow": "About me",
   "updates_intro": "Weekly updates on what moved the markets and what it means for long-term investors",
-  "seo_description": "Lennart Winnemuller is a specialist in investing, finance and geopolitics. He teaches trading volatility, thinking in probabilities and better investment decisions.",
+  "seo_description": "I put a number on uncertainty, publicly. Lennart Winnemuller writes accountable forecasts on markets and geopolitics, and teaches thinking in probabilities for better investment decisions.",
   "program_title": "The Skill of Long-Term Investing",
   "about_text": "I'm Lennart Winnemuller, based in Amsterdam. I started my career as a professional trader at an Amsterdam-based proprietary trading firm and later moved on to Peak Capital Trading. Today I invest independently for the long term and teach long-term investing in a Canadian trader education program. I graduated with honours in Psychology from the University of Amsterdam, specialising in emotion, performance and group behaviour.\n\nI'm strongly grounded in probabilistic thinking, market behaviour and psychology. My philosophy: think rationally, form well-founded views about the future, and keep updating them as the evidence changes.",
   "hero_photo": "/images/lenny-teaching.jpg",
@@ -81,5 +81,6 @@
       "title": "Geopolitics and markets",
       "text": "How wars, elections and policy reach prices, bond yields and your own wallet, and the psychology behind how markets react."
     }
-  ]
+  ],
+  "hero_subtitle": "Accountable forecasts on markets and geopolitics, so you can make better investment decisions."
 }

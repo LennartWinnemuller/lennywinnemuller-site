@@ -68,6 +68,7 @@ nav.menu a.book { color: var(--accent); font-weight: 600; }
 .opening + section { padding-top: 44px; }
 .opening-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; }
 .opening h1 { margin-bottom: 22px; }
+.opening .hero-text { color: var(--muted); max-width: 34em; margin-bottom: 1.4em; }
 
 figure { margin: 0; }
 figcaption { font-size: .8rem; color: var(--muted); margin-top: 8px; border-top: 1px solid var(--hair); padding-top: 7px; }

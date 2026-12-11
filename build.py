@@ -283,9 +283,10 @@ def build_home():
   <section class="opening">
     <div class="wrap"><div class="opening-grid">
       <div>
-        <p class="kicker">{e(h['hero_eyebrow'])}</p>
+        {f'<p class="kicker">{e(h["hero_eyebrow"])}</p>' if str(h.get('hero_eyebrow') or '').strip() else ''}
         <h1>{md_inline(h['hero_title'])}</h1>
-        <p class="deck">{e(h['hero_text'])}</p>
+        {f'<p class="deck">{e(h["hero_subtitle"])}</p>' if str(h.get('hero_subtitle') or '').strip() else ''}
+        <p class="hero-text">{e(h['hero_text'])}</p>
         <div class="actions">{link_button(h['hero_button'], '#teaching')}{link_button(h['hero_button_call'], '/mentorship/', False)}</div>
       </div>
       {figure(h.get('hero_photo'), h.get('hero_caption'), 'figure tall', eager=True)}
