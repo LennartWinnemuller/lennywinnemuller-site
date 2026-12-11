@@ -65,8 +65,9 @@ collections:
         label: "Homepage"
         file: content/pages/home.json
         fields:
-          - { label: "Top of the page: small line", name: hero_eyebrow, widget: string }
+          - { label: "Top of the page: small line", name: hero_eyebrow, widget: string, required: false }
           - { label: "Top of the page: title", name: hero_title, widget: string }
+          - { label: "Top of the page: subtitle (under the title)", name: hero_subtitle, widget: string, required: false }
           - { label: "Top of the page: text", name: hero_text, widget: text }
           - { label: "Top of the page: button (goes to 'What I teach')", name: hero_button, widget: string }
           - { label: "Top of the page: link text (goes to Mentorship)", name: hero_button_call, widget: string }
