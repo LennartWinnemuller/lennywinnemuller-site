@@ -86,10 +86,6 @@ I still think the swap will happen, and I hope it does. Just not in time for thi
 
 Later that evening, I lowered my estimate further, to 25% Yes at most. I said so publicly, in a reply to a post by prediction market trader @tsybka. Not all details are finished. If the lists weren't ready before, they won't be ready just after one call with Trump. Ukraine still wants civilians and perhaps Azov fighters on them. Putin only tentatively mentioned December 15 or 16, and Zelensky gave no clear date. A first batch is possible, but a full exchange of 1,000+ before the end of December 15 is very unlikely.
 
-![](/images/tsybka-handle.jpg)
-
-*Replying to @tsybka on X.*
-
 ![](/images/tweet-prisoner-swap-25.jpg)
 
 *My reply to @tsybka on X, December 11.*
