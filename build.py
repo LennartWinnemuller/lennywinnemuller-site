@@ -47,8 +47,8 @@ SOCIAL = [(name, S.get(key)) for key, name in [('instagram', 'Instagram'), ('x',
 
 PERSON = {
     "@type": "Person", "@id": PERSON_ID, "name": "Lennart Winnemuller", "alternateName": ["Lenny Winnemuller", "Lenny"], "url": SITE + "/",
-    "image": PHOTO, "jobTitle": "Investment, finance and geopolitics specialist",
-    "description": "Specialist in investing, finance and geopolitics who teaches trading volatility, thinking in probabilities and better investment decisions, through classes, writing and one-on-one mentorship. Education and coaching only, no investment advice.",
+    "image": PHOTO, "jobTitle": "Investing, trading and market psychology specialist",
+    "description": "Specialist in investing, trading and market psychology who publishes his reasoning and probabilities before the outcome and teaches thinking in probabilities and better investment decisions, through classes, writing and one-on-one mentorship. Education and coaching only, no investment advice.",
     "email": "mailto:" + S['email'],
     "address": {"@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL"},
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Amsterdam"},
