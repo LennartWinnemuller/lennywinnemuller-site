@@ -74,6 +74,24 @@ My estimate: 6-7% Yes. At 86 cents for No, the market says about 14%.
 
 I hope I'm wrong.
 
+## Update, December 11
+
+After a call with Putin, Trump announced that the prisoner swap is finalized: 1,702 people from each side, 3,404 in total. According to the Kremlin, Putin proposed to carry it out on December 15 and 16. Kyiv hasn't confirmed the date yet.
+
+This changes my number, but less than the market thinks. Everything that is released before the end of December 15 counts toward the 1,000. Anything on December 16 is too late. If Putin's "15 or 16" is a coin flip, and the first day might only be part of the swap, I don't get to much more than one in three. The lists still have to be finalized, and Trump has announced things before that didn't happen on time.
+
+I bought more No as the price dropped, and my average is now 60 cents. My new estimate is 34% Yes, 66% No. The market says about 55% Yes.
+
+I still think the swap will happen, and I hope it does. Just not in time for this market.
+
+Later that evening, I lowered my estimate further, to 25% Yes at most, and said so publicly. Not all details are finished. If the lists weren't ready before, they won't be ready just after one call with Trump. Ukraine still wants civilians and perhaps Azov fighters on them. Putin only tentatively mentioned December 15 or 16, and Zelensky gave no clear date. A first batch is possible, but a full exchange of 1,000+ before the end of December 15 is very unlikely.
+
+![](/images/tweet-prisoner-swap-25.jpg)
+
+*My post on X, December 11.*
+
+Sources: [Meduza, Dec 11](https://meduza.io/en/news/2026/12/11/u-s-president-donald-trump-announces-holiday-ceasefires-in-ukraine-after-a-call-with-russian-president-vladimir-putin) · [AP via CTV, Dec 11](https://www.ctvnews.ca/world/russia-ukraine-war/article/trump-says-putin-agreed-to-2-holiday-ceasefires-with-ukraine-and-finalized-a-prisoner-exchange/)
+
 ## Sources
 
 The deal: [Censor.net, Nov 14](https://censor.net/en/news/4033728/lubinets-revealed-details-of-the-major-prisoner-exchange-following-talks-in-the-uae) · [Kommersant, Nov 16](https://www.kommersant.ru/doc/9110370)
