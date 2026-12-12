@@ -178,7 +178,7 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
 <body>
 {ann}<header class="mast">
   <div class="wrap">
-    <div class="mast-top"><span>Amsterdam · Education and coaching, no investment advice</span><span>{latest}</span></div>
+    <div class="mast-top"><span></span><span>{latest}</span></div>
     <a class="brand" href="/">Lennart Winnemuller</a>
     <nav class="menu" aria-label="Main">{nav}</nav>
   </div>
