@@ -84,6 +84,12 @@ I bought more No as the price dropped, and my average is now 60 cents. My new es
 
 I still think the swap will happen, and I hope it does. Just not in time for this market.
 
+Later that evening, I lowered my estimate further, to 25% Yes at most, and said so publicly. Not all details are finished. If the lists weren't ready before, they won't be ready just after one call with Trump. Ukraine still wants civilians and perhaps Azov fighters on them. Putin only tentatively mentioned December 15 or 16, and Zelensky gave no clear date. A first batch is possible, but a full exchange of 1,000+ before the end of December 15 is very unlikely.
+
+![](/images/tweet-prisoner-swap-25.jpg)
+
+*My post on X, December 11.*
+
 Sources: [Meduza, Dec 11](https://meduza.io/en/news/2026/12/11/u-s-president-donald-trump-announces-holiday-ceasefires-in-ukraine-after-a-call-with-russian-president-vladimir-putin) · [AP via CTV, Dec 11](https://www.ctvnews.ca/world/russia-ukraine-war/article/trump-says-putin-agreed-to-2-holiday-ceasefires-with-ukraine-and-finalized-a-prisoner-exchange/)
 
 ## Sources
