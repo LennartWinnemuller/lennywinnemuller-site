@@ -143,7 +143,13 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
     if announce and str(S.get('announce_text') or '').strip():
         link = f' · <a href="{e(S.get("announce_url") or S["cta_link"])}">{e(S.get("announce_link"))}</a>' if str(S.get('announce_link') or '').strip() else ''
         ann = f'<div class="announce">{e(S["announce_text"])}{link}</div>\n'
-    latest = f'<a href="{POSTS[0]["path"]}">Latest update: {POSTS[0]["date_label"]}</a>' if POSTS else 'Education and coaching, no investment advice'
+    # Latest update = the most recently published or edited post (an 'updated' date counts too).
+    if POSTS:
+        lp = max(POSTS, key=lambda p: (p['updated'], p['date']))
+        ld = datetime.date.fromisoformat(lp['updated'])
+        latest = f'<a href="{lp["path"]}">Latest update: {ld.strftime("%A ") + str(ld.day) + ld.strftime(" %B %Y")}</a>'
+    else:
+        latest = 'Education and coaching, no investment advice'
     fnav = ''.join(f'<a href="{h}">{t}</a>' for h, t in [('/', 'Home')] + NAV + [('/privacy/', 'Privacy policy')])
     title, desc = e(title), e(desc)
     og_image = e(absolute(image) if image else PHOTO)

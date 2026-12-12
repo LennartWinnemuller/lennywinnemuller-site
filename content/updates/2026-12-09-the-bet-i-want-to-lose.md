@@ -1,6 +1,7 @@
 ---
 title: The bet I want to lose
 date: 2026-12-09
+updated: 2026-12-12
 url: the-bet-i-want-to-lose
 description: A 1,000+ prisoner swap between Russia and Ukraine was agreed four weeks ago. I'm betting it won't happen by December 15, and I hope I'm wrong.
 image: /images/ukraine-russia-brick-wall.jpg
