@@ -121,7 +121,7 @@ The TOI article, combined with the rule on conflicting reports, changes the prob
 
 Since my analysis, the bids for Yes in the order book stepped up, and the market priced Yes at 48%. After this news I sold my position with a 28% gain, because the price was now above my estimated fair value.
 
-## Update, December 14
+## Update, December 14, 2026
 
 The referee has spoken. On December 12 the market issued a clarification: the strike of December 4 counts. The official IDF statement and the consensus of credible reporting (Reuters, Al Jazeera, Haaretz, SANA) place it in the security zone in southern Syria, which is Syrian territory. The later Times of Israel report about "600 metres inside Israeli-held territory" was judged to be a single report that does not outweigh the totality of information. The market now resolves Yes.
 
