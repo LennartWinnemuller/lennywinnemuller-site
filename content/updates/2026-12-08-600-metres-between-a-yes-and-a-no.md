@@ -120,3 +120,13 @@ For my thesis, this makes a Yes resolution more ambiguous. The rules say:
 The TOI article, combined with the rule on conflicting reports, changes the probabilities. My new estimate: 35% Yes.
 
 Since my analysis, the bids for Yes in the order book stepped up, and the market priced Yes at 48%. After this news I sold my position with a 28% gain, because the price was now above my estimated fair value.
+
+## Update, December 14, 2026
+
+The referee has spoken. On December 12 the market issued a clarification: the strike of December 4 counts. The official IDF statement and the consensus of credible reporting (Reuters, Al Jazeera, Haaretz, SANA) place it in the security zone in southern Syria, which is Syrian territory. The later Times of Israel report about "600 metres inside Israeli-held territory" was judged to be a single report that does not outweigh the totality of information. The market now resolves Yes.
+
+So my original call of 70% Yes was right. But I sold my position on December 9 at 48 cents, after that same Times of Israel report made me drop my estimate to 35%. I still booked a profit of $109 (+28%). Had I held, it would have been around $649.
+
+The lesson is the same one I learned with the Russia–EU market: when the rules lean on a "consensus of credible reporting", one later article rarely flips the outcome. Official sources and the weight of reporting decide, not the newest headline. My first read was the better one. Next time a single report makes me want to change my mind by 35 points, I'll ask whether it can really outweigh everything that came before it.
+
+For my track record I score the probability at entry: 70% Yes, outcome Yes, Brier score 0.09.
