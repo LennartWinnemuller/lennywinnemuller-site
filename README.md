@@ -1,8 +1,8 @@
-# lennywinnemuller.com
+# lennartwinnemuller.com (formerly lennywinnemuller.com)
 
 Static site for Lennart Winnemuller, hosted on Netlify. Netlify runs `python3 build.py` on every push and publishes `public/`.
 
-Everything is editable in the editor at https://lennywinnemuller.com/admin:
+Everything is editable in the editor at https://lennartwinnemuller.com/admin:
 
 - **Market updates:** saved as Markdown in `content/updates/`.
 - **Pages** (homepage, about, market updates page, program, site settings): saved as JSON in `content/pages/`. Field names must match `admin/config.yml`.

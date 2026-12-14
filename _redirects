@@ -1,3 +1,6 @@
+# Old domain: every page moves to the same page on lennartwinnemuller.com
+https://lennywinnemuller.com/*  https://lennartwinnemuller.com/:splat  301!
+https://www.lennywinnemuller.com/*  https://lennartwinnemuller.com/:splat  301!
 /privacy.html  /privacy/  301
 /workshop  /  301
 /workshop/  /  301
