@@ -19,6 +19,11 @@
 ### All updates, newest first
 {{UPDATES}}
 
+## Forecast log
+- Public log of Lennart's probability forecasts on markets, macro and geopolitics, logged before the outcome with the market price at that moment, misses included, scored with Brier and skill score against the market, and timestamped with OpenTimestamps and the Wayback Machine. Starts 1 January 2027.
+- https://lennartwinnemuller.com/forecasts/ (data: https://lennartwinnemuller.com/forecasts/log.json)
+- Portfolio: his own long-term portfolio against the S&P 500 (total return), year by year, in percentages only, USD and EUR. Results only, no holdings or trades. Education, not advice: https://lennartwinnemuller.com/portfolio/
+
 ## Mentorship: the six-month coaching program, The Skill of Long-Term Investing
 - Six months of personal 1:1 coaching, fully online, in four phases: foundation; understanding businesses and value; valuation and the thesis; behavior and independence
 - Weekly 60-minute 1:1 sessions, weekly study material and assignments, an exam and thesis defense every two weeks, and 90-minute reviews after 3 and after 6 months

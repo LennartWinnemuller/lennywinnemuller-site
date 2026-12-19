@@ -1,0 +1,92 @@
+# Makes the forecast log tamper-evident.
+# On every change on main to the forecast log, the portfolio log (incl. sealed decision fingerprints) or the rules of either page:
+#   1. saves an exact copy in static/forecasts/proofs/ and stamps it with OpenTimestamps (Bitcoin blockchain),
+#   2. asks the Wayback Machine to archive /forecasts/ once the new version is live.
+# Once a day it upgrades pending proofs, so they can be verified without the calendar servers.
+name: Timestamp forecast log
+
+on:
+  push:
+    branches: [main]
+    paths: ['content/forecasts/log.json', 'content/pages/forecasts.json', 'content/portfolio/portfolio.json', 'content/pages/portfolio.json']
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forecast-timestamps
+  cancel-in-progress: false
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install OpenTimestamps client
+        run: pip install opentimestamps-client
+
+      - name: Save and stamp a copy of the log and the rules
+        id: stamp
+        if: github.event_name != 'schedule'
+        run: |
+          dir=static/forecasts/proofs
+          ts=$(date -u +%Y%m%dT%H%M%SZ)
+          stamped=""
+          for pair in "log:content/forecasts/log.json" "rules:content/pages/forecasts.json" "portfolio:content/portfolio/portfolio.json" "portfolio_rules:content/pages/portfolio.json"; do
+            name=${pair%%:*}; src=${pair#*:}
+            latest=$(ls "$dir"/$name-*.json 2>/dev/null | sort | tail -n 1 || true)
+            if [ -n "$latest" ] && cmp -s "$latest" "$src"; then
+              echo "$name unchanged since the last proof."
+              continue
+            fi
+            f="$dir/$name-$ts.json"
+            cp "$src" "$f"
+            ots stamp "$f"
+            echo "Stamped $f, sha256 $(sha256sum "$f" | cut -d' ' -f1)"
+            stamped="$stamped https://lennartwinnemuller.com/${f#static/}"
+          done
+          echo "urls=$stamped" >> "$GITHUB_OUTPUT"
+
+      - name: Upgrade pending proofs
+        run: |
+          for f in static/forecasts/proofs/*.ots; do
+            [ -e "$f" ] || continue
+            ots upgrade "$f" || true
+          done
+          rm -f static/forecasts/proofs/*.bak
+
+      - name: Commit proofs
+        run: |
+          git config user.name "forecast-timestamps"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add static/forecasts/proofs
+          if git diff --cached --quiet; then
+            echo "No new or upgraded proofs."
+          else
+            git commit -m "Forecast log: timestamp proofs"
+            git push
+          fi
+
+      - name: Archive the page on the Wayback Machine
+        if: steps.stamp.outputs.urls != ''
+        run: |
+          # Give Netlify time to publish the new version (with the new proof) first.
+          sleep 300
+          for url in https://lennartwinnemuller.com/forecasts/ https://lennartwinnemuller.com/portfolio/ https://lennartwinnemuller.com/forecasts/log.json ${{ steps.stamp.outputs.urls }}; do
+            for i in 1 2 3; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 120 "https://web.archive.org/save/$url" || echo 000)
+              echo "$url -> $code"
+              [ "$code" = "200" ] && break
+              sleep 60
+            done
+          done
