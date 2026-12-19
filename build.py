@@ -11,14 +11,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'public')
 SITE = 'https://lennartwinnemuller.com'
 PERSON_ID = SITE + '/#lenny'
-NAV = [('/about/', 'About me'), ('/updates/', 'Market updates'), ('/forecasts/', 'Forecasts'), ('/mentorship/', 'Mentorship')]
+NAV = [('/about/', 'About me'), ('/updates/', 'Market updates'), ('/forecasts/', 'Track record'), ('/mentorship/', 'Mentorship')]
 
 
 def load(name):
     return json.load(open(os.path.join(HERE, 'content', 'pages', name + '.json'), encoding='utf-8'))
 
 
-C = {n: load(n) for n in ['site', 'home', 'about', 'updates', 'program', 'mentorship', 'forecasts']}
+C = {n: load(n) for n in ['site', 'home', 'about', 'updates', 'program', 'mentorship', 'forecasts', 'portfolio']}
 S = C['site']
 
 
@@ -632,35 +632,73 @@ def build_post(p):
 
 # ---------- forecast log ----------
 
+MIN_SKILL_N = 30   # the headline skill score only shows from this many scored forecasts on
+MIN_SUB_N = 10     # per month / per category
+
+
+def num_or_none(v):
+    return float(v) if v not in (None, '') else None
+
+
 def load_forecasts():
     """The public forecast log: content/forecasts/log.json is the single source."""
     data = json.load(open(os.path.join(HERE, 'content', 'forecasts', 'log.json'), encoding='utf-8'))
     rows = []
     for f in data.get('forecasts', []):
         r = dict(f)
-        r['p'] = float(f['probability']) / 100
-        b = f.get('benchmark')
-        r['m'] = float(b) / 100 if b not in (None, '') else None
+        r['type'] = str(f.get('type') or 'binary').strip().lower()
         r['outcome'] = str(f.get('outcome') or 'open').strip().lower()
-        o = {'yes': 1, 'no': 0}.get(r['outcome'])
-        r['o'] = o
-        r['brier'] = (r['p'] - o) ** 2 if o is not None else None
-        r['mbrier'] = (r['m'] - o) ** 2 if o is not None and r['m'] is not None else None
+        r['brier'] = r['mbrier'] = r['o'] = r['m'] = r['clv'] = r['hit'] = None
+        if r['type'] == 'range':
+            r['low'], r['high'], r['actual'] = num_or_none(f.get('low')), num_or_none(f.get('high')), num_or_none(f.get('actual'))
+            r['conf'] = float(f.get('probability') or 80) / 100
+            if r['outcome'] == 'resolved' and r['actual'] is not None:
+                r['hit'] = r['low'] <= r['actual'] <= r['high']
+        else:
+            r['p'] = float(f['probability']) / 100
+            r['m'] = num_or_none(f.get('benchmark'))
+            r['m'] = r['m'] / 100 if r['m'] is not None else None
+            close = num_or_none(f.get('closing'))
+            # Closing line value: did the market price move towards my side after I logged it?
+            if close is not None and r['m'] is not None and r['p'] != r['m']:
+                r['clv'] = (close / 100 - r['m']) * (1 if r['p'] > r['m'] else -1) > 0
+            o = {'yes': 1, 'no': 0}.get(r['outcome'])
+            r['o'] = o
+            if o is not None:
+                r['brier'] = (r['p'] - o) ** 2
+                r['mbrier'] = (r['m'] - o) ** 2 if r['m'] is not None else None
+                r['hit'] = (r['p'] > .5) == (o == 1) if r['p'] != .5 else None
         rows.append(r)
     rows.sort(key=lambda r: (r['date'], r['id']), reverse=True)
     return rows
 
 
-def forecast_scores(rows):
+def skill_interval(vs, n_boot=4000):
+    """90% bootstrap interval of the skill score: how sure can we be it isn't luck?"""
+    import random
+    rng = random.Random(42)
+    k, out = len(vs), []
+    for _ in range(n_boot):
+        s = [vs[rng.randrange(k)] for _ in range(k)]
+        mk = sum(r['mbrier'] for r in s)
+        if mk > 0:
+            out.append(1 - sum(r['brier'] for r in s) / mk)
+    out.sort()
+    return (out[int(.05 * len(out))], out[int(.95 * len(out)) - 1]) if out else (None, None)
+
+
+def forecast_scores(rows, interval=False):
     scored = [r for r in rows if r['brier'] is not None]
     vs = [r for r in scored if r['mbrier'] is not None]
-    out = {'n': len(scored), 'brier': None, 'n_vs': len(vs), 'mine_vs': None, 'market': None, 'skill': None}
+    out = {'n': len(scored), 'brier': None, 'n_vs': len(vs), 'mine_vs': None, 'market': None, 'skill': None, 'lo': None, 'hi': None}
     if scored:
         out['brier'] = sum(r['brier'] for r in scored) / len(scored)
     if vs:
         out['mine_vs'] = sum(r['brier'] for r in vs) / len(vs)
         out['market'] = sum(r['mbrier'] for r in vs) / len(vs)
         out['skill'] = 1 - out['mine_vs'] / out['market'] if out['market'] > 0 else None
+        if interval and len(vs) >= MIN_SKILL_N:
+            out['lo'], out['hi'] = skill_interval(vs)
     return out
 
 
@@ -668,6 +706,10 @@ def fmt_num(x, digits=3, signed=False):
     if x is None:
         return '–'
     return (f'{x:+.{digits}f}' if signed else f'{x:.{digits}f}').replace('-', '−')
+
+
+def fmt_val(x):
+    return '–' if x is None else (f'{x:,.0f}' if abs(x) >= 100 else f'{x:,.2f}'.rstrip('0').rstrip('.'))
 
 
 def fmt_date(d):
@@ -678,24 +720,31 @@ def fmt_date(d):
 def benchmark_cell(r):
     label = str(r.get('benchmark_label') or 'none').strip().lower()
     if r['m'] is None:
-        return '<span class="muted">none</span>' if label == 'none' else f'<span class="muted">{e(label)}</span>'
+        return f'<span class="muted">{e(label)}</span>'
     return f'{r["m"] * 100:.0f}% <span class="muted">{e(label)}</span>'
 
 
+def question_cell(r):
+    src = f' <a class="src" href="{e(r["source"])}" rel="noopener" target="_blank">post</a>' if str(r.get('source') or '').strip() else ''
+    rule = f'<span class="rule">{e(r["resolution"])}</span>' if str(r.get('resolution') or '').strip() else ''
+    return f'<th scope="row">{e(r["question"])}{src}{rule}</th>'
+
+
+def mark(hit):
+    return '' if hit is None else (' <span class="hit">✓</span>' if hit else ' <span class="miss">✕</span>')
+
+
 def forecast_table(rows, resolved):
+    rows = [r for r in rows if r['type'] != 'range']
     if not rows:
         return '<p class="muted">' + ('Resolved questions appear here, hits and misses alike.' if resolved else 'The log starts on 1 January 2027. New forecasts appear here first.') + '</p>'
     head = '<th scope="col">Logged</th><th scope="col">Question</th><th scope="col">Category</th><th scope="col" class="num">My %</th><th scope="col">Benchmark</th>'
     head += '<th scope="col">Outcome</th><th scope="col" class="num">Brier</th><th scope="col" class="num">Market Brier</th>' if resolved else '<th scope="col">Resolves</th>'
     body = ''
     for r in rows:
-        src = f' <a class="src" href="{e(r["source"])}" rel="noopener" target="_blank">post</a>' if str(r.get('source') or '').strip() else ''
-        q = f'<th scope="row">{e(r["question"])}{src}' + (f'<span class="rule">{e(r["resolution"])}</span>' if str(r.get('resolution') or '').strip() else '') + '</th>'
-        cells = f'<td><time datetime="{e(r["date"])}">{fmt_date(r["date"])}</time></td>{q}<td>{e(r.get("category"))}</td><td class="num">{r["p"] * 100:.0f}%</td><td>{benchmark_cell(r)}</td>'
+        cells = f'<td><time datetime="{e(r["date"])}">{fmt_date(r["date"])}</time></td>{question_cell(r)}<td>{e(r.get("category"))}</td><td class="num">{r["p"] * 100:.0f}%</td><td>{benchmark_cell(r)}</td>'
         if resolved:
-            hit = r['o'] is not None and (r['p'] >= .5) == (r['o'] == 1) and r['p'] != .5
-            mark = '' if r['o'] is None else (' <span class="hit">✓</span>' if hit else ' <span class="miss">✕</span>')
-            cells += f'<td>{e(r["outcome"].capitalize())}{mark}' + (f'<span class="rule">{fmt_date(r["resolved_on"])}</span>' if r.get('resolved_on') else '') + '</td>'
+            cells += f'<td>{e(r["outcome"].capitalize())}{mark(r["hit"])}' + (f'<span class="rule">{fmt_date(r["resolved_on"])}</span>' if r.get('resolved_on') else '') + '</td>'
             cells += f'<td class="num">{fmt_num(r["brier"])}</td><td class="num">{fmt_num(r["mbrier"])}</td>'
         else:
             cells += f'<td>{fmt_date(r["resolves"])}</td>'
@@ -703,93 +752,153 @@ def forecast_table(rows, resolved):
     return f'<div class="table-scroll"><table class="log"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def monthly_table(rows):
-    """One line per month in which questions resolved, plus the running total."""
-    months = sorted({str(r.get('resolved_on') or r['resolves'])[:7] for r in rows if r['brier'] is not None})
-    if not months:
-        return '<p class="muted">The first questions resolve in 2027. The monthly score appears here as soon as they do.</p>'
+def range_table(rows):
+    rows = [r for r in rows if r['type'] == 'range']
+    if not rows:
+        return '<p class="muted">Range forecasts ("80% sure it ends between X and Y") appear here. They are scored on how often the outcome lands inside the range.</p>'
+    head = '<th scope="col">Logged</th><th scope="col">Question</th><th scope="col">Category</th><th scope="col">My range</th><th scope="col" class="num">Confidence</th><th scope="col">Resolves</th><th scope="col">Outcome</th>'
     body = ''
-    for m in months:
-        in_month = [r for r in rows if r['brier'] is not None and str(r.get('resolved_on') or r['resolves'])[:7] == m]
-        upto = [r for r in rows if r['brier'] is not None and str(r.get('resolved_on') or r['resolves'])[:7] <= m]
-        a, c = forecast_scores(in_month), forecast_scores(upto)
-        label = datetime.date.fromisoformat(m + '-01').strftime('%B %Y')
-        body += (f'<tr><th scope="row">{label}</th><td class="num">{a["n"]}</td><td class="num">{fmt_num(a["brier"])}</td><td class="num">{fmt_num(a["market"])}</td>'
-                 f'<td class="num">{fmt_num(a["skill"], 2, True)}</td><td class="num">{c["n"]}</td><td class="num">{fmt_num(c["skill"], 2, True)}</td></tr>')
-    head = ('<th scope="col">Month resolved</th><th scope="col" class="num">Scored</th><th scope="col" class="num">My Brier</th><th scope="col" class="num">Market Brier</th>'
-            '<th scope="col" class="num">Skill vs market</th><th scope="col" class="num">Total scored</th><th scope="col" class="num">Total skill</th>')
-    return f'<div class="table-scroll"><table class="log"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+    for r in rows:
+        unit = e(r.get('unit') or '')
+        band = f'{fmt_val(r["low"])} – {fmt_val(r["high"])} {unit}'.strip()
+        out = '<span class="muted">open</span>' if r['outcome'] == 'open' else ('<span class="muted">void</span>' if r['outcome'] == 'void' else f'{fmt_val(r["actual"])} {unit}{mark(r["hit"])}')
+        body += (f'<tr id="f-{e(r["id"])}"><td><time datetime="{e(r["date"])}">{fmt_date(r["date"])}</time></td>{question_cell(r)}<td>{e(r.get("category"))}</td>'
+                 f'<td>{band}</td><td class="num">{r["conf"] * 100:.0f}%</td><td>{fmt_date(r["resolves"])}</td><td>{out}</td></tr>')
+    done = [r for r in rows if r['hit'] is not None]
+    summary = ''
+    for c in sorted({r['conf'] for r in done}):
+        g = [r for r in done if r['conf'] == c]
+        summary += f'<li>{c * 100:.0f}% ranges: the outcome landed inside {sum(r["hit"] for r in g)} of {len(g)} times ({sum(r["hit"] for r in g) / len(g) * 100:.0f}%)</li>'
+    summary = f'<ul class="ruled small">{summary}</ul>' if summary else ''
+    return f'<div class="table-scroll"><table class="log"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>{summary}'
 
 
-def calibration_table(rows):
-    """Per probability band: how often did it actually happen?"""
+def resolved_month(r):
+    return str(r.get('resolved_on') or r['resolves'])[:7]
+
+
+def sub_skill(s):
+    return fmt_num(s['skill'], 2, True) if s['n_vs'] >= MIN_SUB_N else f'<span class="muted">n &lt; {MIN_SUB_N}</span>'
+
+
+def group_table(rows, key, first_col, label_fn, empty):
+    scored = [r for r in rows if r['brier'] is not None]
+    groups = sorted({key(r) for r in scored})
+    if not groups:
+        return f'<p class="muted">{empty}</p>'
+    body = ''
+    for g in groups:
+        s = forecast_scores([r for r in scored if key(r) == g])
+        body += f'<tr><th scope="row">{e(label_fn(g))}</th><td class="num">{s["n"]}</td><td class="num">{fmt_num(s["brier"])}</td><td class="num">{fmt_num(s["market"])}</td><td class="num">{sub_skill(s)}</td></tr>'
+    head = f'<th scope="col">{first_col}</th><th scope="col" class="num">Scored</th><th scope="col" class="num">My Brier</th><th scope="col" class="num">Market Brier</th><th scope="col" class="num">Skill vs market</th>'
+    return f'<div class="table-scroll"><table class="log narrow-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def calibration_chart(rows):
+    """Dots: per 10% band, the average probability I gave against how often it happened. On the diagonal = well calibrated."""
     scored = [r for r in rows if r['o'] is not None]
     if not scored:
-        return '<p class="muted">Calibration needs resolved questions. It fills in as the year goes on.</p>'
-    bands = [(0, .1), (.1, .2), (.2, .3), (.3, .4), (.4, .5), (.5, .6), (.6, .7), (.7, .8), (.8, .9), (.9, 1.01)]
-    body = ''
-    for lo, hi in bands:
-        b = [r for r in scored if lo <= r['p'] < hi]
+        return '<p class="muted">The calibration chart fills in as questions resolve. When I say 80%, it should happen about 8 times out of 10: dots on the diagonal.</p>'
+    W, H, L, B, T, R = 420, 360, 46, 42, 14, 14
+    pw, ph = W - L - R, H - T - B
+    x = lambda v: L + v * pw
+    y = lambda v: T + (1 - v) * ph
+    grid = ''
+    for t in (0, .25, .5, .75, 1):
+        grid += f'<line x1="{x(0)}" x2="{x(1)}" y1="{y(t):.1f}" y2="{y(t):.1f}" class="cg"/><text x="{L - 8}" y="{y(t) + 4:.1f}" text-anchor="end">{t * 100:.0f}%</text>'
+        grid += f'<text x="{x(t):.1f}" y="{H - B + 18}" text-anchor="middle">{t * 100:.0f}%</text>'
+    dots, rows_html = '', ''
+    for i in range(10):
+        lo, hi = i / 10, (i + 1) / 10
+        b = [r for r in scored if lo <= r['p'] < hi or (i == 9 and r['p'] == 1)]
         if not b:
             continue
-        said = sum(r['p'] for r in b) / len(b) * 100
-        happened = sum(r['o'] for r in b) / len(b) * 100
-        body += f'<tr><th scope="row">{lo * 100:.0f}–{min(hi, 1) * 100:.0f}%</th><td class="num">{len(b)}</td><td class="num">{said:.0f}%</td><td class="num">{happened:.0f}%</td></tr>'
-    head = '<th scope="col">I said</th><th scope="col" class="num">Forecasts</th><th scope="col" class="num">Average %</th><th scope="col" class="num">Happened</th>'
-    return f'<div class="table-scroll"><table class="log narrow-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+        said = sum(r['p'] for r in b) / len(b)
+        happened = sum(r['o'] for r in b) / len(b)
+        rad = 5 + min(len(b), 30) ** .5 * 1.6
+        tip = f'Said {lo * 100:.0f}–{hi * 100:.0f}% (average {said * 100:.0f}%): happened {happened * 100:.0f}% of {len(b)} forecasts'
+        dots += f'<circle cx="{x(said):.1f}" cy="{y(happened):.1f}" r="{rad:.1f}" class="cd"><title>{tip}</title></circle>'
+        rows_html += f'<tr><th scope="row">{lo * 100:.0f}–{hi * 100:.0f}%</th><td class="num">{len(b)}</td><td class="num">{said * 100:.0f}%</td><td class="num">{happened * 100:.0f}%</td></tr>'
+    svg = (f'<svg class="calib" viewBox="0 0 {W} {H}" role="img" aria-label="Calibration chart: probability I gave against how often it happened">'
+           f'{grid}<line x1="{x(0)}" y1="{y(0)}" x2="{x(1)}" y2="{y(1)}" class="cdiag"/>'
+           f'<text x="{x(.97):.1f}" y="{y(.97) + 16:.1f}" text-anchor="end" class="cnote">perfect calibration</text>{dots}'
+           f'<text x="{L + pw / 2}" y="{H - 4}" text-anchor="middle" class="caxis">Probability I gave</text>'
+           f'<text transform="translate(12 {T + ph / 2}) rotate(-90)" text-anchor="middle" class="caxis">How often it happened</text></svg>')
+    table = (f'<details class="modules"><summary>Show as table</summary><div class="table-scroll"><table class="log narrow-table"><thead><tr><th scope="col">I said</th>'
+             f'<th scope="col" class="num">Forecasts</th><th scope="col" class="num">Average %</th><th scope="col" class="num">Happened</th></tr></thead><tbody>{rows_html}</tbody></table></div></details>')
+    return svg + '<p class="muted small">Bigger dot = more forecasts. Hover a dot for the numbers.</p>' + table
 
 
 def proof_list():
     """Every saved version of the log and the rules with its OpenTimestamps proof (made by the GitHub workflow)."""
-    files = glob.glob(os.path.join(HERE, 'static', 'forecasts', 'proofs', 'log-*.json')) + glob.glob(os.path.join(HERE, 'static', 'forecasts', 'proofs', 'rules-*.json'))
-    files.sort(key=lambda f: os.path.basename(f).split('-', 1)[1], reverse=True)
+    files = glob.glob(os.path.join(HERE, 'static', 'forecasts', 'proofs', '*-*.json'))
+    files.sort(key=lambda f: os.path.basename(f).rsplit('-', 1)[1], reverse=True)
     if not files:
         return '<p class="muted">The first proof is made automatically when this page goes live.</p>'
     import hashlib
+    labels = {'log': 'forecast log', 'rules': 'forecast rules', 'portfolio': 'portfolio log', 'portfolio_rules': 'portfolio rules'}
     items = ''
     for f in files[:12]:
         name = os.path.basename(f)
-        kind, stamp = name[:-5].split('-', 1)
+        kind, stamp = name[:-5].rsplit('-', 1)
         try:
             when = datetime.datetime.strptime(stamp, '%Y%m%dT%H%M%SZ').strftime('%d %b %Y, %H:%M UTC')
         except ValueError:
             when = stamp
         sha = hashlib.sha256(open(f, 'rb').read()).hexdigest()
         ots = f'<a href="/forecasts/proofs/{name}.ots">.ots proof</a>' if os.path.exists(f + '.ots') else '<span class="muted">proof pending</span>'
-        items += f'<li><span>{when}</span><a href="/forecasts/proofs/{name}">{'log file' if kind == 'log' else 'rules file'}</a>{ots}<code title="SHA-256">{sha[:16]}…</code></li>'
+        items += f'<li><span>{when}</span><a href="/forecasts/proofs/{name}">{labels.get(kind, kind)}</a>{ots}<code title="SHA-256">{sha[:16]}…</code></li>'
     more = f'<p class="muted small">{len(files) - 12} older versions are in the <a href="https://github.com/LennartWinnemuller/lennywinnemuller-site/tree/main/static/forecasts/proofs">public archive</a>.</p>' if len(files) > 12 else ''
     return f'<ul class="proofs">{items}</ul>{more}'
+
+
+def record_tabs(active):
+    tabs = [('/forecasts/', 'Forecasts'), ('/portfolio/', 'Portfolio')]
+    links = ''.join(f'<a href="{h}"' + (' aria-current="page"' if h == active else '') + f'>{t}</a>' for h, t in tabs)
+    return f'<nav class="tabs" aria-label="Track record">{links}</nav>'
 
 
 def build_forecasts():
     fc = C['forecasts']
     rows = FORECASTS
+    binary = [r for r in rows if r['type'] != 'range']
     open_rows = sorted([r for r in rows if r['outcome'] == 'open'], key=lambda r: (r['resolves'], r['id']))
     done = [r for r in rows if r['outcome'] != 'open']
-    sc = forecast_scores(rows)
-    board = [
-        ('Open', str(len(open_rows))),
-        ('Resolved', str(len(done))),
-        ('My Brier', fmt_num(sc['brier'])),
-        ('Market Brier', fmt_num(sc['market'])),
-        ('Skill vs market', fmt_num(sc['skill'], 2, True)),
-    ]
-    board_html = ''.join(f'<div><b>{v}</b>{e(k)}</div>' for k, v in board)
+    sc = forecast_scores(binary, interval=True)
+    if sc['n_vs'] >= MIN_SKILL_N and sc['skill'] is not None:
+        skill = f'<b>{fmt_num(sc["skill"], 2, True)}</b>Skill vs market<span>90% range {fmt_num(sc["lo"], 2, True)} to {fmt_num(sc["hi"], 2, True)} · n = {sc["n_vs"]}</span>'
+    else:
+        skill = f'<b class="pending">Too few yet</b>Skill vs market<span>Shown from {MIN_SKILL_N} scored forecasts · now {sc["n_vs"]}</span>'
+    clv = [r for r in binary if r['clv'] is not None]
+    clv_share = f'{sum(r["clv"] for r in clv) / len(clv) * 100:.0f}%' if clv else '–'
+    misses = sum(1 for r in binary if r['hit'] is False) + sum(1 for r in rows if r['type'] == 'range' and r['hit'] is False)
+    board = (f'<div class="lead-stat">{skill}</div>'
+             f'<div><b>{fmt_num(sc["brier"])}</b>My Brier<span>Market {fmt_num(sc["market"])} · lower is better</span></div>'
+             f'<div><b>{len(open_rows)} · {len(done)}</b>Open · resolved<span>{misses} misses, all still listed</span></div>'
+             f'<div><b>{clv_share}</b>Positive CLV<span>Price moved my way after logging · n = {len(clv)}</span></div>')
+    last = max([r['date'] for r in rows] + [str(r.get('resolved_on') or '') for r in rows if r.get('resolved_on')]) if rows else None
     body = f'''
   <section class="pagehead">
     <div class="wrap">
+      {record_tabs('/forecasts/')}
       <p class="kicker">{e(fc['eyebrow'])}</p>
       <h1>{e(fc['title'])}</h1>
       <p class="deck">{e(fc['intro'])}</p>
-      <div class="scoreboard">{board_html}</div>
-      <p class="muted small">Skill vs market above zero means my probabilities beat the market price at the time of the forecast. Lower Brier is better. Last change to the log: {fmt_date(max([r['date'] for r in rows] + [str(r.get('resolved_on') or '') for r in rows if r.get('resolved_on')])) if rows else 'none yet, the log starts on 1 January 2027'}. Data: <a href="/forecasts/log.json">JSON</a> · <a href="/forecasts/log.csv">CSV</a></p>
+      <div class="scoreboard">{board}</div>
+      <p class="muted small">Skill vs market above zero means my probabilities beat the market price at the time of the forecast; the 90% range shows how much of that could be luck. Last change to the log: {fmt_date(last) if last else 'none yet, the log starts on 1 January 2027'}. Data: <a href="/forecasts/log.json">JSON</a> · <a href="/forecasts/log.csv">CSV</a></p>
     </div>
   </section>
 
   <section>
-    <div class="wrap">
-      {sec_head('Open forecasts')}
-      {forecast_table(open_rows, False)}
+    <div class="wrap two-text">
+      <div>
+        {sec_head('Calibration')}
+        {calibration_chart(binary)}
+      </div>
+      <div>
+        {sec_head('Open forecasts')}
+        {forecast_table(open_rows, False)}
+      </div>
     </div>
   </section>
 
@@ -801,14 +910,21 @@ def build_forecasts():
   </section>
 
   <section>
+    <div class="wrap">
+      {sec_head('Range forecasts')}
+      {range_table(rows)}
+    </div>
+  </section>
+
+  <section>
     <div class="wrap two-text">
       <div>
         {sec_head('Score per month')}
-        {monthly_table(rows)}
+        {group_table(binary, resolved_month, 'Month resolved', lambda m: datetime.date.fromisoformat(m + '-01').strftime('%B %Y'), 'The first questions resolve in 2027. The monthly score appears here as soon as they do.')}
       </div>
       <div>
-        {sec_head('Calibration')}
-        {calibration_table(rows)}
+        {sec_head('Score per category')}
+        {group_table(binary, lambda r: str(r.get('category') or 'Other'), 'Category', str, 'Geopolitics, macro, markets: the split appears once questions resolve.')}
       </div>
     </div>
   </section>
@@ -840,15 +956,203 @@ def build_forecasts():
     # The raw log, so anyone can recompute the score.
     shutil.copy(os.path.join(HERE, 'content', 'forecasts', 'log.json'), os.path.join(OUT, 'forecasts', 'log.json'))
     import csv
-    cols = ['id', 'date', 'question', 'category', 'probability', 'benchmark', 'benchmark_label', 'resolves', 'resolution', 'outcome', 'resolved_on', 'source']
+    cols = ['id', 'type', 'date', 'question', 'category', 'probability', 'benchmark', 'benchmark_label', 'closing', 'low', 'high', 'unit',
+            'resolves', 'resolution', 'outcome', 'actual', 'resolved_on', 'source']
+    clean = lambda v: fmt_num(v, 4).replace('–', '').replace('−', '-')
     with open(os.path.join(OUT, 'forecasts', 'log.csv'), 'w', encoding='utf-8', newline='') as fh:
         w = csv.writer(fh)
         w.writerow(cols + ['brier', 'market_brier'])
         for r in sorted(rows, key=lambda r: (r['date'], r['id'])):
-            w.writerow([r.get(c, '') if r.get(c) is not None else '' for c in cols] + [fmt_num(r['brier'], 4).replace('–', '').replace('−', '-'), fmt_num(r['mbrier'], 4).replace('–', '').replace('−', '-')])
+            src = {k: v for k, v in r.items() if k in cols}
+            src['type'] = r['type']
+            w.writerow([src.get(c) if src.get(c) is not None else '' for c in cols] + [clean(r['brier']), clean(r['mbrier'])])
 
 
 FORECASTS = load_forecasts()
+
+# ---------- portfolio log ----------
+
+REVEAL_DAYS = 30
+
+
+def load_portfolio():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('seal', os.path.join(HERE, 'tools', 'seal_decision.py'))
+    seal = importlib.util.module_from_spec(spec); spec.loader.exec_module(seal)
+    data = json.load(open(os.path.join(HERE, 'content', 'portfolio', 'portfolio.json'), encoding='utf-8'))
+    for d in data.get('decisions', []):
+        d['revealed'] = bool(str(d.get('reasoning') or '').strip())
+        d['open_on'] = (datetime.date.fromisoformat(d['date']) + datetime.timedelta(days=REVEAL_DAYS)).isoformat()
+        if d['revealed'] and d.get('sealed') and seal.fingerprint(d) != d['sealed']:
+            raise SystemExit(f"Portfolio decision {d.get('id')} no longer matches its sealed fingerprint. Restore the original text.")
+    return data
+
+
+def index_series(returns):
+    out, v = [100.0], 100.0
+    for r in returns:
+        v *= 1 + r / 100
+        out.append(v)
+    return out
+
+
+def max_drawdown(series):
+    peak, dd = series[0], 0.0
+    for v in series:
+        peak = max(peak, v)
+        dd = min(dd, v / peak - 1)
+    return dd
+
+
+def volatility(returns):
+    if len(returns) < 6:
+        return None
+    m = sum(returns) / len(returns)
+    return (sum((r - m) ** 2 for r in returns) / (len(returns) - 1)) ** .5 * 12 ** .5
+
+
+def pct(x, signed=True, digits=1):
+    if x is None:
+        return '–'
+    return (f'{x:+.{digits}f}%' if signed else f'{x:.{digits}f}%').replace('-', '−')
+
+
+def line_chart(labels, a, b, name_a, name_b):
+    """Two lines on one axis, both indexed to 100, named at their ends."""
+    W, H, L, R, T, B = 760, 320, 44, 150, 14, 34
+    pw, ph = W - L - R, H - T - B
+    lo, hi = min(a + b), max(a + b)
+    pad = max((hi - lo) * .1, 2)
+    lo, hi = lo - pad, hi + pad
+    n = len(labels)
+    x = lambda i: L + (i / (n - 1) if n > 1 else 0) * pw
+    y = lambda v: T + (hi - v) / (hi - lo) * ph
+    step = max(1, round((hi - lo) / 4 / 5) * 5) or 1
+    grid, t = '', int(lo // step + 1) * step
+    while t < hi:
+        grid += f'<line x1="{L}" x2="{L + pw}" y1="{y(t):.1f}" y2="{y(t):.1f}" class="cg"/><text x="{L - 8}" y="{y(t) + 4:.1f}" text-anchor="end">{t:.0f}</text>'
+        t += step
+    every = max(1, n // 6)
+    for i, lab in enumerate(labels):
+        if i % every == 0 or i == n - 1:
+            grid += f'<text x="{x(i):.1f}" y="{H - 10}" text-anchor="middle">{e(lab)}</text>'
+    def path(vals, cls, name):
+        d = ' '.join(f'{"M" if i == 0 else "L"}{x(i):.1f},{y(v):.1f}' for i, v in enumerate(vals))
+        pts = ''.join(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="7" class="hit-area"><title>{e(name)}, {e(labels[i])}: {v:.1f}</title></circle>' for i, v in enumerate(vals))
+        return f'<path d="{d}" class="{cls}"/>{pts}'
+    ya, yb = y(a[-1]), y(b[-1])
+    if abs(ya - yb) < 16:
+        ya, yb = (ya - 8, yb + 8) if ya <= yb else (ya + 8, yb - 8)
+    ends = (f'<text x="{x(n - 1) + 8:.1f}" y="{ya + 4:.1f}" class="end-a">{e(name_a)} {a[-1]:.1f}</text>'
+            f'<text x="{x(n - 1) + 8:.1f}" y="{yb + 4:.1f}" class="end-b">{e(name_b)} {b[-1]:.1f}</text>')
+    return (f'<div class="chart-scroll"><svg class="linechart" viewBox="0 0 {W} {H}" role="img" aria-label="{e(name_a)} against {e(name_b)}, both starting at 100">'
+            f'{grid}{path(b, "lb", name_b)}{path(a, "la", name_a)}{ends}</svg></div>')
+
+
+def build_portfolio():
+    pc, pf = C['portfolio'], PORTFOLIO
+    bname = pf.get('benchmark_name') or 'S&P 500 (total return)'
+    months = sorted(pf.get('months', []), key=lambda m: m['month'])
+    mine = [float(m['portfolio']) for m in months]
+    bench = [float(m['benchmark']) for m in months]
+    a, b = index_series(mine), index_series(bench)
+    start = datetime.date.fromisoformat(pf['start'])
+    if months:
+        tot_a, tot_b = (a[-1] - 100), (b[-1] - 100)
+        dd_a, dd_b = max_drawdown(a) * 100, max_drawdown(b) * 100
+        va, vb = volatility(mine), volatility(bench)
+        board = (f'<div class="lead-stat"><b>{pct(tot_a)}</b>My return since {fmt_date(pf["start"])}<span>{e(bname)} {pct(tot_b)} · {len(months)} months</span></div>'
+                 f'<div><b>{pct(tot_a - tot_b)}</b>Difference<span>Percentage points against the index</span></div>'
+                 f'<div><b>{pct(dd_a)}</b>Biggest fall<span>Index {pct(dd_b)}</span></div>'
+                 f'<div><b>{pct(va, False)}</b>Volatility<span>Index {pct(vb, False)} · per year' + ('' if va is not None else ', from 6 months') + '</span></div>')
+        labels = ['Start'] + [datetime.date.fromisoformat(m['month'] + '-01').strftime('%b %Y') for m in months]
+        chart = line_chart(labels, a, b, 'My portfolio', bname.split(' (')[0])
+        mrows = ''.join(f'<tr><th scope="row">{datetime.date.fromisoformat(m["month"] + "-01").strftime("%B %Y")}</th><td class="num">{pct(float(m["portfolio"]))}</td><td class="num">{pct(float(m["benchmark"]))}</td><td class="num">{a[i + 1]:.1f}</td><td class="num">{b[i + 1]:.1f}</td></tr>' for i, m in enumerate(months))
+        chart += (f'<details class="modules"><summary>Show as table</summary><div class="table-scroll"><table class="log narrow-table"><thead><tr><th scope="col">Month</th><th scope="col" class="num">My return</th>'
+                  f'<th scope="col" class="num">{e(bname)}</th><th scope="col" class="num">My index</th><th scope="col" class="num">Index</th></tr></thead><tbody>{mrows}</tbody></table></div></details>')
+    else:
+        board = (f'<div class="lead-stat"><b class="pending">Starts {fmt_date(pf["start"])}</b>My return<span>Against the {e(bname)}</span></div>'
+                 '<div><b>–</b>Difference<span>Percentage points against the index</span></div><div><b>–</b>Biggest fall<span>Mine and the index</span></div>'
+                 '<div><b>–</b>Volatility<span>Shown from 6 months</span></div>')
+        chart = '<p class="muted">The chart starts after the first full month: my portfolio and the index, both from 100.</p>'
+    # Positions: the latest snapshot that is at least 30 days old.
+    today = datetime.date.today()
+    snaps = sorted([s for s in pf.get('positions', []) if datetime.date.fromisoformat(s['as_of']) <= today - datetime.timedelta(days=REVEAL_DAYS)], key=lambda s: s['as_of'])
+    if snaps:
+        s = snaps[-1]
+        hold = sorted(s['holdings'], key=lambda h: -float(h['weight']))
+        prow = ''.join(f'<tr><th scope="row">{e(h["name"])}' + (f' <span class="muted">{e(h.get("ticker"))}</span>' if h.get('ticker') else '') + f'</th><td>{e(h.get("sector"))}</td><td class="num">{float(h["weight"]):.1f}%</td></tr>' for h in hold)
+        positions = (f'<p class="muted small">As of {fmt_date(s["as_of"])}, shown with a {REVEAL_DAYS}-day delay.</p><div class="table-scroll"><table class="log narrow-table">'
+                     f'<thead><tr><th scope="col">Holding</th><th scope="col">Sector</th><th scope="col" class="num">Weight</th></tr></thead><tbody>{prow}</tbody></table></div>')
+    else:
+        positions = f'<p class="muted">Positions appear here as weights in percent, always with a {REVEAL_DAYS}-day delay.</p>'
+    # Decision log, newest first.
+    items = ''
+    for d in sorted(pf.get('decisions', []), key=lambda d: (d['date'], d.get('id', '')), reverse=True):
+        stamp = f'<p class="date"><time datetime="{e(d["date"])}">{fmt_date(d["date"])}</time></p>'
+        fp = f'<code title="SHA-256 fingerprint">{e(str(d.get("sealed") or "")[:16])}…</code>' if d.get('sealed') else ''
+        if not d['revealed']:
+            items += f'<li class="sealed">{stamp}<h3>Sealed decision</h3><p class="muted">Logged and fingerprinted on the day. The reasoning opens on {fmt_date(d["open_on"])}. {fp}</p></li>'
+            continue
+        wb, wa = d.get('weight_before'), d.get('weight_after')
+        weights = f' · weight {float(wb):.1f}% → {float(wa):.1f}%' if wb not in (None, '') and wa not in (None, '') else ''
+        scen = ''.join(f'<li><b>{e(sc.get("name"))} · {float(sc.get("probability", 0)):.0f}%</b> {e(sc.get("text"))}</li>' for sc in d.get('scenarios', []))
+        review = f'<div class="review"><b>What happened</b>{md(d["review"])}</div>' if str(d.get('review') or '').strip() else ''
+        check = f'<p class="muted small">Fingerprint {fp} matches the sealed version <span class="hit">✓</span></p>' if d.get('sealed') else ''
+        items += (f'<li>{stamp}<h3>{e(d.get("action"))} {e(d.get("company"))}' + (f' <span class="muted">{e(d.get("ticker"))}</span>' if d.get('ticker') else '') + f'</h3>'
+                  f'<p class="muted small">{e(d.get("action"))}{weights}</p><div class="body">{md(d["reasoning"])}</div>'
+                  + (f'<ul class="scenarios">{scen}</ul>' if scen else '') + f'{review}{check}</li>')
+    decisions = f'<ol class="decisions">{items}</ol>' if items else '<p class="muted">Every buy and sell appears here: sealed on the day, with the reasoning and scenarios after 30 days.</p>'
+    body = f'''
+  <section class="pagehead">
+    <div class="wrap">
+      {record_tabs('/portfolio/')}
+      <p class="kicker">{e(pc['eyebrow'])}</p>
+      <h1>{e(pc['title'])}</h1>
+      <p class="deck">{e(pc['intro'])}</p>
+      <div class="scoreboard">{board}</div>
+      <p class="muted small">Time-weighted returns in percent, dividends included for the index. A long-term portfolio is judged over three to five years. Data: <a href="/portfolio/portfolio.json">JSON</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      {sec_head('Against the index, from 100')}
+      {chart}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two-text">
+      <div>
+        {sec_head('Decisions')}
+        {decisions}
+      </div>
+      <div>
+        {sec_head('Positions')}
+        {positions}
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="wrap">
+      {sec_head(pc['rules_title'])}
+      <p class="muted small">Published {fmt_date(pc['rules_date'])}. Timestamped together with the <a href="/forecasts/#verify">forecast log</a>.</p>
+      {numbered(pc['rules'], 'numbered two-up')}
+    </div>
+  </section>
+
+  {cta_band()}
+'''
+    page('/portfolio/', pc['seo_title'], pc['seo_description'], body, active='/forecasts/', graph=[PERSON])
+    public = {k: v for k, v in pf.items()}
+    public['decisions'] = [{k: v for k, v in d.items() if k not in ('revealed', 'open_on')} for d in pf.get('decisions', [])]
+    public['positions'] = snaps
+    json.dump(public, open(os.path.join(OUT, 'portfolio', 'portfolio.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+
+
+PORTFOLIO = load_portfolio()
 
 
 def build_feed():
@@ -903,11 +1207,11 @@ def main():
                 r.write(f"\n{p['old_path']}  {p['path']}  301")
     shutil.copytree(os.path.join(HERE, 'admin'), os.path.join(OUT, 'admin'))
     shutil.copytree(os.path.join(HERE, 'static'), OUT, dirs_exist_ok=True)
-    build_home(); build_about(); build_updates(); build_program(); build_mentorship(); build_forecasts(); build_privacy(); build_404()
+    build_home(); build_about(); build_updates(); build_program(); build_mentorship(); build_forecasts(); build_portfolio(); build_privacy(); build_404()
     for p in POSTS:
         build_post(p)
     build_feed()
-    paths = ['/', '/about/', '/updates/', '/forecasts/', '/mentorship/', '/program/', '/privacy/'] + [p['path'] for p in POSTS]
+    paths = ['/', '/about/', '/updates/', '/forecasts/', '/portfolio/', '/mentorship/', '/program/', '/privacy/'] + [p['path'] for p in POSTS]
     dates = {p['path']: p['date'] for p in POSTS}
     if POSTS:
         dates['/updates/'] = dates['/'] = POSTS[0]['date']

@@ -51,15 +51,21 @@ collections:
             summary: "{{fields.date}} · {{fields.probability}}% · {{fields.question}} ({{fields.outcome}})"
             fields:
               - { label: "ID (year-number, e.g. 2027-001)", name: id, widget: string }
+              - { label: "Type", name: type, widget: select, options: [{ label: "Yes/No question", value: binary }, { label: "Range (X to Y)", value: range }], default: binary }
               - { label: "Date logged", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
               - { label: "Question (phrased so the answer is Yes or No)", name: question, widget: string }
               - { label: Category, name: category, widget: select, options: [Markets, Companies, Macro, Geopolitics, Politics, Other] }
-              - { label: "My probability that the answer is Yes (0-100)", name: probability, widget: number, value_type: int, min: 0, max: 100 }
+              - { label: "My probability (Yes/No: chance of Yes; Range: how sure the outcome lands inside, e.g. 80)", name: probability, widget: number, value_type: int, min: 0, max: 100 }
+              - { label: "Range: low (only for ranges)", name: low, widget: number, value_type: float, required: false }
+              - { label: "Range: high (only for ranges)", name: high, widget: number, value_type: float, required: false }
+              - { label: "Range: unit, e.g. points or % (only for ranges)", name: unit, widget: string, required: false }
               - { label: "Benchmark at that moment (0-100, empty if none)", name: benchmark, widget: number, value_type: int, min: 0, max: 100, required: false, hint: "The market price in %, or the crowd or base rate. Never name the platform." }
+              - { label: "Market price just before it closed (0-100, for CLV, optional)", name: closing, widget: number, value_type: int, min: 0, max: 100, required: false }
               - { label: "Benchmark type", name: benchmark_label, widget: select, options: [market, crowd, base rate, none], default: market }
               - { label: "Resolves on", name: resolves, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
               - { label: "Resolution rule (when is it Yes?)", name: resolution, widget: text }
-              - { label: Outcome, name: outcome, widget: select, options: [open, "yes", "no", void], default: open }
+              - { label: "Outcome (Yes/No: yes or no; Range: resolved)", name: outcome, widget: select, options: [open, "yes", "no", resolved, void], default: open }
+              - { label: "Range: actual value (only for ranges)", name: actual, widget: number, value_type: float, required: false }
               - { label: "Resolved on (fill in with the outcome)", name: resolved_on, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
               - { label: "Link to the post on X (optional)", name: source, widget: string, required: false }
 
@@ -202,6 +208,24 @@ collections:
               - { label: Text, name: text, widget: text }
           - { label: "Check it yourself: title", name: verify_title, widget: string }
           - { label: "Check it yourself: text", name: verify_text, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+          - *seo_title
+          - *seo_desc
+
+      - name: portfolio_page
+        label: "Portfolio page (texts and rules)"
+        file: content/pages/portfolio.json
+        fields:
+          - { label: "Small line above the title", name: eyebrow, widget: string }
+          - { label: Title, name: title, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: "Rules: section title", name: rules_title, widget: string }
+          - { label: "Rules: date published", name: rules_date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+          - label: "Rules"
+            name: rules
+            widget: list
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
           - *seo_title
           - *seo_desc
 

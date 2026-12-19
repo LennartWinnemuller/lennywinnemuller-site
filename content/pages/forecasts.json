@@ -5,14 +5,42 @@
   "rules_title": "The rules, published before the first forecast",
   "rules_date": "2026-12-19",
   "rules": [
-    {"title": "Logged before the outcome", "text": "Every forecast gets a date, a question with a clear resolution rule and date, my probability that the answer is Yes, and the market price or another benchmark at that moment."},
-    {"title": "Nothing is deleted or rewritten", "text": "Misses stay. After publication only the outcome is added. A question that cannot be resolved fairly is marked void: it stays visible but is not scored."},
-    {"title": "Changing my mind is a new line", "text": "When new information moves my probability, I log a new forecast with a new date. Both lines stay and both are scored, so updating has to be worth it."},
-    {"title": "Scored against the market", "text": "Each forecast gets a Brier score: the squared difference between my probability and the outcome (0 is perfect, 0.25 is what always saying 50% earns). The market price gets the same score. The headline number is my skill score against the market: 1 minus my Brier divided by the market's Brier. Above zero means I beat the market price."},
-    {"title": "Calibration counts too", "text": "Being right is not enough. When I say 80%, it should happen about 8 times out of 10. The calibration table below checks that."},
-    {"title": "Updated monthly, reviewed quarterly", "text": "The score updates whenever a question resolves. Every month I publish the score, every quarter a review of what I got wrong and why."},
-    {"title": "Timestamps I cannot change", "text": "Every change to this log is fingerprinted in the Bitcoin blockchain with OpenTimestamps and archived on the Wayback Machine. Forecasts are also posted on X."},
-    {"title": "Education, not advice", "text": "These are probabilities about events, published to show how thinking in probabilities works. They are not tips to buy, sell or bet, and I publish no profit figures."}
+    {
+      "title": "Logged before the outcome",
+      "text": "Every forecast gets a date, a question with a clear resolution rule and date, my probability that the answer is Yes, and the market price or another benchmark at that moment."
+    },
+    {
+      "title": "Nothing is deleted or rewritten",
+      "text": "Misses stay. After publication only the outcome is added. A question that cannot be resolved fairly is marked void: it stays visible but is not scored."
+    },
+    {
+      "title": "Changing my mind is a new line",
+      "text": "When new information moves my probability, I log a new forecast with a new date. Both lines stay and both are scored, so updating has to be worth it."
+    },
+    {
+      "title": "Scored against the market",
+      "text": "Each forecast gets a Brier score: the squared difference between my probability and the outcome (0 is perfect, 0.25 is what always saying 50% earns). The market price gets the same score. The headline number is my skill score against the market: 1 minus my Brier divided by the market's Brier. Above zero means I beat the market price. It is only shown from 30 scored forecasts, with a 90% range for how much of it could be luck."
+    },
+    {
+      "title": "Calibration counts too",
+      "text": "Being right is not enough. When I say 80%, it should happen about 8 times out of 10. The calibration chart checks that. Range forecasts (\"80% sure it ends between X and Y\") are scored the same way: the outcome should land inside about 8 out of 10 times."
+    },
+    {
+      "title": "Did the price move my way?",
+      "text": "For market questions I also log the price just before the market closes. If it moved towards my probability after I logged it, that counts as positive closing line value (CLV), an early sign of an edge. It is shown as a share of forecasts, never in money."
+    },
+    {
+      "title": "Updated monthly, reviewed quarterly",
+      "text": "The score updates whenever a question resolves. Every month I publish the score, every quarter a review of what I got wrong and why."
+    },
+    {
+      "title": "Timestamps I cannot change",
+      "text": "Every change to this log is fingerprinted in the Bitcoin blockchain with OpenTimestamps and archived on the Wayback Machine. Forecasts are also posted on X."
+    },
+    {
+      "title": "Education, not advice",
+      "text": "These are probabilities about events, published to show how thinking in probabilities works. They are not tips to buy, sell or bet, and I publish no profit figures."
+    }
   ],
   "verify_title": "Check it yourself",
   "verify_text": "Each time the log or the rules change, an exact copy is saved below together with an OpenTimestamps proof. The proof shows that this exact file existed at that time: change one character and the proof no longer matches. To check one, download the file and its .ots proof and drop both on [opentimestamps.org](https://opentimestamps.org), or run the ots verify command on your own computer. Earlier versions of this page are on the [Wayback Machine](https://web.archive.org/web/*/lennartwinnemuller.com/forecasts/*).",

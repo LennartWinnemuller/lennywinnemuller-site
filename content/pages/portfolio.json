@@ -1,0 +1,18 @@
+{
+  "eyebrow": "Portfolio log",
+  "title": "My own long-term portfolio, decision by decision",
+  "intro": "How my own long-term portfolio of US stocks does against the market, in percentages only, with the reasoning and probabilities behind every decision. Judge it over three to five years, not one.",
+  "rules_title": "The rules",
+  "rules_date": "2026-12-19",
+  "rules": [
+    {"title": "Percentages only", "text": "Returns are shown as an index that starts at 100. No amounts, no account values."},
+    {"title": "Against the market, risk included", "text": "The benchmark is the S&P 500 including dividends. Returns are time-weighted, so deposits and withdrawals do not flatter or hurt the numbers. The biggest fall and the volatility are shown next to the return, for me and for the index: more return with much more risk is not an edge."},
+    {"title": "Sealed the same day, opened after 30 days", "text": "Every buy or sell is logged on the day as a sealed fingerprint with a timestamp. After 30 days the full reasoning appears and anyone can check it matches the fingerprint. Positions are shown with the same delay. Nothing here is ever a live signal."},
+    {"title": "Every decision has scenarios", "text": "Each decision states why, the scenarios I see with a probability for each, and later what actually happened. That ties the portfolio to the forecast method."},
+    {"title": "Nothing is removed", "text": "Bad decisions stay, with what I learned from them."},
+    {"title": "Three to five years", "text": "A long-term portfolio cannot be judged on one year. The first honest verdict is after three years."},
+    {"title": "Education, not advice", "text": "This is my own portfolio, shown for education. It is not a recommendation to buy, sell or hold anything, and it is not meant to be copied. Companies are named to show the reasoning, not as opportunities."}
+  ],
+  "seo_title": "Long-Term Portfolio Track Record | Lennart Winnemuller",
+  "seo_description": "Lennart Winnemuller's own long-term portfolio against the S&P 500 in percentages only, with risk, and the reasoning and probabilities behind every decision. Education, not advice."
+}
