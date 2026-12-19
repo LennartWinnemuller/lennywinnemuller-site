@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'public')
 SITE = 'https://lennartwinnemuller.com'
 PERSON_ID = SITE + '/#lenny'
-NAV = [('/about/', 'About me'), ('/updates/', 'Market updates'), ('/forecasts/', 'Track record'), ('/mentorship/', 'Mentorship')]
+NAV = [('/about/', 'About me'), ('/updates/', 'Market updates'), ('/forecasts/', 'Forecasts'), ('/portfolio/', 'Portfolio'), ('/mentorship/', 'Mentorship')]
 
 
 def load(name):
@@ -852,12 +852,6 @@ def proof_list():
     return f'<ul class="proofs">{items}</ul>{more}'
 
 
-def record_tabs(active):
-    tabs = [('/forecasts/', 'Forecasts'), ('/portfolio/', 'Portfolio')]
-    links = ''.join(f'<a href="{h}"' + (' aria-current="page"' if h == active else '') + f'>{t}</a>' for h, t in tabs)
-    return f'<nav class="tabs" aria-label="Track record">{links}</nav>'
-
-
 def build_forecasts():
     fc = C['forecasts']
     rows = FORECASTS
@@ -880,7 +874,6 @@ def build_forecasts():
     body = f'''
   <section class="pagehead">
     <div class="wrap">
-      {record_tabs('/forecasts/')}
       <p class="kicker">{e(fc['eyebrow'])}</p>
       <h1>{e(fc['title'])}</h1>
       <p class="deck">{e(fc['intro'])}</p>
@@ -1130,7 +1123,6 @@ def build_portfolio():
     body = f'''
   <section class="pagehead">
     <div class="wrap">
-      {record_tabs('/portfolio/')}
       <p class="kicker">{e(pc['eyebrow'])}</p>
       <h1>{e(pc['title'])}</h1>
       <p class="deck">{e(pc['intro'])}</p>
@@ -1177,7 +1169,7 @@ def build_portfolio():
 
   {cta_band()}
 '''
-    page('/portfolio/', pc['seo_title'], pc['seo_description'], body, active='/forecasts/', graph=[PERSON])
+    page('/portfolio/', pc['seo_title'], pc['seo_description'], body, active='/portfolio/', graph=[PERSON])
     public = {k: v for k, v in pf.items()}
     public['decisions'] = [{k: v for k, v in d.items() if k not in ('revealed', 'open_on')} for d in pf.get('decisions', [])]
     public['positions'] = snaps
