@@ -1,6 +1,27 @@
 {
-  "start": "2027-01-01",
+  "start": "2026-01-01",
+  "currencies": [
+    "USD",
+    "EUR"
+  ],
   "benchmark_name": "S&P 500 (total return)",
+  "history": [
+    {
+      "year": "2024",
+      "portfolio_usd": 20.8,
+      "benchmark_usd": 25.0,
+      "portfolio_eur": 20.4,
+      "benchmark_eur": 33.0
+    },
+    {
+      "year": "2025",
+      "portfolio_usd": 51.7,
+      "benchmark_usd": 17.9,
+      "portfolio_eur": 36.4,
+      "benchmark_eur": 4.2
+    }
+  ],
+  "history_note": "Yearly returns by the Modified Dietz method, after costs, realised and unrealised gains included. Benchmark: S&P 500 total return.",
   "months": [],
   "positions": [],
   "decisions": []

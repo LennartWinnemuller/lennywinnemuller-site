@@ -342,3 +342,10 @@ ul.proofs code { font-size: .8rem; color: var(--muted); }
 .two-text > div { min-width: 0; }
 .chart-scroll { overflow-x: auto; }
 @media (max-width: 720px) { svg.linechart { min-width: 620px; } }
+.cur-toggle { display: inline-flex; border: 1px solid var(--rule); margin: 8px 0 0; }
+.cur-toggle button { font: 600 .8rem var(--sans); background: transparent; color: var(--ink); border: 0; padding: 6px 14px; cursor: pointer; }
+.cur-toggle button + button { border-left: 1px solid var(--rule); }
+.cur-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.cur-view[hidden] { display: none; }
+table.log.narrow-table { width: auto; min-width: min(100%, 420px); }
+table.log.narrow-table th, table.log.narrow-table td { padding-right: 28px; }

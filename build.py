@@ -1034,7 +1034,7 @@ def line_chart(labels, a, b, name_a, name_b):
         t += step
     every = max(1, n // 6)
     for i, lab in enumerate(labels):
-        if i % every == 0 or i == n - 1:
+        if i % every == 0 or (i == n - 1 and (n - 1) % every >= every / 2):
             grid += f'<text x="{x(i):.1f}" y="{H - 10}" text-anchor="middle">{e(lab)}</text>'
     def path(vals, cls, name):
         d = ' '.join(f'{"M" if i == 0 else "L"}{x(i):.1f},{y(v):.1f}' for i, v in enumerate(vals))
@@ -1049,32 +1049,56 @@ def line_chart(labels, a, b, name_a, name_b):
             f'{grid}{path(b, "lb", name_b)}{path(a, "la", name_a)}{ends}</svg></div>')
 
 
-def build_portfolio():
-    pc, pf = C['portfolio'], PORTFOLIO
-    bname = pf.get('benchmark_name') or 'S&P 500 (total return)'
+def portfolio_view(pf, cur, bname):
+    """Scoreboard, chart and earlier years for one currency (keys like portfolio_usd / benchmark_usd)."""
+    k = cur.lower()
     months = sorted(pf.get('months', []), key=lambda m: m['month'])
-    mine = [float(m['portfolio']) for m in months]
-    bench = [float(m['benchmark']) for m in months]
+    mine = [float(m['portfolio_' + k]) for m in months]
+    bench = [float(m['benchmark_' + k]) for m in months]
     a, b = index_series(mine), index_series(bench)
-    start = datetime.date.fromisoformat(pf['start'])
     if months:
         tot_a, tot_b = (a[-1] - 100), (b[-1] - 100)
         dd_a, dd_b = max_drawdown(a) * 100, max_drawdown(b) * 100
         va, vb = volatility(mine), volatility(bench)
-        board = (f'<div class="lead-stat"><b>{pct(tot_a)}</b>My return since {fmt_date(pf["start"])}<span>{e(bname)} {pct(tot_b)} · {len(months)} months</span></div>'
+        board = (f'<div class="lead-stat"><b>{pct(tot_a)}</b>My return since {fmt_date(pf["start"])}<span>{e(bname)} {pct(tot_b)} · {len(months)} months · {cur}</span></div>'
                  f'<div><b>{pct(tot_a - tot_b)}</b>Difference<span>Percentage points against the index</span></div>'
                  f'<div><b>{pct(dd_a)}</b>Biggest fall<span>Index {pct(dd_b)}</span></div>'
                  f'<div><b>{pct(va, False)}</b>Volatility<span>Index {pct(vb, False)} · per year' + ('' if va is not None else ', from 6 months') + '</span></div>')
         labels = ['Start'] + [datetime.date.fromisoformat(m['month'] + '-01').strftime('%b %Y') for m in months]
         chart = line_chart(labels, a, b, 'My portfolio', bname.split(' (')[0])
-        mrows = ''.join(f'<tr><th scope="row">{datetime.date.fromisoformat(m["month"] + "-01").strftime("%B %Y")}</th><td class="num">{pct(float(m["portfolio"]))}</td><td class="num">{pct(float(m["benchmark"]))}</td><td class="num">{a[i + 1]:.1f}</td><td class="num">{b[i + 1]:.1f}</td></tr>' for i, m in enumerate(months))
+        mrows = ''.join(f'<tr><th scope="row">{datetime.date.fromisoformat(m["month"] + "-01").strftime("%B %Y")}</th><td class="num">{pct(mine[i])}</td><td class="num">{pct(bench[i])}</td><td class="num">{a[i + 1]:.1f}</td><td class="num">{b[i + 1]:.1f}</td></tr>' for i, m in enumerate(months))
         chart += (f'<details class="modules"><summary>Show as table</summary><div class="table-scroll"><table class="log narrow-table"><thead><tr><th scope="col">Month</th><th scope="col" class="num">My return</th>'
                   f'<th scope="col" class="num">{e(bname)}</th><th scope="col" class="num">My index</th><th scope="col" class="num">Index</th></tr></thead><tbody>{mrows}</tbody></table></div></details>')
     else:
-        board = (f'<div class="lead-stat"><b class="pending">Starts {fmt_date(pf["start"])}</b>My return<span>Against the {e(bname)}</span></div>'
+        board = (f'<div class="lead-stat"><b class="pending">From {fmt_date(pf["start"])}</b>My return<span>Against the {e(bname)} · {cur}</span></div>'
                  '<div><b>–</b>Difference<span>Percentage points against the index</span></div><div><b>–</b>Biggest fall<span>Mine and the index</span></div>'
                  '<div><b>–</b>Volatility<span>Shown from 6 months</span></div>')
-        chart = '<p class="muted">The chart starts after the first full month: my portfolio and the index, both from 100.</p>'
+        chart = f'<p class="muted">The chart runs from {fmt_date(pf["start"])}: my portfolio and the index, both from 100, month by month.</p>'
+    hist = pf.get('history', [])
+    history = ''
+    if hist:
+        hrows = ''.join(f'<tr><th scope="row">{e(h["year"])}</th><td class="num">{pct(float(h["portfolio_" + k]))}</td><td class="num">{pct(float(h["benchmark_" + k]))}</td><td class="num">{pct(float(h["portfolio_" + k]) - float(h["benchmark_" + k]))}</td></tr>' for h in hist)
+        history = (f'<div class="table-scroll"><table class="log narrow-table"><thead><tr><th scope="col">Year</th><th scope="col" class="num">My portfolio</th>'
+                   f'<th scope="col" class="num">{e(bname)}</th><th scope="col" class="num">Difference</th></tr></thead><tbody>{hrows}</tbody></table></div>'
+                   f'<p class="muted small">In {cur}. {e(pf.get("history_note"))}' + (' The S&amp;P 500 is converted to euro at the ECB exchange rate at each year-end.' if k == 'eur' else '') + '</p>')
+    return f'<div class="scoreboard">{board}</div>', chart, history
+
+
+def build_portfolio():
+    pc, pf = C['portfolio'], PORTFOLIO
+    bname = pf.get('benchmark_name') or 'S&P 500 (total return)'
+    currencies = pf.get('currencies') or ['USD']
+    views = {c: portfolio_view(pf, c, bname) for c in currencies}
+    def per_cur(i):
+        return ''.join(f'<div class="cur-view" data-cur="{c}"' + ('' if j == 0 else ' hidden') + f'>{views[c][i]}</div>' for j, c in enumerate(currencies))
+    toggle = ''
+    if len(currencies) > 1:
+        btns = ''.join(f'<button type="button" data-cur="{c}" aria-pressed="{"true" if j == 0 else "false"}">{c}</button>' for j, c in enumerate(currencies))
+        toggle = (f'<div class="cur-toggle" role="group" aria-label="Currency">{btns}</div>'
+                  '<script>document.querySelectorAll(".cur-toggle button").forEach(function(b){b.addEventListener("click",function(){var c=b.dataset.cur;'
+                  'document.querySelectorAll(".cur-toggle button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.cur===c)});'
+                  'document.querySelectorAll(".cur-view").forEach(function(v){v.hidden=v.dataset.cur!==c})})});</script>')
+    board, chart, history = per_cur(0), per_cur(1), (per_cur(2) if views[currencies[0]][2] else '')
     # Positions: the latest snapshot that is at least 30 days old.
     today = datetime.date.today()
     snaps = sorted([s for s in pf.get('positions', []) if datetime.date.fromisoformat(s['as_of']) <= today - datetime.timedelta(days=REVEAL_DAYS)], key=lambda s: s['as_of'])
@@ -1110,7 +1134,8 @@ def build_portfolio():
       <p class="kicker">{e(pc['eyebrow'])}</p>
       <h1>{e(pc['title'])}</h1>
       <p class="deck">{e(pc['intro'])}</p>
-      <div class="scoreboard">{board}</div>
+      {toggle}
+      <div class="scoreboard-wrap">{board}</div>
       <p class="muted small">Time-weighted returns in percent, dividends included for the index. A long-term portfolio is judged over three to five years. Data: <a href="/portfolio/portfolio.json">JSON</a></p>
     </div>
   </section>
@@ -1121,7 +1146,14 @@ def build_portfolio():
       {chart}
     </div>
   </section>
-
+''' + (f'''
+  <section>
+    <div class="wrap">
+      {sec_head('Earlier years')}
+      {history}
+    </div>
+  </section>
+''' if history else '') + f'''
   <section>
     <div class="wrap two-text">
       <div>
