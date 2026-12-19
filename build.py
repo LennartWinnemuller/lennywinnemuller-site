@@ -11,14 +11,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'public')
 SITE = 'https://lennartwinnemuller.com'
 PERSON_ID = SITE + '/#lenny'
-NAV = [('/about/', 'About me'), ('/updates/', 'Market updates'), ('/mentorship/', 'Mentorship')]
+NAV = [('/about/', 'About me'), ('/updates/', 'Market updates'), ('/forecasts/', 'Forecasts'), ('/mentorship/', 'Mentorship')]
 
 
 def load(name):
     return json.load(open(os.path.join(HERE, 'content', 'pages', name + '.json'), encoding='utf-8'))
 
 
-C = {n: load(n) for n in ['site', 'home', 'about', 'updates', 'program', 'mentorship']}
+C = {n: load(n) for n in ['site', 'home', 'about', 'updates', 'program', 'mentorship', 'forecasts']}
 S = C['site']
 
 
@@ -179,7 +179,7 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
 <body>
 {ann}<header class="mast">
   <div class="wrap">
-    <div class="mast-top"><span>Probabilities published before the outcome</span><span>{latest}</span></div>
+    <div class="mast-top"><a href="/forecasts/">Probabilities published before the outcome</a><span>{latest}</span></div>
     <a class="brand" href="/">Lennart Winnemuller</a>
     <nav class="menu" aria-label="Main">{nav}</nav>
   </div>
@@ -630,6 +630,227 @@ def build_post(p):
          active='/updates/', graph=[article, crumbs, PERSON], og_type='article', image=p['image'])
 
 
+# ---------- forecast log ----------
+
+def load_forecasts():
+    """The public forecast log: content/forecasts/log.json is the single source."""
+    data = json.load(open(os.path.join(HERE, 'content', 'forecasts', 'log.json'), encoding='utf-8'))
+    rows = []
+    for f in data.get('forecasts', []):
+        r = dict(f)
+        r['p'] = float(f['probability']) / 100
+        b = f.get('benchmark')
+        r['m'] = float(b) / 100 if b not in (None, '') else None
+        r['outcome'] = str(f.get('outcome') or 'open').strip().lower()
+        o = {'yes': 1, 'no': 0}.get(r['outcome'])
+        r['o'] = o
+        r['brier'] = (r['p'] - o) ** 2 if o is not None else None
+        r['mbrier'] = (r['m'] - o) ** 2 if o is not None and r['m'] is not None else None
+        rows.append(r)
+    rows.sort(key=lambda r: (r['date'], r['id']), reverse=True)
+    return rows
+
+
+def forecast_scores(rows):
+    scored = [r for r in rows if r['brier'] is not None]
+    vs = [r for r in scored if r['mbrier'] is not None]
+    out = {'n': len(scored), 'brier': None, 'n_vs': len(vs), 'mine_vs': None, 'market': None, 'skill': None}
+    if scored:
+        out['brier'] = sum(r['brier'] for r in scored) / len(scored)
+    if vs:
+        out['mine_vs'] = sum(r['brier'] for r in vs) / len(vs)
+        out['market'] = sum(r['mbrier'] for r in vs) / len(vs)
+        out['skill'] = 1 - out['mine_vs'] / out['market'] if out['market'] > 0 else None
+    return out
+
+
+def fmt_num(x, digits=3, signed=False):
+    if x is None:
+        return '–'
+    return (f'{x:+.{digits}f}' if signed else f'{x:.{digits}f}').replace('-', '−')
+
+
+def fmt_date(d):
+    d = datetime.date.fromisoformat(str(d)[:10])
+    return f'{d.day} {d.strftime("%b %Y")}'
+
+
+def benchmark_cell(r):
+    label = str(r.get('benchmark_label') or 'none').strip().lower()
+    if r['m'] is None:
+        return '<span class="muted">none</span>' if label == 'none' else f'<span class="muted">{e(label)}</span>'
+    return f'{r["m"] * 100:.0f}% <span class="muted">{e(label)}</span>'
+
+
+def forecast_table(rows, resolved):
+    if not rows:
+        return '<p class="muted">' + ('Resolved questions appear here, hits and misses alike.' if resolved else 'The log starts on 1 January 2027. New forecasts appear here first.') + '</p>'
+    head = '<th scope="col">Logged</th><th scope="col">Question</th><th scope="col">Category</th><th scope="col" class="num">My %</th><th scope="col">Benchmark</th>'
+    head += '<th scope="col">Outcome</th><th scope="col" class="num">Brier</th><th scope="col" class="num">Market Brier</th>' if resolved else '<th scope="col">Resolves</th>'
+    body = ''
+    for r in rows:
+        src = f' <a class="src" href="{e(r["source"])}" rel="noopener" target="_blank">post</a>' if str(r.get('source') or '').strip() else ''
+        q = f'<th scope="row">{e(r["question"])}{src}' + (f'<span class="rule">{e(r["resolution"])}</span>' if str(r.get('resolution') or '').strip() else '') + '</th>'
+        cells = f'<td><time datetime="{e(r["date"])}">{fmt_date(r["date"])}</time></td>{q}<td>{e(r.get("category"))}</td><td class="num">{r["p"] * 100:.0f}%</td><td>{benchmark_cell(r)}</td>'
+        if resolved:
+            hit = r['o'] is not None and (r['p'] >= .5) == (r['o'] == 1) and r['p'] != .5
+            mark = '' if r['o'] is None else (' <span class="hit">✓</span>' if hit else ' <span class="miss">✕</span>')
+            cells += f'<td>{e(r["outcome"].capitalize())}{mark}' + (f'<span class="rule">{fmt_date(r["resolved_on"])}</span>' if r.get('resolved_on') else '') + '</td>'
+            cells += f'<td class="num">{fmt_num(r["brier"])}</td><td class="num">{fmt_num(r["mbrier"])}</td>'
+        else:
+            cells += f'<td>{fmt_date(r["resolves"])}</td>'
+        body += f'<tr id="f-{e(r["id"])}">{cells}</tr>'
+    return f'<div class="table-scroll"><table class="log"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def monthly_table(rows):
+    """One line per month in which questions resolved, plus the running total."""
+    months = sorted({str(r.get('resolved_on') or r['resolves'])[:7] for r in rows if r['brier'] is not None})
+    if not months:
+        return '<p class="muted">The first questions resolve in 2027. The monthly score appears here as soon as they do.</p>'
+    body = ''
+    for m in months:
+        in_month = [r for r in rows if r['brier'] is not None and str(r.get('resolved_on') or r['resolves'])[:7] == m]
+        upto = [r for r in rows if r['brier'] is not None and str(r.get('resolved_on') or r['resolves'])[:7] <= m]
+        a, c = forecast_scores(in_month), forecast_scores(upto)
+        label = datetime.date.fromisoformat(m + '-01').strftime('%B %Y')
+        body += (f'<tr><th scope="row">{label}</th><td class="num">{a["n"]}</td><td class="num">{fmt_num(a["brier"])}</td><td class="num">{fmt_num(a["market"])}</td>'
+                 f'<td class="num">{fmt_num(a["skill"], 2, True)}</td><td class="num">{c["n"]}</td><td class="num">{fmt_num(c["skill"], 2, True)}</td></tr>')
+    head = ('<th scope="col">Month resolved</th><th scope="col" class="num">Scored</th><th scope="col" class="num">My Brier</th><th scope="col" class="num">Market Brier</th>'
+            '<th scope="col" class="num">Skill vs market</th><th scope="col" class="num">Total scored</th><th scope="col" class="num">Total skill</th>')
+    return f'<div class="table-scroll"><table class="log"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def calibration_table(rows):
+    """Per probability band: how often did it actually happen?"""
+    scored = [r for r in rows if r['o'] is not None]
+    if not scored:
+        return '<p class="muted">Calibration needs resolved questions. It fills in as the year goes on.</p>'
+    bands = [(0, .1), (.1, .2), (.2, .3), (.3, .4), (.4, .5), (.5, .6), (.6, .7), (.7, .8), (.8, .9), (.9, 1.01)]
+    body = ''
+    for lo, hi in bands:
+        b = [r for r in scored if lo <= r['p'] < hi]
+        if not b:
+            continue
+        said = sum(r['p'] for r in b) / len(b) * 100
+        happened = sum(r['o'] for r in b) / len(b) * 100
+        body += f'<tr><th scope="row">{lo * 100:.0f}–{min(hi, 1) * 100:.0f}%</th><td class="num">{len(b)}</td><td class="num">{said:.0f}%</td><td class="num">{happened:.0f}%</td></tr>'
+    head = '<th scope="col">I said</th><th scope="col" class="num">Forecasts</th><th scope="col" class="num">Average %</th><th scope="col" class="num">Happened</th>'
+    return f'<div class="table-scroll"><table class="log narrow-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def proof_list():
+    """Every saved version of the log and the rules with its OpenTimestamps proof (made by the GitHub workflow)."""
+    files = glob.glob(os.path.join(HERE, 'static', 'forecasts', 'proofs', 'log-*.json')) + glob.glob(os.path.join(HERE, 'static', 'forecasts', 'proofs', 'rules-*.json'))
+    files.sort(key=lambda f: os.path.basename(f).split('-', 1)[1], reverse=True)
+    if not files:
+        return '<p class="muted">The first proof is made automatically when this page goes live.</p>'
+    import hashlib
+    items = ''
+    for f in files[:12]:
+        name = os.path.basename(f)
+        kind, stamp = name[:-5].split('-', 1)
+        try:
+            when = datetime.datetime.strptime(stamp, '%Y%m%dT%H%M%SZ').strftime('%d %b %Y, %H:%M UTC')
+        except ValueError:
+            when = stamp
+        sha = hashlib.sha256(open(f, 'rb').read()).hexdigest()
+        ots = f'<a href="/forecasts/proofs/{name}.ots">.ots proof</a>' if os.path.exists(f + '.ots') else '<span class="muted">proof pending</span>'
+        items += f'<li><span>{when}</span><a href="/forecasts/proofs/{name}">{'log file' if kind == 'log' else 'rules file'}</a>{ots}<code title="SHA-256">{sha[:16]}…</code></li>'
+    more = f'<p class="muted small">{len(files) - 12} older versions are in the <a href="https://github.com/LennartWinnemuller/lennywinnemuller-site/tree/main/static/forecasts/proofs">public archive</a>.</p>' if len(files) > 12 else ''
+    return f'<ul class="proofs">{items}</ul>{more}'
+
+
+def build_forecasts():
+    fc = C['forecasts']
+    rows = FORECASTS
+    open_rows = sorted([r for r in rows if r['outcome'] == 'open'], key=lambda r: (r['resolves'], r['id']))
+    done = [r for r in rows if r['outcome'] != 'open']
+    sc = forecast_scores(rows)
+    board = [
+        ('Open', str(len(open_rows))),
+        ('Resolved', str(len(done))),
+        ('My Brier', fmt_num(sc['brier'])),
+        ('Market Brier', fmt_num(sc['market'])),
+        ('Skill vs market', fmt_num(sc['skill'], 2, True)),
+    ]
+    board_html = ''.join(f'<div><b>{v}</b>{e(k)}</div>' for k, v in board)
+    body = f'''
+  <section class="pagehead">
+    <div class="wrap">
+      <p class="kicker">{e(fc['eyebrow'])}</p>
+      <h1>{e(fc['title'])}</h1>
+      <p class="deck">{e(fc['intro'])}</p>
+      <div class="scoreboard">{board_html}</div>
+      <p class="muted small">Skill vs market above zero means my probabilities beat the market price at the time of the forecast. Lower Brier is better. Last change to the log: {fmt_date(max([r['date'] for r in rows] + [str(r.get('resolved_on') or '') for r in rows if r.get('resolved_on')])) if rows else 'none yet, the log starts on 1 January 2027'}. Data: <a href="/forecasts/log.json">JSON</a> · <a href="/forecasts/log.csv">CSV</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      {sec_head('Open forecasts')}
+      {forecast_table(open_rows, False)}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      {sec_head('Resolved, misses included')}
+      {forecast_table(done, True)}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two-text">
+      <div>
+        {sec_head('Score per month')}
+        {monthly_table(rows)}
+      </div>
+      <div>
+        {sec_head('Calibration')}
+        {calibration_table(rows)}
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="wrap">
+      {sec_head(fc['rules_title'])}
+      <p class="muted small">Published {fmt_date(fc['rules_date'])}. Any change to these rules is dated and announced here.</p>
+      {numbered(fc['rules'], 'numbered two-up')}
+    </div>
+  </section>
+
+  <section id="verify">
+    <div class="wrap">
+      {sec_head(fc['verify_title'])}
+      <div class="body narrow-body">{md(fc['verify_text'])}</div>
+      {proof_list()}
+    </div>
+  </section>
+
+  {cta_band()}
+'''
+    dataset = {"@type": "Dataset", "@id": SITE + "/forecasts/#log", "name": "Public forecast log of Lennart Winnemuller",
+               "description": fc['seo_description'], "url": SITE + "/forecasts/", "creator": {"@id": PERSON_ID},
+               "license": "https://creativecommons.org/licenses/by/4.0/",
+               "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/forecasts/log.json"},
+                                {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "/forecasts/log.csv"}]}
+    page('/forecasts/', fc['seo_title'], fc['seo_description'], body, active='/forecasts/', graph=[dataset, PERSON])
+    # The raw log, so anyone can recompute the score.
+    shutil.copy(os.path.join(HERE, 'content', 'forecasts', 'log.json'), os.path.join(OUT, 'forecasts', 'log.json'))
+    import csv
+    cols = ['id', 'date', 'question', 'category', 'probability', 'benchmark', 'benchmark_label', 'resolves', 'resolution', 'outcome', 'resolved_on', 'source']
+    with open(os.path.join(OUT, 'forecasts', 'log.csv'), 'w', encoding='utf-8', newline='') as fh:
+        w = csv.writer(fh)
+        w.writerow(cols + ['brier', 'market_brier'])
+        for r in sorted(rows, key=lambda r: (r['date'], r['id'])):
+            w.writerow([r.get(c, '') if r.get(c) is not None else '' for c in cols] + [fmt_num(r['brier'], 4).replace('–', '').replace('−', '-'), fmt_num(r['mbrier'], 4).replace('–', '').replace('−', '-')])
+
+
+FORECASTS = load_forecasts()
+
+
 def build_feed():
     items = ''.join(f'''
     <item>
@@ -682,11 +903,11 @@ def main():
                 r.write(f"\n{p['old_path']}  {p['path']}  301")
     shutil.copytree(os.path.join(HERE, 'admin'), os.path.join(OUT, 'admin'))
     shutil.copytree(os.path.join(HERE, 'static'), OUT, dirs_exist_ok=True)
-    build_home(); build_about(); build_updates(); build_program(); build_mentorship(); build_privacy(); build_404()
+    build_home(); build_about(); build_updates(); build_program(); build_mentorship(); build_forecasts(); build_privacy(); build_404()
     for p in POSTS:
         build_post(p)
     build_feed()
-    paths = ['/', '/about/', '/updates/', '/mentorship/', '/program/', '/privacy/'] + [p['path'] for p in POSTS]
+    paths = ['/', '/about/', '/updates/', '/forecasts/', '/mentorship/', '/program/', '/privacy/'] + [p['path'] for p in POSTS]
     dates = {p['path']: p['date'] for p in POSTS}
     if POSTS:
         dates['/updates/'] = dates['/'] = POSTS[0]['date']

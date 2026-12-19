@@ -34,6 +34,35 @@ collections:
       - { label: "Picture for the list and social media (optional)", name: image, widget: image, required: false, choose_url: true, hint: "Leave empty to use the first image in the text." }
       - { label: Text, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote], editor_components: [image], hint: "To embed a YouTube video, put its link on a line of its own. An italic line directly under an image or video becomes its caption." }
 
+  - name: forecasts
+    label: Forecast log
+    description: "Your public forecast log. Add a forecast BEFORE the outcome is known. After saving, never change the date, question or your %: only fill in the outcome. To change your mind, add a new forecast. Every save is timestamped automatically."
+    format: json
+    editor: { preview: false }
+    files:
+      - name: log
+        label: "Forecast log (all forecasts)"
+        file: content/forecasts/log.json
+        fields:
+          - label: Forecasts
+            name: forecasts
+            widget: list
+            add_to_top: true
+            summary: "{{fields.date}} · {{fields.probability}}% · {{fields.question}} ({{fields.outcome}})"
+            fields:
+              - { label: "ID (year-number, e.g. 2027-001)", name: id, widget: string }
+              - { label: "Date logged", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: "Question (phrased so the answer is Yes or No)", name: question, widget: string }
+              - { label: Category, name: category, widget: select, options: [Markets, Companies, Macro, Geopolitics, Politics, Other] }
+              - { label: "My probability that the answer is Yes (0-100)", name: probability, widget: number, value_type: int, min: 0, max: 100 }
+              - { label: "Benchmark at that moment (0-100, empty if none)", name: benchmark, widget: number, value_type: int, min: 0, max: 100, required: false, hint: "The market price in %, or the crowd or base rate. Never name the platform." }
+              - { label: "Benchmark type", name: benchmark_label, widget: select, options: [market, crowd, base rate, none], default: market }
+              - { label: "Resolves on", name: resolves, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: "Resolution rule (when is it Yes?)", name: resolution, widget: text }
+              - { label: Outcome, name: outcome, widget: select, options: [open, "yes", "no", void], default: open }
+              - { label: "Resolved on (fill in with the outcome)", name: resolved_on, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+              - { label: "Link to the post on X (optional)", name: source, widget: string, required: false }
+
   - name: pages
     label: Pages
     description: "The texts and photos of the website. Change a text, click Publish, and the site updates within about a minute. Tip: keep photos under 1 MB (JPG or WebP)."
@@ -153,6 +182,26 @@ collections:
           - { label: "Small line above the title", name: eyebrow, widget: string }
           - { label: Title, name: title, widget: string }
           - { label: Intro, name: intro, widget: text }
+          - *seo_title
+          - *seo_desc
+
+      - name: forecasts_page
+        label: "Forecast log page (texts and rules)"
+        file: content/pages/forecasts.json
+        fields:
+          - { label: "Small line above the title", name: eyebrow, widget: string }
+          - { label: Title, name: title, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: "Rules: section title", name: rules_title, widget: string }
+          - { label: "Rules: date published", name: rules_date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", hint: "Only change the rules with a new date, and say what changed." }
+          - label: "Rules"
+            name: rules
+            widget: list
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+          - { label: "Check it yourself: title", name: verify_title, widget: string }
+          - { label: "Check it yourself: text", name: verify_text, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
           - *seo_title
           - *seo_desc
 

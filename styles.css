@@ -280,3 +280,31 @@ footer .social { margin-top: 8px; }
 .approach .essay { margin-bottom: 40px; }
 .approach .cols-ruled { border-top: 1px solid var(--hair); padding-top: 22px; }
 .post .prose .figure.cover { margin: 0 0 2em; }
+
+/* forecast log */
+.mast-top a { color: inherit; text-decoration: none; }
+.mast-top a:hover { color: var(--accent); }
+.scoreboard { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 26px 0 12px; }
+.scoreboard div { padding: 14px 16px; border-left: 1px solid var(--hair); font-size: .82rem; color: var(--muted); }
+.scoreboard div:first-child { border-left: 0; padding-left: 0; }
+.scoreboard b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2rem; color: var(--ink); line-height: 1.15; }
+table.log { width: 100%; min-width: 720px; border-collapse: collapse; font-size: .92rem; }
+table.log.narrow-table { min-width: 0; }
+table.log th, table.log td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--hair); }
+table.log thead th { font-size: .78rem; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+table.log tbody th { font-family: var(--serif); font-weight: 500; font-size: 1.05rem; color: var(--ink); max-width: 30em; }
+table.log .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.log td { white-space: nowrap; }
+table.log .rule { display: block; font: 400 .8rem/1.45 var(--sans); color: var(--muted); margin-top: 4px; white-space: normal; }
+table.log .src { font: 600 .78rem var(--sans); margin-left: 6px; }
+.hit { color: #2f6b3a; }
+.miss { color: var(--accent); }
+.narrow-body { max-width: 40em; }
+ul.proofs { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1px solid var(--hair); font-size: .9rem; }
+ul.proofs li { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+ul.proofs li span:first-child { min-width: 12em; color: var(--ink); }
+ul.proofs code { font-size: .8rem; color: var(--muted); }
+@media (max-width: 720px) {
+  .scoreboard { grid-template-columns: repeat(2, 1fr); }
+  .scoreboard div { border-left: 0; padding-left: 0; border-bottom: 1px solid var(--hair); }
+}
