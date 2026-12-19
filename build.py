@@ -834,7 +834,7 @@ def proof_list():
     files = glob.glob(os.path.join(HERE, 'static', 'forecasts', 'proofs', '*-*.json'))
     files.sort(key=lambda f: os.path.basename(f).rsplit('-', 1)[1], reverse=True)
     if not files:
-        return '<p class="muted">The first proof is made automatically when this page goes live.</p>'
+        return '<p class="muted">Timestamping starts with the first forecast on 1 January 2027. From then on, every version of the log and its proof appears here.</p>'
     import hashlib
     labels = {'log': 'forecast log', 'rules': 'forecast rules', 'portfolio': 'portfolio log', 'portfolio_rules': 'portfolio rules'}
     items = ''
