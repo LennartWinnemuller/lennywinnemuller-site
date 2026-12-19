@@ -1187,19 +1187,6 @@ def build_portfolio():
     </div>
   </section>
 ''' if history else '') + f'''
-  <section>
-    <div class="wrap two-text">
-      <div>
-        {sec_head('Decisions')}
-        {decisions}
-      </div>
-      <div>
-        {sec_head('Positions')}
-        {positions}
-      </div>
-    </div>
-  </section>
-
   <section id="rules">
     <div class="wrap">
       {sec_head(pc['rules_title'])}
@@ -1213,7 +1200,8 @@ def build_portfolio():
     page('/portfolio/', pc['seo_title'], pc['seo_description'], body, active='/portfolio/', graph=[PERSON])
     public = {k: v for k, v in pf.items()}
     public['decisions'] = [{k: v for k, v in d.items() if k not in ('revealed', 'open_on')} for d in pf.get('decisions', [])]
-    public['positions'] = snaps
+    public['positions'] = []
+    public['decisions'] = []
     json.dump(public, open(os.path.join(OUT, 'portfolio', 'portfolio.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
 
 
