@@ -1095,14 +1095,15 @@ def portfolio_view(pf, cur, bname):
     else:
         hist = pf.get('history', [])
         board = ''
-        for j, h in enumerate(reversed(hist)):
-            a_, b_ = float(h['portfolio_' + k]), float(h['benchmark_' + k])
-            lab = e(h.get('label') or h['year'])
-            if j == 0:
-                board += f'<div class="lead-stat"><b class="{"up" if a_ >= 0 else "down"}">{pct(a_)}</b>My return {lab}<span>{e(bname)} {pct(b_)} · {cur}</span></div>'
-            else:
-                board += f'<div><b>{pct(a_)}</b>{lab}<span>Index {pct(b_)}</span></div>'
-        board += f'<div><b>{pct(float(hist[-1]["portfolio_" + k]) - float(hist[-1]["benchmark_" + k]))}</b>Difference {e(hist[-1].get("label") or hist[-1]["year"])}<span>Percentage points against the index</span></div>' if hist else ''
+        if hist:
+            ca = (math.prod(1 + float(h['portfolio_' + k]) / 100 for h in hist) - 1) * 100
+            cb = (math.prod(1 + float(h['benchmark_' + k]) / 100 for h in hist) - 1) * 100
+            last = hist[-1].get('label') or hist[-1]['year']
+            since = f'Since 1 Jan {hist[0]["year"]}' + (f', to {last.split("to ", 1)[1].rstrip(")")} {hist[-1]["year"]}' if 'to ' in last else '')
+            board += f'<div class="lead-stat"><b class="{"up" if ca >= 0 else "down"}">{pct(ca)}</b>{e(since)}<span>{e(bname)} {pct(cb)} · {cur} · compounded</span></div>'
+            for h in reversed(hist):
+                board += f'<div><b>{pct(float(h["portfolio_" + k]))}</b>{e(h.get("label") or h["year"])}<span>Index {pct(float(h["benchmark_" + k]))}</span></div>'
+            board += f'<div><b>{pct(ca - cb)}</b>Difference<span>Percentage points since 1 Jan {hist[0]["year"]}</span></div>'
         if not hist:
             board = f'<div class="lead-stat"><b class="pending">Soon</b>My return<span>Against the {e(bname)} · {cur}</span></div>'
         groups = [(h.get('label') or h['year'], float(h['portfolio_' + k]), float(h['benchmark_' + k])) for h in hist]
