@@ -1083,7 +1083,7 @@ def portfolio_view(pf, cur, bname):
         tot_a, tot_b = (a[-1] - 100), (b[-1] - 100)
         dd_a, dd_b = max_drawdown(a) * 100, max_drawdown(b) * 100
         va, vb = volatility(mine), volatility(bench)
-        board = (f'<div class="lead-stat"><b>{pct(tot_a)}</b>My return since {fmt_date(pf["start"])}<span>{e(bname)} {pct(tot_b)} · {len(months)} months · {cur}</span></div>'
+        board = (f'<div class="lead-stat"><b class="{"up" if tot_a >= 0 else "down"}">{pct(tot_a)}</b>My return since {fmt_date(pf["start"])}<span>{e(bname)} {pct(tot_b)} · {len(months)} months · {cur}</span></div>'
                  f'<div><b>{pct(tot_a - tot_b)}</b>Difference<span>Percentage points against the index</span></div>'
                  f'<div><b>{pct(dd_a)}</b>Biggest fall<span>Index {pct(dd_b)}</span></div>'
                  f'<div><b>{pct(va, False)}</b>Volatility<span>Index {pct(vb, False)} · per year' + ('' if va is not None else ', from 6 months') + '</span></div>')
@@ -1099,7 +1099,7 @@ def portfolio_view(pf, cur, bname):
             a_, b_ = float(h['portfolio_' + k]), float(h['benchmark_' + k])
             lab = e(h.get('label') or h['year'])
             if j == 0:
-                board += f'<div class="lead-stat"><b>{pct(a_)}</b>My return {lab}<span>{e(bname)} {pct(b_)} · {cur}</span></div>'
+                board += f'<div class="lead-stat"><b class="{"up" if a_ >= 0 else "down"}">{pct(a_)}</b>My return {lab}<span>{e(bname)} {pct(b_)} · {cur}</span></div>'
             else:
                 board += f'<div><b>{pct(a_)}</b>{lab}<span>Index {pct(b_)}</span></div>'
         board += f'<div><b>{pct(float(hist[-1]["portfolio_" + k]) - float(hist[-1]["benchmark_" + k]))}</b>Difference {e(hist[-1].get("label") or hist[-1]["year"])}<span>Percentage points against the index</span></div>' if hist else ''

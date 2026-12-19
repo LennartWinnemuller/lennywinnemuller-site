@@ -5,6 +5,7 @@
 @font-face { font-family: "IBM Plex Sans"; src: url(/fonts/ibm-plex-sans-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 
 :root {
+  --gain: #2f6b3a;
   --paper: #f6f2ea;
   --ink: #1b1f24;
   --text: #33383e;
@@ -302,11 +303,11 @@ svg .cdiag { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
 svg .cnote { font-size: 10px; }
 svg .caxis { font-size: 11px; fill: var(--text); }
 svg .cd { fill: var(--accent); fill-opacity: .85; stroke: var(--paper); stroke-width: 2; }
-svg .la { fill: none; stroke: var(--accent); stroke-width: 2; }
+svg .la { fill: none; stroke: var(--gain); stroke-width: 2; }
 svg .lb { fill: none; stroke: var(--muted); stroke-width: 2; }
 svg .hit-area { fill: transparent; }
 svg .hit-area:hover { fill: var(--ink); fill-opacity: .15; }
-svg .end-a { fill: var(--accent); font-weight: 600; font-size: 12px; }
+svg .end-a { fill: var(--gain); font-weight: 600; font-size: 12px; }
 svg .end-b { fill: var(--muted); font-weight: 600; font-size: 12px; }
 ol.decisions { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--hair); }
 ol.decisions > li { padding: 16px 0; border-bottom: 1px solid var(--hair); }
@@ -327,7 +328,7 @@ table.log .num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 table.log td { white-space: nowrap; }
 table.log .rule { display: block; font: 400 .8rem/1.45 var(--sans); color: var(--muted); margin-top: 4px; white-space: normal; }
 table.log .src { font: 600 .78rem var(--sans); margin-left: 6px; }
-.hit { color: #2f6b3a; }
+.hit { color: var(--gain); }
 .miss { color: var(--accent); }
 .narrow-body { max-width: 40em; }
 ul.proofs { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1px solid var(--hair); font-size: .9rem; }
@@ -351,12 +352,13 @@ table.log.narrow-table { width: auto; min-width: min(100%, 420px); }
 table.log.narrow-table th, table.log.narrow-table td { padding-right: 28px; }
 svg.barchart { width: 100%; height: auto; display: block; font: 11px var(--sans); fill: var(--muted); }
 svg .c0 { stroke: var(--ink); stroke-width: 1; }
-svg .ba { fill: var(--accent); }
+svg .ba { fill: var(--gain); }
 svg .bb { fill: var(--muted); fill-opacity: .55; }
 svg .bv { fill: var(--ink); font-size: 12px; font-weight: 600; }
 .legend { font-size: .85rem; color: var(--text); margin: 0 0 6px; }
 .legend .key { display: inline-block; width: 12px; height: 12px; margin: 0 6px -1px 0; }
 .legend .key + * { margin-right: 18px; }
-.legend .ka { background: var(--accent); }
+.legend .ka { background: var(--gain); }
 .legend .kb { background: var(--muted); opacity: .55; margin-left: 18px; }
 @media (max-width: 720px) { svg.barchart { min-width: 520px; } }
+.scoreboard .lead-stat b.up { color: var(--gain); }
