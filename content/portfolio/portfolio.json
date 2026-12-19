@@ -19,9 +19,17 @@
       "benchmark_usd": 17.9,
       "portfolio_eur": 36.4,
       "benchmark_eur": 4.2
+    },
+    {
+      "year": "2026",
+      "label": "2026 (to 1 Dec)",
+      "portfolio_usd": 27.7,
+      "benchmark_usd": 8.5,
+      "portfolio_eur": 37.8,
+      "benchmark_eur": 16.9
     }
   ],
-  "history_note": "Yearly returns by the Modified Dietz method, after costs, realised and unrealised gains included. Benchmark: S&P 500 total return.",
+  "history_note": "Yearly returns by the Modified Dietz method, after costs, realised and unrealised gains included. 2026 runs to 1 December. Benchmark: S&P 500 total return.",
   "months": [],
   "positions": [],
   "decisions": []

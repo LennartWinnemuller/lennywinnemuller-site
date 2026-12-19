@@ -4,7 +4,7 @@
 Page texts live in content/pages/*.json and updates in content/updates/*.md; both are edited at /admin.
 The layout and structured data for search engines are defined here.
 """
-import datetime, glob, html, json, os, re, shutil
+import datetime, glob, html, json, math, os, re, shutil
 from mdlite import parse_front_matter, markdown
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1042,6 +1042,36 @@ def line_chart(labels, a, b, name_a, name_b):
             f'{grid}{path(b, "lb", name_b)}{path(a, "la", name_a)}{ends}</svg></div>')
 
 
+def bar_chart(groups, name_a, name_b):
+    """Grouped bars per year: my return next to the index, values on the bars."""
+    W, H, L, R, T, B = 760, 320, 48, 10, 30, 40
+    pw, ph = W - L - R, H - T - B
+    vals = [v for _, a, b in groups for v in (a, b)]
+    lo, hi = min(0, min(vals)), max(0, max(vals))
+    step = 10 if hi - lo <= 60 else 20
+    lo, hi = math.floor(lo / step) * step, math.ceil(hi / step) * step + (step if max(vals) % step > step * .7 else 0)
+    y = lambda v: T + (hi - v) / (hi - lo) * ph
+    grid, t = '', lo
+    while t <= hi:
+        grid += f'<line x1="{L}" x2="{L + pw}" y1="{y(t):.1f}" y2="{y(t):.1f}" class="{"c0" if t == 0 else "cg"}"/><text x="{L - 8}" y="{y(t) + 4:.1f}" text-anchor="end">{t:+.0f}%</text>'.replace('+0%', '0%')
+        t += step
+    gw = pw / len(groups)
+    bw = min(56, gw * .3)
+    bars = ''
+    for i, (label, a, b) in enumerate(groups):
+        cx = L + gw * (i + .5)
+        for j, (v, cls, nm) in enumerate([(a, 'ba', name_a), (b, 'bb', name_b)]):
+            x0 = cx - bw - 2 + j * (bw + 4)
+            top, bot = (y(v), y(0)) if v >= 0 else (y(0), y(v))
+            ty = top - 6 if v >= 0 else bot + 14
+            bars += (f'<rect x="{x0:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{max(bot - top, 1):.1f}" class="{cls}"><title>{e(nm)}, {e(label)}: {pct(v)}</title></rect>'
+                     f'<text x="{x0 + bw / 2:.1f}" y="{ty:.1f}" text-anchor="middle" class="bv">{pct(v)}</text>')
+        bars += f'<text x="{cx:.1f}" y="{H - 14}" text-anchor="middle" class="caxis">{e(label)}</text>'
+    legend = (f'<p class="legend"><span class="key ka"></span>{e(name_a)}<span class="key kb"></span>{e(name_b)}</p>')
+    return legend + (f'<div class="chart-scroll"><svg class="barchart" viewBox="0 0 {W} {H}" role="img" aria-label="Yearly return of {e(name_a)} against {e(name_b)}">'
+                     f'{grid}{bars}</svg></div>')
+
+
 def portfolio_view(pf, cur, bname):
     """Scoreboard, chart and earlier years for one currency (keys like portfolio_usd / benchmark_usd)."""
     k = cur.lower()
@@ -1063,14 +1093,24 @@ def portfolio_view(pf, cur, bname):
         chart += (f'<details class="modules"><summary>Show as table</summary><div class="table-scroll"><table class="log narrow-table"><thead><tr><th scope="col">Month</th><th scope="col" class="num">My return</th>'
                   f'<th scope="col" class="num">{e(bname)}</th><th scope="col" class="num">My index</th><th scope="col" class="num">Index</th></tr></thead><tbody>{mrows}</tbody></table></div></details>')
     else:
-        board = (f'<div class="lead-stat"><b class="pending">From {fmt_date(pf["start"])}</b>My return<span>Against the {e(bname)} · {cur}</span></div>'
-                 '<div><b>–</b>Difference<span>Percentage points against the index</span></div><div><b>–</b>Biggest fall<span>Mine and the index</span></div>'
-                 '<div><b>–</b>Volatility<span>Shown from 6 months</span></div>')
-        chart = f'<p class="muted">The chart runs from {fmt_date(pf["start"])}: my portfolio and the index, both from 100, month by month.</p>'
-    hist = pf.get('history', [])
+        hist = pf.get('history', [])
+        board = ''
+        for j, h in enumerate(reversed(hist)):
+            a_, b_ = float(h['portfolio_' + k]), float(h['benchmark_' + k])
+            lab = e(h.get('label') or h['year'])
+            if j == 0:
+                board += f'<div class="lead-stat"><b>{pct(a_)}</b>My return {lab}<span>{e(bname)} {pct(b_)} · {cur}</span></div>'
+            else:
+                board += f'<div><b>{pct(a_)}</b>{lab}<span>Index {pct(b_)}</span></div>'
+        board += f'<div><b>{pct(float(hist[-1]["portfolio_" + k]) - float(hist[-1]["benchmark_" + k]))}</b>Difference {e(hist[-1].get("label") or hist[-1]["year"])}<span>Percentage points against the index</span></div>' if hist else ''
+        if not hist:
+            board = f'<div class="lead-stat"><b class="pending">Soon</b>My return<span>Against the {e(bname)} · {cur}</span></div>'
+        groups = [(h.get('label') or h['year'], float(h['portfolio_' + k]), float(h['benchmark_' + k])) for h in hist]
+        chart = bar_chart(groups, 'My portfolio', bname.split(' (')[0]) if groups else ''
     history = ''
+    hist = pf.get('history', [])
     if hist:
-        hrows = ''.join(f'<tr><th scope="row">{e(h["year"])}</th><td class="num">{pct(float(h["portfolio_" + k]))}</td><td class="num">{pct(float(h["benchmark_" + k]))}</td><td class="num">{pct(float(h["portfolio_" + k]) - float(h["benchmark_" + k]))}</td></tr>' for h in hist)
+        hrows = ''.join(f'<tr><th scope="row">{e(h.get("label") or h["year"])}</th><td class="num">{pct(float(h["portfolio_" + k]))}</td><td class="num">{pct(float(h["benchmark_" + k]))}</td><td class="num">{pct(float(h["portfolio_" + k]) - float(h["benchmark_" + k]))}</td></tr>' for h in hist)
         history = (f'<div class="table-scroll"><table class="log narrow-table"><thead><tr><th scope="col">Year</th><th scope="col" class="num">My portfolio</th>'
                    f'<th scope="col" class="num">{e(bname)}</th><th scope="col" class="num">Difference</th></tr></thead><tbody>{hrows}</tbody></table></div>'
                    f'<p class="muted small">In {cur}. {e(pf.get("history_note"))}' + (' The S&amp;P 500 is converted to euro at the ECB exchange rate at each year-end.' if k == 'eur' else '') + '</p>')
@@ -1134,14 +1174,14 @@ def build_portfolio():
 
   <section>
     <div class="wrap">
-      {sec_head('Against the index, from 100')}
+      {sec_head(pc.get('chart_title') or 'Against the index')}
       {chart}
     </div>
   </section>
 ''' + (f'''
   <section>
     <div class="wrap">
-      {sec_head('Earlier years')}
+      {sec_head('The numbers')}
       {history}
     </div>
   </section>

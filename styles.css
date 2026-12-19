@@ -349,3 +349,14 @@ ul.proofs code { font-size: .8rem; color: var(--muted); }
 .cur-view[hidden] { display: none; }
 table.log.narrow-table { width: auto; min-width: min(100%, 420px); }
 table.log.narrow-table th, table.log.narrow-table td { padding-right: 28px; }
+svg.barchart { width: 100%; height: auto; display: block; font: 11px var(--sans); fill: var(--muted); }
+svg .c0 { stroke: var(--ink); stroke-width: 1; }
+svg .ba { fill: var(--accent); }
+svg .bb { fill: var(--muted); fill-opacity: .55; }
+svg .bv { fill: var(--ink); font-size: 12px; font-weight: 600; }
+.legend { font-size: .85rem; color: var(--text); margin: 0 0 6px; }
+.legend .key { display: inline-block; width: 12px; height: 12px; margin: 0 6px -1px 0; }
+.legend .key + * { margin-right: 18px; }
+.legend .ka { background: var(--accent); }
+.legend .kb { background: var(--muted); opacity: .55; margin-left: 18px; }
+@media (max-width: 720px) { svg.barchart { min-width: 520px; } }
