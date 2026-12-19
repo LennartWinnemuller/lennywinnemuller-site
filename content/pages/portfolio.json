@@ -1,7 +1,7 @@
 {
   "eyebrow": "Portfolio",
   "title": "My own long-term portfolio against the market",
-  "intro": "How my own long-term portfolio of stocks does against the S&P 500, in percentages only. Judge it over three to five years, not one.",
+  "intro": "How my own long-term portfolio of stocks does against the S&P 500, in percentages only.",
   "rules_title": "The rules",
   "rules_date": "2026-12-19",
   "rules": [
@@ -28,5 +28,27 @@
   ],
   "seo_title": "Long-Term Portfolio Track Record | Lennart Winnemuller",
   "seo_description": "Lennart Winnemuller's own long-term portfolio against the S&P 500, in percentages only, year by year. Education, not advice.",
-  "chart_title": "Year by year against the S&P 500"
+  "chart_title": "Year by year against the S&P 500",
+  "more_title": "Want to know more about my approach?",
+  "more_text": "This page shows results, not how I got there. My thinking is in my writing, on X and in a personal call.",
+  "more_links": [
+    {
+      "title": "Read my articles",
+      "text": "What moves the markets and how I think about it in probabilities.",
+      "link": "/updates/",
+      "button": "Market updates"
+    },
+    {
+      "title": "Follow me on X",
+      "text": "Daily notes on markets, macro and geopolitics.",
+      "link": "https://x.com/TradingwLenny",
+      "button": "@TradingwLenny"
+    },
+    {
+      "title": "Book an intro call",
+      "text": "A free call to talk about investing and whether my mentorship fits you.",
+      "link": "",
+      "button": "Book a call"
+    }
+  ]
 }

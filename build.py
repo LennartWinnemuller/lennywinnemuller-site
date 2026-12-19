@@ -1118,6 +1118,27 @@ def portfolio_view(pf, cur, bname):
     return f'<div class="scoreboard">{board}</div>', chart, history
 
 
+def more_section(pc):
+    """Where to go next: articles, X, an intro call."""
+    links = pc.get('more_links') or []
+    if not links:
+        return ''
+    cols = ''
+    for l in links:
+        href = l.get('link') or S['cta_link']
+        ext = ' rel="noopener" target="_blank"' if href.startswith('http') else ''
+        cols += f'<div class="col"><h3>{e(l["title"])}</h3><p>{e(l["text"])}</p><p><a class="textlink" href="{e(href)}"{ext}>{e(l["button"])} →</a></p></div>'
+    return f'''
+  <section id="more">
+    <div class="wrap">
+      {sec_head(pc.get('more_title') or 'More')}
+      <p class="deck small">{e(pc.get('more_text'))}</p>
+      <div class="cols-ruled n{min(len(links), 4)}">{cols}</div>
+    </div>
+  </section>
+'''
+
+
 def build_portfolio():
     pc, pf = C['portfolio'], PORTFOLIO
     bname = pf.get('benchmark_name') or 'S&P 500 (total return)'
@@ -1187,6 +1208,7 @@ def build_portfolio():
     </div>
   </section>
 ''' if history else '') + f'''
+{more_section(pc)}
   <section id="rules">
     <div class="wrap">
       {sec_head(pc['rules_title'])}
