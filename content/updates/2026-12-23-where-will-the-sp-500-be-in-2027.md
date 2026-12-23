@@ -66,7 +66,7 @@ This is the method I use for every forecast, whether it's about the stock market
 3. **Think in scenarios.** What else could happen?
 4. **Commit and keep score.** What is my number, and was I right?
 
-This is a simple model, on purpose. Predicting the index is not my specialty, so I only included the factors I think matter most. The lesson here is the method, not the exact number.
+This is a simple model, on purpose. Predicting the index is not my specialty: I spend most of my time researching individual companies. So I only included the factors I think matter most. The lesson here is the method, not the exact number.
 
 ### Step 1: the base rate
 
