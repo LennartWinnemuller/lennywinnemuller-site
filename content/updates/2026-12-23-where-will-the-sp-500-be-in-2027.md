@@ -18,7 +18,7 @@ Keep your answers in mind. We'll come back to them.
 
 ## One question, one number
 
-The S&P 500 is an index of about 500 of the largest US companies. When I made this forecast, it stood at about 7,349.
+The S&P 500 is an index of about 500 of the largest US companies. On Monday, December 21, 2026, it closed at about 7,349. That is the level I use for this forecast.
 
 So here is the question: **will the S&P 500 be higher at the end of 2027 than it is today?**
 
@@ -100,9 +100,9 @@ This is the method I use for every forecast, whether it's about the stock market
 
 Before I read any news, I look at history. How often does the S&P 500 end a year higher than it started?
 
-- All years since 1950: 56 of 76, or **74%**
+- All years from 1950 to 2025: 56 of 76, or **74%**
 - Pre-election years since 1950 (2027 is one): 17 of 19, or 89%
-- Years after four up years in a row, since 1950: 6 of 10, or 60%
+- Years after four up years in a row, since 1950: 6 of 10, or 60% (2027 would be the next one, if 2026 ends higher)
 
 The pre-election number looks attractive, but 19 years is a small sample, and the streak number pulls the other way. So I start from the broadest one: **74%**.
 
