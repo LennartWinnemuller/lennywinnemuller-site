@@ -87,6 +87,8 @@ Before I read any news, I look at history. How often does the S&P 500 end a year
 
 The pre-election number looks attractive, but 19 years is a small sample, and the streak number pulls the other way. So I start from the broadest one: **74%**.
 
+**What I left out: the CAPE ratio.** It compares the price with the average inflation-adjusted earnings of the past ten years. At about 38 it is very high, though below the record of 44 from 1999. But a high CAPE says something about the next ten years, and very little about the next one. So I don't use it here.
+
 ### Step 2: adjust in small steps
 
 The trick is to only adjust for things where I see it differently from the market. What everyone already knows is already in the price.
@@ -99,7 +101,7 @@ The trick is to only adjust for things where I see it differently from the marke
 | Risks | Iran, inflation, high interest rates | I don't know better than the market | 0 |
 | **My number** | | | **79%** |
 
-Iran, inflation and high rates are real risks, but I don't know better than the market how they'll play out. So they don't move my number. That brings me from 74% to **79%**.
+Iran, inflation and high rates are real risks, but I don't know better than the market how they'll play out. So they don't move my number. That brings me from 74% to **79%**. These points are my own judgement. That's why I keep score.
 
 ### Step 3: think in scenarios
 
