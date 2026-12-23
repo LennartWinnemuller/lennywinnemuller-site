@@ -8,23 +8,9 @@ Every December, the big banks publish where they think the S&P 500 will end next
 
 That doesn't mean forecasting the market is pointless. It means a single number is the wrong format. On December 22 I gave a presentation about this, and this article is the written version: why one target is not a forecast, what really moves the market in one year, and how I come to my own number for 2027 in four steps.
 
-First, a quick quiz. True or false?
-
-- The economy is growing, so the market will go up.
-- The market is expensive, so it will fall.
-- Experts miss every year, so forecasting is pointless.
-
-Keep your answers in mind. We'll come back to them.
-
-## One question, one number
-
 The S&P 500 is an index of about 500 of the largest US companies. On Monday, December 21, 2026, it closed at about 7,349. That is the level I use for this forecast.
 
 So here is the question: **will the S&P 500 be higher at the end of 2027 than it is today?**
-
-Don't answer with a story. Answer with a percentage, from 0 to 100%. Write it down. That number is your first forecast.
-
-Think of the weather forecast. A weatherman who says "it will rain at 2:03 PM" is giving you false precision. One who says "70% chance of rain" is giving you something you can use: you take an umbrella, and you know he can be wrong. Forecasting the market works the same way.
 
 ## Five exact numbers, not one probability
 
@@ -68,24 +54,6 @@ Two recent years show it well:
 What turns knob 2? Interest rates. The story of the moment, such as AI, recession or war. And mood: fear and greed. This is where market psychology comes in. Investors move as a group, and a group can get much more optimistic or much more scared in a few months, while the companies themselves barely change.
 
 So: knob 1 you can estimate. Knob 2 needs a probability.
-
-Here is a simple example of how much knob 2 matters for 2027:
-
-- **Everyone's enthusiastic:** earnings per share of $440, investors pay 20 times that. S&P 500 at 8,800, about +20%.
-- **Business as usual:** $425 per share at 18.5 times. S&P 500 at about 7,860, about +7%.
-- **The mood turns:** $395 per share at 15.5 times. S&P 500 at about 6,120, about −17%.
-
-The earnings in these three worlds differ by about 11%. The returns differ by 37 percentage points. That's knob 2 at work.
-
-It also explains a lot of the spread in the bank targets. Their earnings estimates for 2027 sit closer together (Citi and JPMorgan both around $415, Morgan Stanley around $458) than their price targets do. Much of the gap between 7,700 and 9,000 is a guess about what investors will be willing to pay, a guess about mood more than about business.
-
-## Back to the quiz: all three are false
-
-- **"The economy is growing, so the market will go up."** Not always. Earnings can grow while knob 2 turns down, like in 2022.
-- **"The market is expensive, so it will fall."** A high valuation says something about returns over the next ten years. It says very little about the next twelve months.
-- **"Experts miss every year, so forecasting is pointless."** The experts use the wrong format. One number with no probability is almost guaranteed to miss. That doesn't make the skill pointless.
-
-Now ask yourself the question again: will the S&P 500 be higher at the end of 2027? Did your number change? Why?
 
 ## My forecast for 2027, in four steps
 
@@ -148,9 +116,3 @@ One year in the stock market is mostly mood. Ten years is mostly earnings.
 Earnings you can research: what a company sells, who its customers are, how it makes money and how fast that can grow. Mood you can't research. You can only put a probability on it.
 
 So as a long-term investor, the question to ask isn't "where will the market be next December?" It's: **what will this business earn, and how likely is that?** It's the same way of thinking, base rate, small adjustments, scenarios, keeping score, but now your research pays off.
-
-This is not investment advice. It's a way of thinking that helps you make your own decisions.
-
-If you want to practice this with me, I run a [6-month 1:1 mentorship](/mentorship/) on the skill of long-term investing: a weekly session, a $100k paper portfolio to practice on, and your own investment plan and valuation tools at the end.
-
-And now it's your turn: what's your number for the S&P 500 in 2027, and what would have to happen for you to be wrong?
