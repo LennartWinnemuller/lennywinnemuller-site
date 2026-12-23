@@ -233,6 +233,8 @@ def load_posts():
             'cover': str(m.get('image') or '').strip(),
             # Picture for lists and social media: the image field, or else the first image in the text.
             'image': str(m.get('image') or '').strip() or (re.search(r'!\[[^\]]*\]\(([^)\s]+)\)', body) or [None, ''])[1],
+            # Optional smaller picture for lists (16:10 crop); falls back to image.
+            'thumb': str(m.get('thumb') or '').strip(),
             'slug': slug,
             'path': f"/updates/{url or slug}/",
             'old_path': f"/updates/{slug}/" if url and url != slug else None,
@@ -256,7 +258,7 @@ def front_page(posts):
     if not posts:
         return '<p class="muted">The first update is published soon.</p>'
     lead, rest = posts[0], posts[1:4]
-    img = f'<a href="{lead["path"]}" tabindex="-1"><img src="{e(lead["image"])}" alt="" loading="lazy"></a>' if lead['image'] else ''
+    img = f'<a href="{lead["path"]}" tabindex="-1"><img src="{e(lead["thumb"] or lead["image"])}" alt="" loading="lazy"></a>' if lead['image'] else ''
     out = f'<article class="lead-story">{img}{post_meta(lead, True)}<h3><a href="{lead["path"]}">{e(lead["title"])}</a></h3><p>{e(lead["description"])}</p></article>'
     groups = [rest[:1], rest[1:]] if len(rest) > 1 else [rest]
     for g in groups:
@@ -272,7 +274,7 @@ def post_list(posts):
         return '<p class="muted">The first update is published soon.</p>'
     items = ''
     for p in posts:
-        thumb = f'<a class="thumb" href="{p["path"]}" tabindex="-1"><img src="{e(p["image"])}" alt="" loading="lazy"></a>' if p['image'] else ''
+        thumb = f'<a class="thumb" href="{p["path"]}" tabindex="-1"><img src="{e(p["thumb"] or p["image"])}" alt="" loading="lazy"></a>' if p['image'] else ''
         items += f'<li class="{"has-thumb" if thumb else ""}"><div>{post_meta(p)}<h2><a href="{p["path"]}">{e(p["title"])}</a></h2><p>{e(p["description"])}</p></div>{thumb}</li>'
     return f'<ul class="post-list">{items}</ul>'
 

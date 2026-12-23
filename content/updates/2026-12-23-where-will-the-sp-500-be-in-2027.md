@@ -3,6 +3,7 @@ title: "Where will the S&P 500 be at the end of 2027? How to put a probability o
 date: 2026-12-23
 url: where-will-the-sp-500-be-in-2027
 image: /images/sp500-2027-79-percent-dots.jpg
+thumb: /images/sp500-2027-79-percent-thumb.jpg
 description: Wall Street gives you five exact targets for 2027. None of them comes with a probability. Here is how I turn the same question into one number you can check, in four steps.
 ---
 Every December, the big banks publish where they think the S&P 500 will end next year. This year was no different. And every year, most of those targets miss.
