@@ -16,11 +16,13 @@ So here is the question: **will the S&P 500 be higher at the end of 2027 than it
 
 Here is what some of the big banks expect for the end of 2027:
 
-- JPMorgan: 7,700 (about +5%)
-- Bank of America: 7,800 (about +6%)
-- Citi: 8,300 (about +13%)
-- Goldman Sachs: 8,700 (about +18%)
-- Deutsche Bank: 9,000 (about +22%)
+| Bank | Target end of 2027 | Implied return |
+|---|---|---|
+| JPMorgan | 7,700 | +5% |
+| Bank of America | 7,800 | +6% |
+| Citi | 8,300 | +13% |
+| Goldman Sachs | 8,700 | +18% |
+| Deutsche Bank | 9,000 | +22% |
 
 That looks like a wide spread. But the stock market can move a lot more than that in one year. Since 1950, the S&P 500 has had years as bad as −38% (2008) and as good as +45% (1954). In a fairly normal year, anything from about −15% to +30% can happen.
 
@@ -68,9 +70,13 @@ This is the method I use for every forecast, whether it's about the stock market
 
 Before I read any news, I look at history. How often does the S&P 500 end a year higher than it started?
 
-- All years from 1950 to 2025: 56 of 76, or **74%**
-- Pre-election years since 1950 (2027 is one): 17 of 19, or 89%
-- Years after four up years in a row, since 1950: 6 of 10, or 60% (2027 would be the next one, if 2026 ends higher)
+| | Years higher | Base rate |
+|---|---|---|
+| All years, 1950 to 2025 | 56 of 76 | **74%** |
+| Pre-election years since 1950 (2027 is one) | 17 of 19 | 89% |
+| After four up years in a row, since 1950 | 6 of 10 | 60% |
+
+2027 would be the next year after four up years in a row, if 2026 ends higher.
 
 The pre-election number looks attractive, but 19 years is a small sample, and the streak number pulls the other way. So I start from the broadest one: **74%**.
 
@@ -78,21 +84,27 @@ The pre-election number looks attractive, but 19 years is a small sample, and th
 
 The trick is to only adjust for things where I see it differently from the market. What everyone already knows is already in the price.
 
-- **Earnings.** The market expects strong earnings growth in 2027, well above the long-term average. I think it will come in slightly better than what's priced in. **+3 points.**
-- **Valuation.** Chip stocks are priced as if AI profits will peak soon. I think growth slows, but lasts longer than the market expects. **+2 points.**
-- **Risks.** Iran, inflation, high interest rates. These are real, but I don't know better than the market how they'll play out. **0 points.**
+| Factor | What the market expects | My view | Points |
+|---|---|---|---|
+| Base rate | | | 74% |
+| Earnings | Strong growth in 2027, well above the long-term average | Slightly better than priced in | +3 |
+| Valuation | Chip stocks priced as if AI profits peak soon | Growth slows, but lasts longer | +2 |
+| Risks | Iran, inflation, high interest rates | I don't know better than the market | 0 |
+| **My number** | | | **79%** |
 
-That brings me from 74% to **79%**.
+Iran, inflation and high rates are real risks, but I don't know better than the market how they'll play out. So they don't move my number. That brings me from 74% to **79%**.
 
 ### Step 3: think in scenarios
 
 Now I check my number from the other side. What has to happen for each outcome, and how likely is that?
 
-- **Boom (10%):** AI profits surge and investors get euphoric. More than +30%.
-- **Enthusiastic (30%):** AI profits spread to more companies and the Fed stops hiking. +15% to +30%.
-- **Business as usual (40%):** earnings grow, the mood stays roughly the same. 0% to +15%.
-- **The mood turns (15%):** an oil shock, or AI profits disappoint. 0% to −20%.
-- **Crash (5%):** a recession or a financial crisis. Worse than −20%.
+| World | What has to happen | S&P 500 return in 2027 | Chance |
+|---|---|---|---|
+| Boom | AI profits surge, investors get euphoric | More than +30% | 10% |
+| Enthusiastic | AI profits spread to more companies, the Fed stops hiking | +15% to +30% | 30% |
+| Business as usual | Earnings grow, the mood stays the same | 0% to +15% | 40% |
+| The mood turns | An oil shock, or AI profits disappoint | 0% to −20% | 15% |
+| Crash | A recession or a financial crisis | Worse than −20% | 5% |
 
 Higher: 10 + 30 + 40 = 80%. Lower: 15 + 5 = 20%. That fits my 79% from step 2. If it hadn't, I would have had to go back and find out which of the two I believe less.
 
