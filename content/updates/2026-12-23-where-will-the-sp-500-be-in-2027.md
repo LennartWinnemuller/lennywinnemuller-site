@@ -130,3 +130,5 @@ One year in the stock market is mostly mood. Ten years is mostly earnings.
 Earnings you can research: what a company sells, who its customers are, how it makes money and how fast that can grow. Mood you can't research. You can only put a probability on it.
 
 So as a long-term investor, the question to ask isn't "where will the market be next December?" It's: **what will this business earn, and how likely is that?** It's the same way of thinking, base rate, small adjustments, scenarios, keeping score, but now your research pays off.
+
+*This is a forecast, not investment advice.*
