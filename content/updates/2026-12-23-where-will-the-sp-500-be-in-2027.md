@@ -6,7 +6,7 @@ description: Wall Street gives you five exact targets for 2027. None of them com
 ---
 Every December, the big banks publish where they think the S&P 500 will end next year. This year was no different. And every year, most of those targets miss.
 
-That doesn't mean forecasting the market is pointless. It means a single number is the wrong format. On December 22 I gave a presentation about this, and this article is the written version: why one target is not a forecast, what really moves the market in one year, and how I come to my own number for 2027 in four steps.
+That doesn't mean forecasting the market is pointless. It means a single number is the wrong format. On December 22 I gave a presentation about this for the [Bear Bull Traders](https://bearbulltraders.com) community, and this article is the written version: why one target is not a forecast, what really moves the market in one year, and how I come to my own number for 2027 in four steps.
 
 The S&P 500 is an index of about 500 of the largest US companies. On Monday, December 21, 2026, it closed at about 7,349. That is the level I use for this forecast.
 
@@ -100,7 +100,7 @@ Higher: 10 + 30 + 40 = 80%. Lower: 15 + 5 = 20%. That fits my 79% from step 2. I
 
 My forecast:
 
-> **79% chance that the S&P 500 ends 2027 above 7,349.** My 80% range: roughly 6,350 to 9,400. Made on December 22, 2026, scored on December 31, 2027.
+> **79% chance that the S&P 500 ends 2027 above 7,349.** Made on December 22, 2026, scored on December 31, 2027.
 
 To score it I use the Brier score: the squared difference between my probability and what happened. 0 is perfect, 1 is completely wrong, so lower is better.
 
