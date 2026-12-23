@@ -2,6 +2,7 @@
 title: "Where will the S&P 500 be at the end of 2027? How to put a probability on next year's market"
 date: 2026-12-23
 url: where-will-the-sp-500-be-in-2027
+image: /images/sp500-2027-79-percent.jpg
 description: Wall Street gives you five exact targets for 2027. None of them comes with a probability. Here is how I turn the same question into one number you can check, in four steps.
 ---
 Every December, the big banks publish where they think the S&P 500 will end next year. This year was no different. And every year, most of those targets miss.
@@ -23,6 +24,8 @@ Here is what some of the big banks expect for the end of 2027:
 | Citi | 8,300 | +13% |
 | Goldman Sachs | 8,700 | +18% |
 | Deutsche Bank | 9,000 | +22% |
+
+![Chart: the five bank targets for 2027, from +5% to +22%, all sit inside the range of a fairly normal year, about −15% to +30%](/images/sp500-2027-bank-targets.jpg)
 
 That looks like a wide spread. But the stock market can move a lot more than that in one year. Since 1950, the S&P 500 has had years as bad as −38% (2008) and as good as +45% (1954). In a fairly normal year, anything from about −15% to +30% can happen.
 
@@ -47,6 +50,8 @@ A year's return in the stock market comes from three knobs:
 3. **The payout.** Dividends, about 1% a year for the S&P 500 today.
 
 Knob 1 is boring. Over the long run, earnings grow by roughly 6-8% a year. Knob 2 is wild. That's where most of the surprises in a single year come from.
+
+![Bar chart of S&P 500 price returns per year from 1950 to 2025: 56 years higher, 20 years lower, from −38% in 2008 to +45% in 1954](/images/sp500-yearly-returns-1950-2025.jpg)
 
 Two recent years show it well:
 
