@@ -83,7 +83,7 @@
     }
   ],
   "hero_subtitle": "Accountable forecasts on markets and geopolitics, so you can make better investment decisions.",
-  "challenge_label": "Public forecasts",
+  "challenge_label": "",
   "challenge_text": "Every forecast gets a probability before the outcome and is scored against the market. Misses stay on the page.",
   "challenge_button": "See the forecast log"
 }
