@@ -362,3 +362,48 @@ svg .bv { fill: var(--ink); font-size: 12px; font-weight: 600; }
 .legend .kb { background: var(--muted); opacity: .55; margin-left: 18px; }
 @media (max-width: 720px) { svg.barchart { min-width: 520px; } }
 .scoreboard .lead-stat b.up { color: var(--gain); }
+
+/* 2027 challenge band (homepage) */
+.challenge { background: var(--ink); color: var(--paper); padding: 18px 0 !important; border: 0; }
+.challenge-row { display: grid; grid-template-columns: auto 1fr auto; gap: 14px 32px; align-items: center; }
+.challenge p { margin: 0; }
+.challenge-label { font: 600 .8rem/1.3 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--paper); }
+.challenge-label span { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; opacity: .75; margin-top: 3px; }
+.challenge-text { font-size: .95rem; line-height: 1.5; opacity: .92; max-width: 46em; }
+.challenge .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); white-space: nowrap; }
+.opening .hero-text { color: var(--muted); max-width: 34em; margin-bottom: 1.4em; }
+@media (max-width: 800px) { .challenge-row { grid-template-columns: 1fr; } .challenge .btn { justify-self: start; } }
+
+/* email sign-up (Substack) */
+.follow { display: grid; grid-template-columns: 1fr auto; gap: 12px 36px; align-items: center; margin: 40px 0 0; padding: 24px 26px; border: 1px solid var(--rule); background: rgba(27,31,36,.025); position: relative; }
+.follow h2 { font-size: 1.35rem; margin: 0 0 4px; }
+.follow p { margin: 0; font-size: .95rem; }
+.follow form { display: flex; gap: 8px; flex-wrap: wrap; }
+.follow input { font: inherit; font-size: .95rem; padding: 10px 12px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); min-width: 15em; }
+.follow .follow-note { grid-column: 1 / -1; font-size: .78rem; color: var(--muted); }
+.follow.not-connected, .follow.not-confirmed { border-style: dashed; }
+.follow.not-connected form { opacity: .55; }
+.follow .follow-flag { grid-column: 1 / -1; font: 600 .72rem var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.follow.in-post { grid-template-columns: 1fr; margin: 36px 0; }
+.follow-sec { padding-top: 0 !important; }
+@media (max-width: 800px) { .follow { grid-template-columns: 1fr; } .follow input { min-width: 0; flex: 1 1 12em; } }
+
+/* forecasts page before the first forecast */
+.start-block { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--rule); }
+.start-date { font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--accent); margin: 0; }
+.start-block h2 { font-size: 1.6rem; margin: 0 0 8px; }
+.start-block p { max-width: 40em; }
+@media (max-width: 600px) { .start-block { grid-template-columns: 1fr; gap: 10px; } .start-date br { display: none; } }
+
+/* forecast tables become cards on small screens, own % next to the market */
+@media (max-width: 720px) {
+  table.log.cards { min-width: 0; }
+  table.log.cards thead { display: none; }
+  table.log.cards, table.log.cards tbody, table.log.cards tr { display: block; width: 100%; }
+  table.log.cards tr { padding: 14px 0; border-bottom: 1px solid var(--hair); display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  table.log.cards th, table.log.cards td { display: block; border: 0; padding: 0; text-align: left; white-space: normal; }
+  table.log.cards tbody th { flex: 1 1 100%; order: -1; max-width: none; }
+  table.log.cards td::before { content: attr(data-label); display: block; font: 600 .7rem var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  table.log.cards td.key { font-size: 1.15rem; color: var(--ink); }
+  table.log.cards td[data-label="Logged"] { order: 2; }
+}

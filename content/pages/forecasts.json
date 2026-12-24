@@ -45,5 +45,7 @@
   "verify_title": "Check it yourself",
   "verify_text": "Each time the log or the rules change, an exact copy is saved below together with an OpenTimestamps proof. The proof shows that this exact file existed at that time: change one character and the proof no longer matches. To check one, download the file and its .ots proof and drop both on [opentimestamps.org](https://opentimestamps.org), or run the ots verify command on your own computer. Earlier versions of this page are on the [Wayback Machine](https://web.archive.org/web/*/lennartwinnemuller.com/forecasts/*).",
   "seo_title": "Public Forecast Log and Track Record | Lennart Winnemuller",
-  "seo_description": "Lennart Winnemuller's public forecast log on markets, macro and geopolitics: every probability logged before the outcome, misses included, scored against the market and timestamped."
+  "seo_description": "Lennart Winnemuller's public forecast log on markets, macro and geopolitics: every probability logged before the outcome, misses included, scored against the market and timestamped.",
+  "start_title": "The log starts on 1 January 2027",
+  "start_text": "For one year I publish every forecast I make on markets, macro and geopolitics here, with my probability and the market price at that moment. The score, the calibration chart and every miss appear on this page as questions resolve. The rules below are fixed before the first forecast."
 }

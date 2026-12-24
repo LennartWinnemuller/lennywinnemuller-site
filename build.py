@@ -114,6 +114,25 @@ def social_links(sep=' · '):
     return f'<p class="social">{links}</p>' if links else ''
 
 
+def follow_box(cls=''):
+    """Email follow block. With a Substack newsletter address: an email field that opens Substack's sign-up with the email filled in.
+    With only a Substack profile link: a 'Follow on Substack' button. With neither: a block marked as not connected."""
+    url = str(S.get('substack_url') or '').strip().rstrip('/')
+    profile = str(S.get('substack_profile') or '').strip()
+    title = S.get('follow_title') or 'Follow along by email'
+    text = S.get('follow_text') or ''
+    intro = f'<div><h2>{e(title)}</h2><p>{e(text)}</p></div>'
+    if url:
+        return (f'<div class="follow {cls}">{intro}'
+                f'<form action="{e(url)}/subscribe" method="get" target="_blank"><input type="email" name="email" required placeholder="Your email address" aria-label="Your email address">'
+                f'<button type="submit" class="btn">{e(S.get("follow_button") or "Follow by email")}</button></form>'
+                f'<p class="follow-note">Sent with Substack. See the <a href="/privacy/">privacy policy</a>.</p></div>')
+    if profile:
+        return (f'<div class="follow {cls}">{intro}'
+                f'<p><a class="btn" href="{e(profile)}" rel="noopener" target="_blank">{e(S.get("follow_profile_button") or "Follow on Substack")} →</a></p></div>')
+    return (f'<div class="follow not-connected {cls}"><p class="follow-flag">Preview: sign-up not connected yet</p>{intro}</div>')
+
+
 def figure(src, caption, cls='figure', alt=None, eager=False):
     if not str(src or '').strip():
         return ''
@@ -286,13 +305,27 @@ def build_home():
   <section class="quote-sec">
     <div class="wrap"><blockquote class="pull">“{e(h['quote'])}”<cite>{e(h.get('quote_author') or 'Lennart Winnemuller')}</cite></blockquote></div>
   </section>'''
-    body = f'''
+    challenge = ''
+    if str(h.get('challenge_label') or '').strip():
+        n = len(FORECASTS)
+        resolved = sum(1 for r in FORECASTS if r['outcome'] != 'open')
+        status = 'Starts 1 January 2027' if not n else f'{n} forecast{"s" if n != 1 else ""} logged · {resolved} resolved'
+        challenge = f'''
+  <section class="challenge">
+    <div class="wrap challenge-row">
+      <p class="challenge-label">{e(h['challenge_label'])}<span>{status}</span></p>
+      <p class="challenge-text">{e(h.get('challenge_text') or '')}</p>
+      <a class="btn" href="/forecasts/">{e(h.get('challenge_button') or 'See the forecast log')} →</a>
+    </div>
+  </section>'''
+    body = challenge + f'''
   <section class="opening">
     <div class="wrap"><div class="opening-grid">
       <div>
-        <p class="kicker">{e(h['hero_eyebrow'])}</p>
+        {f'<p class="kicker">{e(h["hero_eyebrow"])}</p>' if str(h.get('hero_eyebrow') or '').strip() else ''}
         <h1>{md_inline(h['hero_title'])}</h1>
-        <p class="deck">{e(h['hero_text'])}</p>
+        {f'<p class="deck">{e(h["hero_subtitle"])}</p>' if str(h.get('hero_subtitle') or '').strip() else ''}
+        <p class="hero-text">{e(h['hero_text'])}</p>
         <div class="actions">{link_button(h['hero_button'], '#teaching')}{link_button(h['hero_button_call'], '/mentorship/', False)}</div>
       </div>
       {figure(h.get('hero_photo'), h.get('hero_caption'), 'figure tall', eager=True)}
@@ -312,6 +345,7 @@ def build_home():
     <div class="wrap">
       {sec_head(h['updates_title'], '/updates/', h['updates_button'])}
       {front_page(POSTS)}
+      {follow_box()}
     </div>
   </section>
 
@@ -620,6 +654,7 @@ def build_post(p):
       {figure(p['cover'], None, 'figure cover', alt=p['title'], eager=True) if p['cover'] and p['cover'] not in p['body'] else ''}
       {captioned_images(p['body'])}
       <p class="post-disclaimer">{e(S['update_disclaimer'])}</p>
+      {follow_box('in-post')}
       {more}
       <p><a class="textlink" href="/updates/">← All market updates</a></p>
     </div>
@@ -742,14 +777,15 @@ def forecast_table(rows, resolved):
     head += '<th scope="col">Outcome</th><th scope="col" class="num">Brier</th><th scope="col" class="num">Market Brier</th>' if resolved else '<th scope="col">Resolves</th>'
     body = ''
     for r in rows:
-        cells = f'<td><time datetime="{e(r["date"])}">{fmt_date(r["date"])}</time></td>{question_cell(r)}<td>{e(r.get("category"))}</td><td class="num">{r["p"] * 100:.0f}%</td><td>{benchmark_cell(r)}</td>'
+        cells = (f'<td data-label="Logged"><time datetime="{e(r["date"])}">{fmt_date(r["date"])}</time></td>{question_cell(r)}'
+                 f'<td data-label="Category">{e(r.get("category"))}</td><td class="num key" data-label="My %">{r["p"] * 100:.0f}%</td><td class="key" data-label="Benchmark">{benchmark_cell(r)}</td>')
         if resolved:
-            cells += f'<td>{e(r["outcome"].capitalize())}{mark(r["hit"])}' + (f'<span class="rule">{fmt_date(r["resolved_on"])}</span>' if r.get('resolved_on') else '') + '</td>'
-            cells += f'<td class="num">{fmt_num(r["brier"])}</td><td class="num">{fmt_num(r["mbrier"])}</td>'
+            cells += f'<td data-label="Outcome">{e(r["outcome"].capitalize())}{mark(r["hit"])}' + (f'<span class="rule">{fmt_date(r["resolved_on"])}</span>' if r.get('resolved_on') else '') + '</td>'
+            cells += f'<td class="num" data-label="Brier">{fmt_num(r["brier"])}</td><td class="num" data-label="Market Brier">{fmt_num(r["mbrier"])}</td>'
         else:
-            cells += f'<td>{fmt_date(r["resolves"])}</td>'
+            cells += f'<td data-label="Resolves">{fmt_date(r["resolves"])}</td>'
         body += f'<tr id="f-{e(r["id"])}">{cells}</tr>'
-    return f'<div class="table-scroll"><table class="log"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+    return f'<div class="table-scroll"><table class="log cards"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 def range_table(rows):
@@ -871,27 +907,40 @@ def build_forecasts():
              f'<div><b>{len(open_rows)} · {len(done)}</b>Open · resolved<span>{misses} misses, all still listed</span></div>'
              f'<div><b>{clv_share}</b>Positive CLV<span>Price moved my way after logging · n = {len(clv)}</span></div>')
     last = max([r['date'] for r in rows] + [str(r.get('resolved_on') or '') for r in rows if r.get('resolved_on')]) if rows else None
-    body = f'''
+    head = f'''
   <section class="pagehead">
     <div class="wrap">
       <p class="kicker">{e(fc['eyebrow'])}</p>
       <h1>{e(fc['title'])}</h1>
-      <p class="deck">{e(fc['intro'])}</p>
+      <p class="deck">{e(fc['intro'])}</p>'''
+    if not rows:
+        # Before the first forecast: one clear start block instead of a row of empty sections.
+        x = f' or on <a href="{e(S["x"])}" rel="noopener" target="_blank">X</a>' if S.get('x') else ''
+        body = head + f'''
+      <div class="start-block">
+        <p class="start-date">1 Jan <br>2027</p>
+        <div>
+          <h2>{e(fc.get('start_title') or 'The log starts on 1 January 2027')}</h2>
+          <p>{e(fc.get('start_text') or '')}</p>
+          <p class="muted small">Follow along by email{x}. <a href="#rules">Read the rules</a>.</p>
+        </div>
+      </div>
+      {follow_box()}
+    </div>
+  </section>
+
+'''
+    else:
+        body = head + f'''
       <div class="scoreboard">{board}</div>
-      <p class="muted small">Skill vs market above zero means my probabilities beat the market price at the time of the forecast; the 90% range shows how much of that could be luck. Last change to the log: {fmt_date(last) if last else 'none yet, the log starts on 1 January 2027'}. Data: <a href="/forecasts/log.json">JSON</a> · <a href="/forecasts/log.csv">CSV</a></p>
+      <p class="muted small">Skill vs market above zero means my probabilities beat the market price at the time of the forecast; the 90% range shows how much of that could be luck. Last change to the log: {fmt_date(last)}. Data: <a href="/forecasts/log.json">JSON</a> · <a href="/forecasts/log.csv">CSV</a></p>
     </div>
   </section>
 
   <section>
-    <div class="wrap two-text">
-      <div>
-        {sec_head('Calibration')}
-        {calibration_chart(binary)}
-      </div>
-      <div>
-        {sec_head('Open forecasts')}
-        {forecast_table(open_rows, False)}
-      </div>
+    <div class="wrap">
+      {sec_head('Open forecasts')}
+      {forecast_table(open_rows, False)}
     </div>
   </section>
 
@@ -903,9 +952,15 @@ def build_forecasts():
   </section>
 
   <section>
-    <div class="wrap">
-      {sec_head('Range forecasts')}
-      {range_table(rows)}
+    <div class="wrap two-text">
+      <div>
+        {sec_head('Calibration')}
+        {calibration_chart(binary)}
+      </div>
+      <div>
+        {sec_head('Range forecasts')}
+        {range_table(rows)}
+      </div>
     </div>
   </section>
 
@@ -922,6 +977,12 @@ def build_forecasts():
     </div>
   </section>
 
+  <section class="follow-sec">
+    <div class="wrap">{follow_box()}</div>
+  </section>
+
+'''
+    body += f'''
   <section id="rules">
     <div class="wrap">
       {sec_head(fc['rules_title'])}

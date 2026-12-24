@@ -13,5 +13,11 @@
   "x": "https://x.com/TradingwLenny",
   "linkedin": "https://www.linkedin.com/in/lennartwinnemuller",
   "cta_link": "https://calendly.com/lenny-peakcapitaltrading",
-  "analytics_token": "7b274fa0d1984f0bb01e505d09dbd9ae"
+  "analytics_token": "7b274fa0d1984f0bb01e505d09dbd9ae",
+  "substack_url": "",
+  "follow_title": "Follow the 2027 challenge by email",
+  "follow_text": "A short summary of every new article and the monthly score of my forecasts, misses included. Free, unsubscribe anytime.",
+  "follow_button": "Follow by email",
+  "substack_profile": "https://substack.com/@lennartwinnemuller",
+  "follow_profile_button": "Follow on Substack"
 }
