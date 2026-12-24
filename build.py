@@ -43,7 +43,7 @@ def absolute(url):
 
 
 PHOTO = absolute(C['about'].get('photo') or C['home'].get('photo'))
-SOCIAL = [(name, S.get(key)) for key, name in [('instagram', 'Instagram'), ('x', 'X'), ('linkedin', 'LinkedIn')] if S.get(key)]
+SOCIAL = [(name, S.get(key)) for key, name in [('instagram', 'Instagram'), ('x', 'X'), ('linkedin', 'LinkedIn'), ('substack', 'Substack')] if S.get(key)]
 
 PERSON = {
     "@type": "Person", "@id": PERSON_ID, "name": "Lennart Winnemuller", "alternateName": ["Lenny Winnemuller", "Lenny"], "url": SITE + "/",

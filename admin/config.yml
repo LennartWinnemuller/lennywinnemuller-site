@@ -96,6 +96,7 @@ collections:
           - { label: "Instagram link", name: instagram, widget: string, required: false }
           - { label: "X (Twitter) link", name: x, widget: string, required: false }
           - { label: "LinkedIn link", name: linkedin, widget: string, required: false }
+          - { label: "Substack link (footer)", name: substack, widget: string, required: false }
           - { label: "Disclaimer (footer, every page)", name: disclaimer, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
           - { label: "Disclaimer under each market update", name: update_disclaimer, widget: text }
           - { label: "Block at the bottom of pages: small line", name: cta_eyebrow, widget: string }
