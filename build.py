@@ -607,7 +607,7 @@ def article_proofs(slug):
             when = stamp
         ots = f'<a href="/updates/proofs/{name}.ots">.ots proof</a>' if os.path.exists(f + '.ots') else '<span class="muted">proof pending</span>'
         items += f'<li><span>{when}</span><a href="/updates/proofs/{name}">{"first version" if i == 0 else "edited version"}</a>{ots}</li>'
-    return (f'<section class="article-proofs"><h2>Timestamped</h2><p class="muted small">Every published version of this article's text (title, summary and body) is saved and fingerprinted in the Bitcoin blockchain with '
+    return (f'<section class="article-proofs"><h2>Timestamped</h2><p class="muted small">Every published version of the text of this article (title, summary and body) is saved and fingerprinted in the Bitcoin blockchain with '
             f'<a href="https://opentimestamps.org">OpenTimestamps</a>, so you can check what it said and when. Drop the file and its .ots proof on opentimestamps.org to verify.</p>'
             f'<ul class="proofs">{items}</ul></section>')
 
