@@ -590,6 +590,28 @@ def captioned_images(body_html):
     return re.sub(r'</div></figure>\n<p><em>((?:(?!</?p>).)*?)</em></p>', r'</div><figcaption>\1</figcaption></figure>', body_html)
 
 
+def article_proofs(slug):
+    """Timestamped versions of one article (made by the GitHub workflow): first version, later edits, each with its proof."""
+    files = glob.glob(os.path.join(HERE, 'static', 'updates', 'proofs', glob.escape(slug) + '-*.md'))
+    files = [f for f in files if os.path.basename(f)[:-3].rsplit('-', 1)[0] == slug]
+    if not files:
+        return ''
+    files.sort(key=lambda f: os.path.basename(f)[:-3].rsplit('-', 1)[1])
+    items = ''
+    for i, f in enumerate(files):
+        name = os.path.basename(f)
+        stamp = name[:-3].rsplit('-', 1)[1]
+        try:
+            when = datetime.datetime.strptime(stamp, '%Y%m%dT%H%M%SZ').strftime('%d %b %Y, %H:%M UTC')
+        except ValueError:
+            when = stamp
+        ots = f'<a href="/updates/proofs/{name}.ots">.ots proof</a>' if os.path.exists(f + '.ots') else '<span class="muted">proof pending</span>'
+        items += f'<li><span>{when}</span><a href="/updates/proofs/{name}">{"first version" if i == 0 else "edited version"}</a>{ots}</li>'
+    return (f'<section class="article-proofs"><h2>Timestamped</h2><p class="muted small">Every published version of this article's text (title, summary and body) is saved and fingerprinted in the Bitcoin blockchain with '
+            f'<a href="https://opentimestamps.org">OpenTimestamps</a>, so you can check what it said and when. Drop the file and its .ots proof on opentimestamps.org to verify.</p>'
+            f'<ul class="proofs">{items}</ul></section>')
+
+
 def build_post(p):
     article = {"@type": "BlogPosting", "@id": SITE + p['path'] + "#article", "headline": p['title'],
                "description": p['description'], "datePublished": p['date'], "author": {"@id": PERSON_ID},
@@ -620,6 +642,7 @@ def build_post(p):
       {figure(p['cover'], None, 'figure cover', alt=p['title'], eager=True) if p['cover'] and p['cover'] not in p['body'] else ''}
       {captioned_images(p['body'])}
       <p class="post-disclaimer">{e(S['update_disclaimer'])}</p>
+      {article_proofs(p['slug'])}
       {more}
       <p><a class="textlink" href="/updates/">← All market updates</a></p>
     </div>
@@ -831,12 +854,13 @@ def calibration_chart(rows):
 
 def proof_list():
     """Every saved version of the log and the rules with its OpenTimestamps proof (made by the GitHub workflow)."""
-    files = glob.glob(os.path.join(HERE, 'static', 'forecasts', 'proofs', '*-*.json'))
+    files = [f for f in glob.glob(os.path.join(HERE, 'static', 'forecasts', 'proofs', '*-*.json'))
+             if os.path.basename(f).split('-', 1)[0] in ('log', 'rules')]
     files.sort(key=lambda f: os.path.basename(f).rsplit('-', 1)[1], reverse=True)
     if not files:
         return '<p class="muted">Timestamping starts with the first forecast on 1 January 2027. From then on, every version of the log and its proof appears here.</p>'
     import hashlib
-    labels = {'log': 'forecast log', 'rules': 'forecast rules', 'portfolio': 'portfolio log', 'portfolio_rules': 'portfolio rules'}
+    labels = {'log': 'forecast log', 'rules': 'forecast rules'}
     items = ''
     for f in files[:12]:
         name = os.path.basename(f)
@@ -1212,7 +1236,7 @@ def build_portfolio():
   <section id="rules">
     <div class="wrap">
       {sec_head(pc['rules_title'])}
-      <p class="muted small">Published {fmt_date(pc['rules_date'])}. Timestamped together with the <a href="/forecasts/#verify">forecast log</a>.</p>
+      <p class="muted small">Published {fmt_date(pc['rules_date'])}.</p>
       {numbered(pc['rules'], 'numbered two-up')}
     </div>
   </section>
