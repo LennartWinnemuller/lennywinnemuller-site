@@ -83,11 +83,20 @@ collections:
           - { label: "Banner link text", name: announce_link, widget: string, required: false }
           - { label: "Banner link (web address)", name: announce_url, widget: string, required: false, hint: "Leave empty to link to your intro call." }
           - { label: "Footer line under your name", name: footer_tagline, widget: string }
+          - { label: "Email sign-up: Substack newsletter address", name: substack_url, widget: string, required: false, hint: "For example https://yourname.substack.com. Used for the email field on the homepage, Forecasts and under every article." }
+          - { label: "Email sign-up: show the email field", name: substack_form_on, widget: boolean, required: false, default: false, hint: "Tick once the Substack sign-up page works for visitors. Until then visitors see a 'Subscribe by email' button to the Substack sign-up page." }
+          - { label: "Email sign-up: button text (while the field is off)", name: follow_link_button, widget: string, required: false }
+          - { label: "Email sign-up: Substack profile link", name: substack_profile, widget: string, required: false, hint: "Used for a 'Follow on Substack' button while the newsletter address is empty." }
+          - { label: "Email sign-up: profile button text", name: follow_profile_button, widget: string, required: false }
+          - { label: "Email sign-up: title", name: follow_title, widget: string, required: false }
+          - { label: "Email sign-up: text", name: follow_text, widget: text, required: false }
+          - { label: "Email sign-up: button", name: follow_button, widget: string, required: false }
           - { label: "Email address", name: email, widget: string }
           - { label: "Cloudflare Web Analytics token (visitor stats)", name: analytics_token, widget: string, required: false, hint: "Paste the token from Cloudflare > Web Analytics. Leave empty to turn visitor stats off." }
           - { label: "Instagram link", name: instagram, widget: string, required: false }
           - { label: "X (Twitter) link", name: x, widget: string, required: false }
           - { label: "LinkedIn link", name: linkedin, widget: string, required: false }
+          - { label: "Substack link (footer)", name: substack, widget: string, required: false }
           - { label: "Disclaimer (footer, every page)", name: disclaimer, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
           - { label: "Disclaimer under each market update", name: update_disclaimer, widget: text }
           - { label: "Block at the bottom of pages: small line", name: cta_eyebrow, widget: string }
@@ -100,8 +109,12 @@ collections:
         label: "Homepage"
         file: content/pages/home.json
         fields:
-          - { label: "Top of the page: small line", name: hero_eyebrow, widget: string }
+          - { label: "2027 challenge band: label", name: challenge_label, widget: string, required: false, hint: "Leave empty to hide the band at the top of the homepage." }
+          - { label: "2027 challenge band: text", name: challenge_text, widget: text, required: false }
+          - { label: "2027 challenge band: button (goes to Forecasts)", name: challenge_button, widget: string, required: false }
+          - { label: "Top of the page: small line", name: hero_eyebrow, widget: string, required: false }
           - { label: "Top of the page: title", name: hero_title, widget: string }
+          - { label: "Top of the page: subtitle (under the title)", name: hero_subtitle, widget: string, required: false }
           - { label: "Top of the page: text", name: hero_text, widget: text }
           - { label: "Top of the page: button (goes to 'What I teach')", name: hero_button, widget: string }
           - { label: "Top of the page: link text (goes to Mentorship)", name: hero_button_call, widget: string }
@@ -198,6 +211,8 @@ collections:
           - { label: "Small line above the title", name: eyebrow, widget: string }
           - { label: Title, name: title, widget: string }
           - { label: Intro, name: intro, widget: text }
+          - { label: "Before the first forecast: title", name: start_title, widget: string, required: false }
+          - { label: "Before the first forecast: text", name: start_text, widget: text, required: false }
           - { label: "Rules: section title", name: rules_title, widget: string }
           - { label: "Rules: date published", name: rules_date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", hint: "Only change the rules with a new date, and say what changed." }
           - label: "Rules"

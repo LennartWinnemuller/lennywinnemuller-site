@@ -43,7 +43,7 @@ def absolute(url):
 
 
 PHOTO = absolute(C['about'].get('photo') or C['home'].get('photo'))
-SOCIAL = [(name, S.get(key)) for key, name in [('instagram', 'Instagram'), ('x', 'X'), ('linkedin', 'LinkedIn')] if S.get(key)]
+SOCIAL = [(name, S.get(key)) for key, name in [('instagram', 'Instagram'), ('x', 'X'), ('linkedin', 'LinkedIn'), ('substack', 'Substack')] if S.get(key)]
 
 PERSON = {
     "@type": "Person", "@id": PERSON_ID, "name": "Lennart Winnemuller", "alternateName": ["Lenny Winnemuller", "Lenny"], "url": SITE + "/",
@@ -114,6 +114,28 @@ def social_links(sep=' · '):
     return f'<p class="social">{links}</p>' if links else ''
 
 
+def follow_box(cls=''):
+    """Email follow block. With a Substack newsletter address: an email field that opens Substack's sign-up with the email filled in.
+    The email field only shows once 'substack_form_on' is ticked in Site settings; until then a 'Subscribe by email' button to the Substack sign-up page (or, without an address, to the profile). With neither: a block marked as not connected."""
+    url = str(S.get('substack_url') or '').strip().rstrip('/')
+    profile = str(S.get('substack_profile') or '').strip()
+    title = S.get('follow_title') or 'Follow along by email'
+    text = S.get('follow_text') or ''
+    intro = f'<div><h2>{e(title)}</h2><p>{e(text)}</p></div>'
+    if url and S.get('substack_form_on'):
+        return (f'<div class="follow {cls}">{intro}'
+                f'<form action="{e(url)}/subscribe" method="get" target="_blank"><input type="email" name="email" required placeholder="Your email address" aria-label="Your email address">'
+                f'<button type="submit" class="btn">{e(S.get("follow_button") or "Follow by email")}</button></form>'
+                f'<p class="follow-note">Opens Substack to confirm. Your email goes to Substack only, see the <a href="/privacy/">privacy policy</a>.</p></div>')
+    if url:
+        return (f'<div class="follow {cls}">{intro}'
+                f'<p><a class="btn" href="{e(url)}/subscribe" rel="noopener" target="_blank">{e(S.get("follow_link_button") or "Subscribe by email")} →</a></p></div>')
+    if profile:
+        return (f'<div class="follow {cls}">{intro}'
+                f'<p><a class="btn" href="{e(profile)}" rel="noopener" target="_blank">{e(S.get("follow_profile_button") or "Follow on Substack")} →</a></p></div>')
+    return (f'<div class="follow not-connected {cls}"><p class="follow-flag">Preview: sign-up not connected yet</p>{intro}</div>')
+
+
 def figure(src, caption, cls='figure', alt=None, eager=False):
     if not str(src or '').strip():
         return ''
@@ -131,7 +153,7 @@ def analytics():
     return f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{beacon}'></script>\n"
 
 
-def page(path, title, desc, body, active=None, graph=None, announce=True, og_type='website', image=None):
+def page(path, title, desc, body, active=None, graph=None, announce=True, og_type='website', image=None, top=''):
     head_ld = ''
     if graph:
         head_ld = '<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False) + '\n</script>\n'
@@ -143,13 +165,6 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
     if announce and str(S.get('announce_text') or '').strip():
         link = f' · <a href="{e(S.get("announce_url") or S["cta_link"])}">{e(S.get("announce_link"))}</a>' if str(S.get('announce_link') or '').strip() else ''
         ann = f'<div class="announce">{e(S["announce_text"])}{link}</div>\n'
-    # Latest update = the most recently published or edited post (an 'updated' date counts too).
-    if POSTS:
-        lp = max(POSTS, key=lambda p: (p['updated'], p['date']))
-        ld = datetime.date.fromisoformat(lp['updated'])
-        latest = f'<a href="{lp["path"]}">Latest update: {ld.strftime("%A ") + str(ld.day) + ld.strftime(" %B %Y")}</a>'
-    else:
-        latest = 'Education and coaching, no investment advice'
     fnav = ''.join(f'<a href="{h}">{t}</a>' for h, t in [('/', 'Home')] + NAV + [('/privacy/', 'Privacy policy')])
     title, desc = e(title), e(desc)
     og_image = e(absolute(image) if image else PHOTO)
@@ -177,9 +192,9 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
 <meta name="twitter:card" content="summary_large_image">
 {head_ld}{analytics()}</head>
 <body>
-{ann}<header class="mast">
+{ann}{top}<header class="mast">
   <div class="wrap">
-    <div class="mast-top"><a href="/forecasts/">Probabilities published before the outcome</a><span>{latest}</span></div>
+    <div class="mast-top"><a href="/forecasts/">Probabilities published before the outcome</a></div>
     <a class="brand" href="/">Lennart Winnemuller</a>
     <nav class="menu" aria-label="Main">{nav}</nav>
   </div>
@@ -286,13 +301,27 @@ def build_home():
   <section class="quote-sec">
     <div class="wrap"><blockquote class="pull">“{e(h['quote'])}”<cite>{e(h.get('quote_author') or 'Lennart Winnemuller')}</cite></blockquote></div>
   </section>'''
+    challenge = ''
+    if str(h.get('challenge_label') or '').strip():
+        n = len(FORECASTS)
+        resolved = sum(1 for r in FORECASTS if r['outcome'] != 'open')
+        status = '' if not n else f'<span>{n} forecast{"s" if n != 1 else ""} on the record · {resolved} resolved</span>'
+        challenge = f'''<div class="challenge">
+  <div class="wrap challenge-row">
+    <p class="challenge-label">{e(h['challenge_label'])}{status}</p>
+    <p class="challenge-text">{e(h.get('challenge_text') or '')}</p>
+    <a class="challenge-link" href="/forecasts/">{e(h.get('challenge_button') or 'See the forecast log')} →</a>
+  </div>
+</div>
+'''
     body = f'''
   <section class="opening">
     <div class="wrap"><div class="opening-grid">
       <div>
-        <p class="kicker">{e(h['hero_eyebrow'])}</p>
+        {f'<p class="kicker">{e(h["hero_eyebrow"])}</p>' if str(h.get('hero_eyebrow') or '').strip() else ''}
         <h1>{md_inline(h['hero_title'])}</h1>
-        <p class="deck">{e(h['hero_text'])}</p>
+        {f'<p class="deck">{e(h["hero_subtitle"])}</p>' if str(h.get('hero_subtitle') or '').strip() else ''}
+        <p class="hero-text">{e(h['hero_text'])}</p>
         <div class="actions">{link_button(h['hero_button'], '#teaching')}{link_button(h['hero_button_call'], '/mentorship/', False)}</div>
       </div>
       {figure(h.get('hero_photo'), h.get('hero_caption'), 'figure tall', eager=True)}
@@ -312,6 +341,7 @@ def build_home():
     <div class="wrap">
       {sec_head(h['updates_title'], '/updates/', h['updates_button'])}
       {front_page(POSTS)}
+      {follow_box()}
     </div>
   </section>
 
@@ -346,7 +376,7 @@ def build_home():
 
   {cta_band()}
 '''
-    page('/', h['seo_title'], h['seo_description'], body, graph=[WEBSITE, PERSON, SERVICE])
+    page('/', h['seo_title'], h['seo_description'], body, graph=[WEBSITE, PERSON, SERVICE], top=challenge)
 
 
 def build_about():
@@ -620,6 +650,7 @@ def build_post(p):
       {figure(p['cover'], None, 'figure cover', alt=p['title'], eager=True) if p['cover'] and p['cover'] not in p['body'] else ''}
       {captioned_images(p['body'])}
       <p class="post-disclaimer">{e(S['update_disclaimer'])}</p>
+      {follow_box('in-post')}
       {more}
       <p><a class="textlink" href="/updates/">← All market updates</a></p>
     </div>
@@ -737,19 +768,20 @@ def mark(hit):
 def forecast_table(rows, resolved):
     rows = [r for r in rows if r['type'] != 'range']
     if not rows:
-        return '<p class="muted">' + ('Resolved questions appear here, hits and misses alike.' if resolved else 'The log starts on 1 January 2027. New forecasts appear here first.') + '</p>'
+        return '<p class="muted">' + ('Resolved questions appear here, hits and misses alike.' if resolved else 'New forecasts appear here first.') + '</p>'
     head = '<th scope="col">Logged</th><th scope="col">Question</th><th scope="col">Category</th><th scope="col" class="num">My %</th><th scope="col">Benchmark</th>'
     head += '<th scope="col">Outcome</th><th scope="col" class="num">Brier</th><th scope="col" class="num">Market Brier</th>' if resolved else '<th scope="col">Resolves</th>'
     body = ''
     for r in rows:
-        cells = f'<td><time datetime="{e(r["date"])}">{fmt_date(r["date"])}</time></td>{question_cell(r)}<td>{e(r.get("category"))}</td><td class="num">{r["p"] * 100:.0f}%</td><td>{benchmark_cell(r)}</td>'
+        cells = (f'<td data-label="Logged"><time datetime="{e(r["date"])}">{fmt_date(r["date"])}</time></td>{question_cell(r)}'
+                 f'<td data-label="Category">{e(r.get("category"))}</td><td class="num key" data-label="My %">{r["p"] * 100:.0f}%</td><td class="key" data-label="Benchmark">{benchmark_cell(r)}</td>')
         if resolved:
-            cells += f'<td>{e(r["outcome"].capitalize())}{mark(r["hit"])}' + (f'<span class="rule">{fmt_date(r["resolved_on"])}</span>' if r.get('resolved_on') else '') + '</td>'
-            cells += f'<td class="num">{fmt_num(r["brier"])}</td><td class="num">{fmt_num(r["mbrier"])}</td>'
+            cells += f'<td data-label="Outcome">{e(r["outcome"].capitalize())}{mark(r["hit"])}' + (f'<span class="rule">{fmt_date(r["resolved_on"])}</span>' if r.get('resolved_on') else '') + '</td>'
+            cells += f'<td class="num" data-label="Brier">{fmt_num(r["brier"])}</td><td class="num" data-label="Market Brier">{fmt_num(r["mbrier"])}</td>'
         else:
-            cells += f'<td>{fmt_date(r["resolves"])}</td>'
+            cells += f'<td data-label="Resolves">{fmt_date(r["resolves"])}</td>'
         body += f'<tr id="f-{e(r["id"])}">{cells}</tr>'
-    return f'<div class="table-scroll"><table class="log"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+    return f'<div class="table-scroll"><table class="log cards"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 def range_table(rows):
@@ -834,7 +866,7 @@ def proof_list():
     files = glob.glob(os.path.join(HERE, 'static', 'forecasts', 'proofs', '*-*.json'))
     files.sort(key=lambda f: os.path.basename(f).rsplit('-', 1)[1], reverse=True)
     if not files:
-        return '<p class="muted">Timestamping starts with the first forecast on 1 January 2027. From then on, every version of the log and its proof appears here.</p>'
+        return '<p class="muted">Timestamping starts with the first forecast. From then on, every version of the log and its proof appears here.</p>'
     import hashlib
     labels = {'log': 'forecast log', 'rules': 'forecast rules', 'portfolio': 'portfolio log', 'portfolio_rules': 'portfolio rules'}
     items = ''
@@ -871,27 +903,39 @@ def build_forecasts():
              f'<div><b>{len(open_rows)} · {len(done)}</b>Open · resolved<span>{misses} misses, all still listed</span></div>'
              f'<div><b>{clv_share}</b>Positive CLV<span>Price moved my way after logging · n = {len(clv)}</span></div>')
     last = max([r['date'] for r in rows] + [str(r.get('resolved_on') or '') for r in rows if r.get('resolved_on')]) if rows else None
-    body = f'''
+    head = f'''
   <section class="pagehead">
     <div class="wrap">
       <p class="kicker">{e(fc['eyebrow'])}</p>
       <h1>{e(fc['title'])}</h1>
-      <p class="deck">{e(fc['intro'])}</p>
+      <p class="deck">{e(fc['intro'])}</p>'''
+    if not rows:
+        # Before the first forecast: one clear start block instead of a row of empty sections.
+        x = f' or on <a href="{e(S["x"])}" rel="noopener" target="_blank">X</a>' if S.get('x') else ''
+        body = head + f'''
+      <div class="start-block">
+        <div>
+          {f'<h2>{e(fc["start_title"])}</h2>' if str(fc.get('start_title') or '').strip() else ''}
+          <p class="start-text">{e(fc.get('start_text') or '')}</p>
+          <p class="muted small">Follow along by email{x}. <a href="#rules">Read the rules</a>.</p>
+        </div>
+      </div>
+      {follow_box()}
+    </div>
+  </section>
+
+'''
+    else:
+        body = head + f'''
       <div class="scoreboard">{board}</div>
-      <p class="muted small">Skill vs market above zero means my probabilities beat the market price at the time of the forecast; the 90% range shows how much of that could be luck. Last change to the log: {fmt_date(last) if last else 'none yet, the log starts on 1 January 2027'}. Data: <a href="/forecasts/log.json">JSON</a> · <a href="/forecasts/log.csv">CSV</a></p>
+      <p class="muted small">Skill vs market above zero means my probabilities beat the market price at the time of the forecast; the 90% range shows how much of that could be luck. Last change to the log: {fmt_date(last)}. Data: <a href="/forecasts/log.json">JSON</a> · <a href="/forecasts/log.csv">CSV</a></p>
     </div>
   </section>
 
   <section>
-    <div class="wrap two-text">
-      <div>
-        {sec_head('Calibration')}
-        {calibration_chart(binary)}
-      </div>
-      <div>
-        {sec_head('Open forecasts')}
-        {forecast_table(open_rows, False)}
-      </div>
+    <div class="wrap">
+      {sec_head('Open forecasts')}
+      {forecast_table(open_rows, False)}
     </div>
   </section>
 
@@ -903,9 +947,15 @@ def build_forecasts():
   </section>
 
   <section>
-    <div class="wrap">
-      {sec_head('Range forecasts')}
-      {range_table(rows)}
+    <div class="wrap two-text">
+      <div>
+        {sec_head('Calibration')}
+        {calibration_chart(binary)}
+      </div>
+      <div>
+        {sec_head('Range forecasts')}
+        {range_table(rows)}
+      </div>
     </div>
   </section>
 
@@ -913,7 +963,7 @@ def build_forecasts():
     <div class="wrap two-text">
       <div>
         {sec_head('Score per month')}
-        {group_table(binary, resolved_month, 'Month resolved', lambda m: datetime.date.fromisoformat(m + '-01').strftime('%B %Y'), 'The first questions resolve in 2027. The monthly score appears here as soon as they do.')}
+        {group_table(binary, resolved_month, 'Month resolved', lambda m: datetime.date.fromisoformat(m + '-01').strftime('%B %Y'), 'The monthly score appears here as soon as the first questions resolve.')}
       </div>
       <div>
         {sec_head('Score per category')}
@@ -922,6 +972,12 @@ def build_forecasts():
     </div>
   </section>
 
+  <section class="follow-sec">
+    <div class="wrap">{follow_box()}</div>
+  </section>
+
+'''
+    body += f'''
   <section id="rules">
     <div class="wrap">
       {sec_head(fc['rules_title'])}
