@@ -412,3 +412,4 @@ svg .bv { fill: var(--ink); font-size: 12px; font-weight: 600; }
 .prose .follow p.follow-note { font-size: .78rem; }
 .prose .follow form { margin: 4px 0 0; }
 .start-block .start-text { font-size: 1.08rem; line-height: 1.6; color: var(--ink); margin-top: 0; }
+.mast-top { justify-content: center; }

@@ -165,13 +165,6 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
     if announce and str(S.get('announce_text') or '').strip():
         link = f' · <a href="{e(S.get("announce_url") or S["cta_link"])}">{e(S.get("announce_link"))}</a>' if str(S.get('announce_link') or '').strip() else ''
         ann = f'<div class="announce">{e(S["announce_text"])}{link}</div>\n'
-    # Latest update = the most recently published or edited post (an 'updated' date counts too).
-    if POSTS:
-        lp = max(POSTS, key=lambda p: (p['updated'], p['date']))
-        ld = datetime.date.fromisoformat(lp['updated'])
-        latest = f'<a href="{lp["path"]}">Latest update: {ld.strftime("%A ") + str(ld.day) + ld.strftime(" %B %Y")}</a>'
-    else:
-        latest = 'Education and coaching, no investment advice'
     fnav = ''.join(f'<a href="{h}">{t}</a>' for h, t in [('/', 'Home')] + NAV + [('/privacy/', 'Privacy policy')])
     title, desc = e(title), e(desc)
     og_image = e(absolute(image) if image else PHOTO)
@@ -201,7 +194,7 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
 <body>
 {ann}{top}<header class="mast">
   <div class="wrap">
-    <div class="mast-top"><a href="/forecasts/">Probabilities published before the outcome</a><span>{latest}</span></div>
+    <div class="mast-top"><a href="/forecasts/">Probabilities published before the outcome</a></div>
     <a class="brand" href="/">Lennart Winnemuller</a>
     <nav class="menu" aria-label="Main">{nav}</nav>
   </div>
