@@ -20,6 +20,6 @@
   "follow_button": "Follow by email",
   "substack_profile": "https://substack.com/@lennartwinnemuller",
   "follow_profile_button": "Follow on Substack",
-  "substack_form_on": false,
+  "substack_form_on": true,
   "follow_link_button": "Subscribe by email"
 }

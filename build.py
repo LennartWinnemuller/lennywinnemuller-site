@@ -126,7 +126,7 @@ def follow_box(cls=''):
         return (f'<div class="follow {cls}">{intro}'
                 f'<form action="{e(url)}/subscribe" method="get" target="_blank"><input type="email" name="email" required placeholder="Your email address" aria-label="Your email address">'
                 f'<button type="submit" class="btn">{e(S.get("follow_button") or "Follow by email")}</button></form>'
-                f'<p class="follow-note">Sent with Substack. See the <a href="/privacy/">privacy policy</a>.</p></div>')
+                f'<p class="follow-note">Opens Substack to confirm. Your email goes to Substack only, see the <a href="/privacy/">privacy policy</a>.</p></div>')
     if url:
         return (f'<div class="follow {cls}">{intro}'
                 f'<p><a class="btn" href="{e(url)}/subscribe" rel="noopener" target="_blank">{e(S.get("follow_link_button") or "Subscribe by email")} →</a></p></div>')

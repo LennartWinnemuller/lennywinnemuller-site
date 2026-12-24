@@ -7,7 +7,7 @@ body = '''
   <p>This website is run by Lennart Winnemuller, based in Amsterdam, the Netherlands. I respect your privacy and only collect what I need.</p>
 
   <h2>What I collect</h2>
-  <p>When you subscribe to my newsletter on Substack, I receive your <strong>email address</strong> (and your name, if you give it). This website itself doesn't collect anything else and doesn't use tracking or advertising cookies.</p>
+  <p>When you subscribe to my newsletter, your <strong>email address</strong> goes to Substack: the sign-up field on this website sends it to Substack's sign-up page, where you confirm. This website doesn't store it itself. Through Substack I receive your email address (and your name, if you give it). This website collects nothing else and doesn't use tracking or advertising cookies.</p>
   <p>To see how many people visit this website and how they find it, I use <strong>Cloudflare Web Analytics</strong>. It doesn't use cookies, doesn't store your IP address and doesn't follow you across websites. It only shows me totals, such as page views, the country visitors come from and the website that linked to mine.</p>
 
   <h2>Why I collect it</h2>
