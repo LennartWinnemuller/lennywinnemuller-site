@@ -124,6 +124,8 @@ My forecast:
 
 > **79% chance that the S&P 500 ends 2027 above 7,349.** Made on December 22, 2026, scored on December 31, 2027.
 
+How does that compare with the market? From the prices of S&P 500 index options on December 24, you can work out what the market pays for "above 7,349 at the end of 2027": about **70%**. I say 79%, two days earlier. Option prices also include a premium for risk, so 70% is not a pure forecast, but it is the closest thing to the market's own number. At the end of 2027, we'll know who was closer.
+
 To score it I use the Brier score: the squared difference between my probability and what happened. 0 is perfect, 1 is completely wrong, so lower is better.
 
 - If the S&P 500 ends higher, my score is 0.04. A coin flip (50%) would score 0.25.
