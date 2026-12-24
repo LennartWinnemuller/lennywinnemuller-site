@@ -1,14 +1,15 @@
-# Makes the forecast log tamper-evident.
-# On every change on main to the forecast log, the portfolio log (incl. sealed decision fingerprints) or the rules of either page:
-#   1. saves an exact copy in static/forecasts/proofs/ and stamps it with OpenTimestamps (Bitcoin blockchain),
-#   2. asks the Wayback Machine to archive /forecasts/ once the new version is live.
+# Makes the forecasts and the articles tamper-evident. Nothing else on the site is timestamped.
+# On every change on main to the forecast log, its rules, or an article in content/updates/:
+#   1. saves an exact copy (forecasts in static/forecasts/proofs/, articles in static/updates/proofs/)
+#      and stamps it with OpenTimestamps (Bitcoin blockchain); earlier copies and proofs are kept,
+#   2. asks the Wayback Machine to archive the changed pages once the new version is live.
 # Once a day it upgrades pending proofs, so they can be verified without the calendar servers.
 name: Timestamp forecast log
 
 on:
   push:
     branches: [main]
-    paths: ['content/forecasts/log.json', 'content/pages/forecasts.json', 'content/portfolio/portfolio.json', 'content/pages/portfolio.json']
+    paths: ['content/forecasts/log.json', 'content/pages/forecasts.json', 'content/updates/*.md']
   schedule:
     - cron: '17 6 * * *'
   workflow_dispatch:
@@ -35,45 +36,59 @@ jobs:
       - name: Install OpenTimestamps client
         run: pip install opentimestamps-client
 
-      - name: Save and stamp a copy of the log and the rules
+      - name: Save and stamp a copy of the forecasts and the articles
         id: stamp
         if: github.event_name != 'schedule'
         run: |
-          dir=static/forecasts/proofs
           ts=$(date -u +%Y%m%dT%H%M%SZ)
           stamped=""
-          for pair in "log:content/forecasts/log.json" "rules:content/pages/forecasts.json" "portfolio:content/portfolio/portfolio.json" "portfolio_rules:content/pages/portfolio.json"; do
-            name=${pair%%:*}; src=${pair#*:}
-            latest=$(ls "$dir"/$name-*.json 2>/dev/null | sort | tail -n 1 || true)
-            if [ -n "$latest" ] && cmp -s "$latest" "$src"; then
-              echo "$name unchanged since the last proof."
-              continue
+          pages=""
+          stamp_one() {  # $1 = folder, $2 = name, $3 = source file, $4 = extension
+            latest=$(ls "$1"/"$2"-*."$4" 2>/dev/null | grep -E "/$2-[0-9]{8}T[0-9]{6}Z\.$4$" | sort | tail -n 1 || true)
+            if [ -n "$latest" ] && cmp -s "$latest" "$3"; then
+              echo "$2 unchanged since the last proof."
+              return 1
             fi
-            f="$dir/$name-$ts.json"
-            cp "$src" "$f"
-            ots stamp "$f"
+            mkdir -p "$1"
+            f="$1/$2-$ts.$4"
+            cp "$3" "$f"
+            ots stamp "$f" || { echo "Could not stamp $f"; exit 1; }
             echo "Stamped $f, sha256 $(sha256sum "$f" | cut -d' ' -f1)"
             stamped="$stamped https://lennartwinnemuller.com/${f#static/}"
+            return 0
+          }
+          # Forecasts: the log and its scoring rules.
+          fdir=static/forecasts/proofs
+          stamp_one $fdir log content/forecasts/log.json json && pages="$pages https://lennartwinnemuller.com/forecasts/ https://lennartwinnemuller.com/forecasts/log.json" || true
+          stamp_one $fdir rules content/pages/forecasts.json json && pages="$pages https://lennartwinnemuller.com/forecasts/" || true
+          # Articles: a proof when published, and a new one each time the text changes.
+          for src in content/updates/*.md; do
+            [ -e "$src" ] || continue
+            slug=$(basename "$src" .md)
+            if stamp_one static/updates/proofs "$slug" "$src" md; then
+              url=$(sed -n 's/^url:[[:space:]]*//p' "$src" | head -n 1 | tr -d "\"'\r" | tr 'A-Z' 'a-z' | sed 's/[^a-z0-9]\+/-/g; s/^-//; s/-$//')
+              pages="$pages https://lennartwinnemuller.com/updates/${url:-$slug}/"
+            fi
           done
-          echo "urls=$stamped" >> "$GITHUB_OUTPUT"
+          echo "urls=$(echo $pages $stamped | tr ' ' '\n' | sort -u | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
 
       - name: Upgrade pending proofs
         run: |
-          for f in static/forecasts/proofs/*.ots; do
+          for f in static/forecasts/proofs/*.ots static/updates/proofs/*.ots; do
             [ -e "$f" ] || continue
             ots upgrade "$f" || true
           done
-          rm -f static/forecasts/proofs/*.bak
+          rm -f static/forecasts/proofs/*.bak static/updates/proofs/*.bak
 
       - name: Commit proofs
         run: |
           git config user.name "forecast-timestamps"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add static/forecasts/proofs
+          git add static/forecasts/proofs static/updates/proofs
           if git diff --cached --quiet; then
             echo "No new or upgraded proofs."
           else
-            git commit -m "Forecast log: timestamp proofs"
+            git commit -m "Timestamp proofs (forecasts and articles)"
             git push
           fi
 
@@ -82,7 +97,7 @@ jobs:
         run: |
           # Give Netlify time to publish the new version (with the new proof) first.
           sleep 300
-          for url in https://lennartwinnemuller.com/forecasts/ https://lennartwinnemuller.com/portfolio/ https://lennartwinnemuller.com/forecasts/log.json ${{ steps.stamp.outputs.urls }}; do
+          for url in ${{ steps.stamp.outputs.urls }}; do
             for i in 1 2 3; do
               code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 120 "https://web.archive.org/save/$url" || echo 000)
               echo "$url -> $code"
