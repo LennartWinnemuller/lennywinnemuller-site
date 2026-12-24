@@ -363,16 +363,17 @@ svg .bv { fill: var(--ink); font-size: 12px; font-weight: 600; }
 @media (max-width: 720px) { svg.barchart { min-width: 520px; } }
 .scoreboard .lead-stat b.up { color: var(--gain); }
 
-/* 2027 challenge band (homepage) */
-.challenge { background: var(--ink); color: var(--paper); padding: 18px 0 !important; border: 0; }
-.challenge-row { display: grid; grid-template-columns: auto 1fr auto; gap: 14px 32px; align-items: center; }
+/* public forecasts band, very top of the homepage */
+.challenge { background: var(--ink); color: var(--paper); padding: 9px 0; font-family: var(--sans); }
+.challenge-row { display: flex; align-items: center; gap: 6px 28px; }
 .challenge p { margin: 0; }
-.challenge-label { font: 600 .8rem/1.3 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--paper); }
-.challenge-label span { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; opacity: .75; margin-top: 3px; }
-.challenge-text { font-size: .95rem; line-height: 1.5; opacity: .92; max-width: 46em; }
-.challenge .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); white-space: nowrap; }
+.challenge-label { font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.challenge-label span { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; opacity: .7; margin-top: 1px; }
+.challenge-text { font-size: .85rem; opacity: .85; flex: 1; min-width: 0; }
+.challenge-link { font-size: .85rem; font-weight: 600; color: var(--paper); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.challenge-link:hover { color: #fff; }
 .opening .hero-text { color: var(--muted); max-width: 34em; margin-bottom: 1.4em; }
-@media (max-width: 800px) { .challenge-row { grid-template-columns: 1fr; } .challenge .btn { justify-self: start; } }
+@media (max-width: 1100px) { .challenge-text { display: none; } .challenge-row { justify-content: space-between; } }
 
 /* email sign-up (Substack) */
 .follow { display: grid; grid-template-columns: 1fr auto; gap: 12px 36px; align-items: center; margin: 40px 0 0; padding: 24px 26px; border: 1px solid var(--rule); background: rgba(27,31,36,.025); position: relative; }
@@ -389,11 +390,9 @@ svg .bv { fill: var(--ink); font-size: 12px; font-weight: 600; }
 @media (max-width: 800px) { .follow { grid-template-columns: 1fr; } .follow input { min-width: 0; flex: 1 1 12em; } }
 
 /* forecasts page before the first forecast */
-.start-block { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--rule); }
-.start-date { font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--accent); margin: 0; }
+.start-block { display: block; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--rule); }
 .start-block h2 { font-size: 1.6rem; margin: 0 0 8px; }
 .start-block p { max-width: 40em; }
-@media (max-width: 600px) { .start-block { grid-template-columns: 1fr; gap: 10px; } .start-date br { display: none; } }
 
 /* forecast tables become cards on small screens, own % next to the market */
 @media (max-width: 720px) {

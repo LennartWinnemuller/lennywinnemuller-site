@@ -153,7 +153,7 @@ def analytics():
     return f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{beacon}'></script>\n"
 
 
-def page(path, title, desc, body, active=None, graph=None, announce=True, og_type='website', image=None):
+def page(path, title, desc, body, active=None, graph=None, announce=True, og_type='website', image=None, top=''):
     head_ld = ''
     if graph:
         head_ld = '<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False) + '\n</script>\n'
@@ -199,7 +199,7 @@ def page(path, title, desc, body, active=None, graph=None, announce=True, og_typ
 <meta name="twitter:card" content="summary_large_image">
 {head_ld}{analytics()}</head>
 <body>
-{ann}<header class="mast">
+{ann}{top}<header class="mast">
   <div class="wrap">
     <div class="mast-top"><a href="/forecasts/">Probabilities published before the outcome</a><span>{latest}</span></div>
     <a class="brand" href="/">Lennart Winnemuller</a>
@@ -312,16 +312,16 @@ def build_home():
     if str(h.get('challenge_label') or '').strip():
         n = len(FORECASTS)
         resolved = sum(1 for r in FORECASTS if r['outcome'] != 'open')
-        status = 'Starts 1 January 2027' if not n else f'{n} forecast{"s" if n != 1 else ""} logged · {resolved} resolved'
-        challenge = f'''
-  <section class="challenge">
-    <div class="wrap challenge-row">
-      <p class="challenge-label">{e(h['challenge_label'])}<span>{status}</span></p>
-      <p class="challenge-text">{e(h.get('challenge_text') or '')}</p>
-      <a class="btn" href="/forecasts/">{e(h.get('challenge_button') or 'See the forecast log')} →</a>
-    </div>
-  </section>'''
-    body = challenge + f'''
+        status = '' if not n else f'<span>{n} forecast{"s" if n != 1 else ""} on the record · {resolved} resolved</span>'
+        challenge = f'''<div class="challenge">
+  <div class="wrap challenge-row">
+    <p class="challenge-label">{e(h['challenge_label'])}{status}</p>
+    <p class="challenge-text">{e(h.get('challenge_text') or '')}</p>
+    <a class="challenge-link" href="/forecasts/">{e(h.get('challenge_button') or 'See the forecast log')} →</a>
+  </div>
+</div>
+'''
+    body = f'''
   <section class="opening">
     <div class="wrap"><div class="opening-grid">
       <div>
@@ -383,7 +383,7 @@ def build_home():
 
   {cta_band()}
 '''
-    page('/', h['seo_title'], h['seo_description'], body, graph=[WEBSITE, PERSON, SERVICE])
+    page('/', h['seo_title'], h['seo_description'], body, graph=[WEBSITE, PERSON, SERVICE], top=challenge)
 
 
 def build_about():
@@ -775,7 +775,7 @@ def mark(hit):
 def forecast_table(rows, resolved):
     rows = [r for r in rows if r['type'] != 'range']
     if not rows:
-        return '<p class="muted">' + ('Resolved questions appear here, hits and misses alike.' if resolved else 'The log starts on 1 January 2027. New forecasts appear here first.') + '</p>'
+        return '<p class="muted">' + ('Resolved questions appear here, hits and misses alike.' if resolved else 'New forecasts appear here first.') + '</p>'
     head = '<th scope="col">Logged</th><th scope="col">Question</th><th scope="col">Category</th><th scope="col" class="num">My %</th><th scope="col">Benchmark</th>'
     head += '<th scope="col">Outcome</th><th scope="col" class="num">Brier</th><th scope="col" class="num">Market Brier</th>' if resolved else '<th scope="col">Resolves</th>'
     body = ''
@@ -873,7 +873,7 @@ def proof_list():
     files = glob.glob(os.path.join(HERE, 'static', 'forecasts', 'proofs', '*-*.json'))
     files.sort(key=lambda f: os.path.basename(f).rsplit('-', 1)[1], reverse=True)
     if not files:
-        return '<p class="muted">Timestamping starts with the first forecast on 1 January 2027. From then on, every version of the log and its proof appears here.</p>'
+        return '<p class="muted">Timestamping starts with the first forecast. From then on, every version of the log and its proof appears here.</p>'
     import hashlib
     labels = {'log': 'forecast log', 'rules': 'forecast rules', 'portfolio': 'portfolio log', 'portfolio_rules': 'portfolio rules'}
     items = ''
@@ -921,9 +921,8 @@ def build_forecasts():
         x = f' or on <a href="{e(S["x"])}" rel="noopener" target="_blank">X</a>' if S.get('x') else ''
         body = head + f'''
       <div class="start-block">
-        <p class="start-date">1 Jan <br>2027</p>
         <div>
-          <h2>{e(fc.get('start_title') or 'The log starts on 1 January 2027')}</h2>
+          <h2>{e(fc.get('start_title') or 'The first forecasts are on their way')}</h2>
           <p>{e(fc.get('start_text') or '')}</p>
           <p class="muted small">Follow along by email{x}. <a href="#rules">Read the rules</a>.</p>
         </div>
@@ -971,7 +970,7 @@ def build_forecasts():
     <div class="wrap two-text">
       <div>
         {sec_head('Score per month')}
-        {group_table(binary, resolved_month, 'Month resolved', lambda m: datetime.date.fromisoformat(m + '-01').strftime('%B %Y'), 'The first questions resolve in 2027. The monthly score appears here as soon as they do.')}
+        {group_table(binary, resolved_month, 'Month resolved', lambda m: datetime.date.fromisoformat(m + '-01').strftime('%B %Y'), 'The monthly score appears here as soon as the first questions resolve.')}
       </div>
       <div>
         {sec_head('Score per category')}

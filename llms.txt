@@ -20,7 +20,7 @@
 {{UPDATES}}
 
 ## Forecast log
-- Public log of Lennart's probability forecasts on markets, macro and geopolitics, logged before the outcome with the market price at that moment, misses included, scored with Brier and skill score against the market, and timestamped with OpenTimestamps and the Wayback Machine. Starts 1 January 2027.
+- Public log of Lennart's probability forecasts on markets, macro and geopolitics, logged before the outcome with the market price at that moment, misses included, scored with Brier and skill score against the market, and timestamped with OpenTimestamps and the Wayback Machine.
 - https://lennartwinnemuller.com/forecasts/ (data: https://lennartwinnemuller.com/forecasts/log.json)
 - Portfolio: his own long-term portfolio against the S&P 500 (total return), year by year, in percentages only, USD and EUR. Results only, no holdings or trades. Education, not advice: https://lennartwinnemuller.com/portfolio/
 
