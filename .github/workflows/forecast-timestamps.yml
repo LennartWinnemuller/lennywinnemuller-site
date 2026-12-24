@@ -9,7 +9,7 @@ name: Timestamp forecast log
 on:
   push:
     branches: [main]
-    paths: ['content/forecasts/log.json', 'content/pages/forecasts.json', 'content/updates/*.md']
+    paths: ['content/forecasts/log.json', 'content/pages/forecasts.json', 'content/updates/*.md', 'tools/article_text.py']
   schedule:
     - cron: '17 6 * * *'
   workflow_dispatch:
@@ -62,10 +62,12 @@ jobs:
           stamp_one $fdir log content/forecasts/log.json json && pages="$pages https://lennartwinnemuller.com/forecasts/ https://lennartwinnemuller.com/forecasts/log.json" || true
           stamp_one $fdir rules content/pages/forecasts.json json && pages="$pages https://lennartwinnemuller.com/forecasts/" || true
           # Articles: a proof when published, and a new one each time the text changes.
+          # Only title, date, summary and text count (tools/article_text.py): design, images and URLs don't.
           for src in content/updates/*.md; do
             [ -e "$src" ] || continue
             slug=$(basename "$src" .md)
-            if stamp_one static/updates/proofs "$slug" "$src" md; then
+            python3 tools/article_text.py "$src" > /tmp/article.md
+            if stamp_one static/updates/proofs "$slug" /tmp/article.md md; then
               url=$(sed -n 's/^url:[[:space:]]*//p' "$src" | head -n 1 | tr -d "\"'\r" | tr 'A-Z' 'a-z' | sed 's/[^a-z0-9]\+/-/g; s/^-//; s/-$//')
               pages="$pages https://lennartwinnemuller.com/updates/${url:-$slug}/"
             fi
