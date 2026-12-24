@@ -83,7 +83,9 @@ collections:
           - { label: "Banner link text", name: announce_link, widget: string, required: false }
           - { label: "Banner link (web address)", name: announce_url, widget: string, required: false, hint: "Leave empty to link to your intro call." }
           - { label: "Footer line under your name", name: footer_tagline, widget: string }
-          - { label: "Email sign-up: Substack newsletter address", name: substack_url, widget: string, required: false, hint: "For example https://yourname.substack.com. When filled in, the blocks on the homepage, Forecasts and under every article get an email field. Leave empty to show the profile button below instead." }
+          - { label: "Email sign-up: Substack newsletter address", name: substack_url, widget: string, required: false, hint: "For example https://yourname.substack.com. Used for the email field on the homepage, Forecasts and under every article." }
+          - { label: "Email sign-up: show the email field", name: substack_form_on, widget: boolean, required: false, default: false, hint: "Tick once the Substack sign-up page works for visitors. Until then visitors see a 'Subscribe by email' button to the Substack sign-up page." }
+          - { label: "Email sign-up: button text (while the field is off)", name: follow_link_button, widget: string, required: false }
           - { label: "Email sign-up: Substack profile link", name: substack_profile, widget: string, required: false, hint: "Used for a 'Follow on Substack' button while the newsletter address is empty." }
           - { label: "Email sign-up: profile button text", name: follow_profile_button, widget: string, required: false }
           - { label: "Email sign-up: title", name: follow_title, widget: string, required: false }

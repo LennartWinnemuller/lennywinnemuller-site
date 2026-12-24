@@ -116,17 +116,20 @@ def social_links(sep=' · '):
 
 def follow_box(cls=''):
     """Email follow block. With a Substack newsletter address: an email field that opens Substack's sign-up with the email filled in.
-    With only a Substack profile link: a 'Follow on Substack' button. With neither: a block marked as not connected."""
+    The email field only shows once 'substack_form_on' is ticked in Site settings; until then a 'Subscribe by email' button to the Substack sign-up page (or, without an address, to the profile). With neither: a block marked as not connected."""
     url = str(S.get('substack_url') or '').strip().rstrip('/')
     profile = str(S.get('substack_profile') or '').strip()
     title = S.get('follow_title') or 'Follow along by email'
     text = S.get('follow_text') or ''
     intro = f'<div><h2>{e(title)}</h2><p>{e(text)}</p></div>'
-    if url:
+    if url and S.get('substack_form_on'):
         return (f'<div class="follow {cls}">{intro}'
                 f'<form action="{e(url)}/subscribe" method="get" target="_blank"><input type="email" name="email" required placeholder="Your email address" aria-label="Your email address">'
                 f'<button type="submit" class="btn">{e(S.get("follow_button") or "Follow by email")}</button></form>'
                 f'<p class="follow-note">Sent with Substack. See the <a href="/privacy/">privacy policy</a>.</p></div>')
+    if url:
+        return (f'<div class="follow {cls}">{intro}'
+                f'<p><a class="btn" href="{e(url)}/subscribe" rel="noopener" target="_blank">{e(S.get("follow_link_button") or "Subscribe by email")} →</a></p></div>')
     if profile:
         return (f'<div class="follow {cls}">{intro}'
                 f'<p><a class="btn" href="{e(profile)}" rel="noopener" target="_blank">{e(S.get("follow_profile_button") or "Follow on Substack")} →</a></p></div>')
