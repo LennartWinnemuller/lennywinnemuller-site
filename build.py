@@ -922,8 +922,8 @@ def build_forecasts():
         body = head + f'''
       <div class="start-block">
         <div>
-          <h2>{e(fc.get('start_title') or 'The first forecasts are on their way')}</h2>
-          <p>{e(fc.get('start_text') or '')}</p>
+          {f'<h2>{e(fc["start_title"])}</h2>' if str(fc.get('start_title') or '').strip() else ''}
+          <p class="start-text">{e(fc.get('start_text') or '')}</p>
           <p class="muted small">Follow along by email{x}. <a href="#rules">Read the rules</a>.</p>
         </div>
       </div>
