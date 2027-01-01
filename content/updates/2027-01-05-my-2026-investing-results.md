@@ -14,7 +14,7 @@ A quick word on who I am: I started as a professional trader in Amsterdam and no
 
 Many Dutch people cycle to work, and the Netherlands is a windy country. With the same effort, your average speed on the way to work could be 25 km/h one day and 15 km/h the next. Same effort, different result. The difference comes from how strong the wind is and which way it blows.
 
-![Two cyclists with the same effort: 25 km/h with the wind at their back, 15 km/h with the wind in their face](/images/my-2026-results-2-cyclist-wind.jpg)
+![Two cyclists with the same effort: 25 km/h with a tailwind, 15 km/h with a headwind](/images/my-2026-results-2-cyclist-wind-v2.jpg)
 
 For the cyclist, the wind that day is luck. For an investor, it's simply unclear whether a short-term result comes from luck or skill. To be statistically confident that an investor who beats the market by 2% a year is skilled and not lucky, you need about 50 to 60 years of results. That estimate comes from the investment firm IFA, based on academic research into fund returns.
 
