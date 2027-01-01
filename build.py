@@ -54,7 +54,7 @@ PERSON = {
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Amsterdam"},
     "knowsAbout": ["Investing", "Finance", "Geopolitics", "Volatility", "Trading", "Long-term investing", "Probabilistic thinking", "Forecasting", "Market psychology",
                    "Investor psychology", "Behavioral finance", "Valuation", "Macroeconomics", "Portfolio management"],
-    "sameAs": [url for _, url in SOCIAL] + ["https://lennartwinnemuller.substack.com/"],
+    "sameAs": [url for _, url in SOCIAL],
 }
 WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Lennart Winnemuller",
            "publisher": {"@id": PERSON_ID}, "inLanguage": "en"}
