@@ -1,5 +1,5 @@
 ---
-title: "Where will the S&P 500 be at the end of 2027? How to put a probability on next year's market"
+title: "Where will the S&P 500 be at the end of 2027? How to put a probability on this year's market"
 date: 2026-12-23
 url: where-will-the-sp-500-be-in-2027
 image: /images/sp500-2027-79-percent-dots.jpg
@@ -10,9 +10,9 @@ Every December, the big banks publish where they think the S&P 500 will end next
 
 That doesn't mean forecasting the market is pointless. It means a single number is the wrong format. On December 22 I gave a presentation about this for the [Bear Bull Traders](https://bearbulltraders.com) community, and this article is the written version: why one target is not a forecast, what really moves the market in one year, and how I come to my own number for 2027 in four steps.
 
-The S&P 500 is an index of about 500 of the largest US companies. On Monday, December 21, 2026, it closed at about 7,349. That is the level I use for this forecast.
+The S&P 500 is an index of about 500 of the largest US companies. It ended 2026 at 7,265.61, up 6.1% for the year. That is the level I use for this forecast. (In my presentation on December 22 I used the close of December 21, 7,349.)
 
-So here is the question: **will the S&P 500 be higher at the end of 2027 than it is today?**
+So here is the question: **will the S&P 500 end 2027 above 7,265.61?**
 
 ## Five exact numbers, not one probability
 
@@ -20,13 +20,13 @@ Here is what some of the big banks expect for the end of 2027:
 
 | Bank | Target end of 2027 | Implied return |
 |---|---|---|
-| JPMorgan | 7,700 | +5% |
-| Bank of America | 7,800 | +6% |
-| Citi | 8,300 | +13% |
-| Goldman Sachs | 8,700 | +18% |
-| Deutsche Bank | 9,000 | +22% |
+| JPMorgan | 7,700 | +6% |
+| Bank of America | 7,800 | +7% |
+| Citi | 8,300 | +14% |
+| Goldman Sachs | 8,700 | +20% |
+| Deutsche Bank | 9,000 | +24% |
 
-![Chart: the five bank targets for 2027, from +5% to +22%, all sit inside the range of a fairly normal year, about −15% to +30%](/images/sp500-2027-bank-targets.jpg)
+![Chart: the five bank targets for 2027, from +6% to +24%, all sit inside the range of a fairly normal year, about −15% to +30%](/images/sp500-2027-bank-targets-v2.jpg)
 
 That looks like a wide spread. But the stock market can move a lot more than that in one year. Since 1950, the S&P 500 has had years as bad as −38% (2008) and as good as +45% (1954). In a fairly normal year, anything from about −15% to +30% can happen.
 
@@ -52,7 +52,7 @@ A year's return in the stock market comes from three knobs:
 
 Knob 1 is boring. Over the long run, earnings grow by roughly 6-8% a year. Knob 2 is wild. That's where most of the surprises in a single year come from.
 
-![Bar chart of S&P 500 price returns per year from 1950 to 2025: 56 years higher, 20 years lower, from −38% in 2008 to +45% in 1954](/images/sp500-yearly-returns-1950-2025.jpg)
+![Bar chart of S&P 500 price returns per year from 1950 to 2026: 57 years higher, 20 years lower, from −38% in 2008 to +45% in 1954](/images/sp500-yearly-returns-1950-2026.jpg)
 
 Two recent years show it well:
 
@@ -80,11 +80,11 @@ Before I read any news, I look at history. How often does the S&P 500 end a year
 
 | | Years higher | Base rate |
 |---|---|---|
-| All years, 1950 to 2025 | 56 of 76 | **74%** |
+| All years, 1950 to 2026 | 57 of 77 | **74%** |
 | Pre-election years since 1950 (2027 is one) | 17 of 19 | 89% |
 | After four up years in a row, since 1950 | 6 of 10 | 60% |
 
-2027 would be the next year after four up years in a row, if 2026 ends higher.
+2026 ended higher too, so 2027 comes right after four up years in a row.
 
 The pre-election number looks attractive, but 19 years is a small sample, and the streak number pulls the other way. So I start from the broadest one: **74%**.
 
