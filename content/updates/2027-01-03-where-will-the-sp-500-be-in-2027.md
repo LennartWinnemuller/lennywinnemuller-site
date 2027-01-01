@@ -4,7 +4,7 @@ date: 2027-01-03
 url: where-will-the-sp-500-be-in-2027
 image: /images/sp500-2027-79-percent-dots-7265.jpg
 thumb: /images/sp500-2027-thumb-green.jpg
-description: "Wall Street gives you five exact targets for 2027, none with a probability. Without one, you can't base a decision on them, or assess the quality of whoever made the forecast. Here is my full analysis, my number (79%), and my public score."
+description: "Wall Street gives you five exact targets for 2027, none with a probability. Without one, you can't base a decision on them. And you can't assess the quality of whoever made the forecast. Here is my full analysis, my number (79%), and my public score."
 ---
 Every December, the big banks publish where they think the S&P 500 will end next year. This year was no different. And every year, most of those targets miss.
 
