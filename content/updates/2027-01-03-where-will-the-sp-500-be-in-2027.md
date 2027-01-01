@@ -2,7 +2,7 @@
 title: "Where will the S&P 500 be at the end of 2027? How to put a probability on this year's market"
 date: 2027-01-03
 url: where-will-the-sp-500-be-in-2027
-image: /images/sp500-2027-79-percent-dots.jpg
+image: /images/sp500-2027-79-percent-dots-7265.jpg
 thumb: /images/sp500-2027-thumb-green.jpg
 description: Wall Street gives you five exact targets for 2027. None of them comes with a probability. Here is how I turn the same question into one number you can check, in four steps.
 ---
@@ -39,7 +39,7 @@ Why do the banks give one number? A few reasons. The media want a headline, and 
 A probability beats a single number for three reasons:
 
 - **It shows the risk.** "8,300" hides the downside. "70% chance up" also tells you there's a 30% chance it won't be.
-- **It can be updated.** New information moves 70% to 65%. You don't have to throw away your whole story.
+- **It can be updated.** New information moves 70% to 65%. You don't have to throw away your whole story. JPMorgan shows the opposite: it first published 8,200, then cut its target to 7,700 on December 15. With one number, new information means replacing the number.
 - **It can be scored.** Over many forecasts you can check: do the things you call 70% happen about 70% of the time?
 
 A target tells you what to hope for. A probability helps you decide.
@@ -139,7 +139,9 @@ Higher: 10 + 30 + 40 = 80%. Lower: 15 + 5 = 20%. That fits my 79% from step 2. I
 
 My forecast:
 
-> **79% chance that the S&P 500 ends 2027 above 7,349.** Made on December 22, 2026, scored on December 31, 2027.
+> **79% chance that the S&P 500 ends 2027 above 7,265.61.** Scored on December 31, 2027.
+
+I first made this forecast on December 22, 2026, against the level of that week (7,349). For this article I restated it against the 2026 close, so the question starts on the first day of the year.
 
 To score it I use the Brier score: the squared difference between my probability and what happened. 0 is perfect, 1 is completely wrong, so lower is better.
 
