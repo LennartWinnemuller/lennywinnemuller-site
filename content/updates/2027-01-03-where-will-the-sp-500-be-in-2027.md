@@ -183,4 +183,17 @@ Earnings you can research: what a company sells, who its customers are, how it m
 
 So as a long-term investor, the question to ask isn't "where will the market be next December?" It's: **what will this business earn, and how likely is that?** It's the same way of thinking, base rate, small adjustments, scenarios, keeping score, but now your research pays off.
 
+## Your turn
+
+Try it yourself. Pick a question you care about, the S&P 500 or a stock you own, and go through the same four steps:
+
+1. **Base rate:** how often has this happened before?
+2. **Small adjustments:** where do you really see it differently from the market, and why?
+3. **Scenarios:** what has to happen for each outcome, and do your chances add up?
+4. **Commit:** write down your number and the date, and check it when the answer comes in.
+
+What's your number for the S&P 500 in 2027, and what would make you change it?
+
+I keep all my forecasts, with the misses, in my [forecast log](/forecasts/). [Subscribe on Substack](https://lennartwinnemuller.substack.com/subscribe) to get every new forecast and update by email.
+
 *This is a forecast, not investment advice.*
