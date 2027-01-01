@@ -2,11 +2,11 @@
 title: "My 2026 return was 3x the stock market's. Here's why this still proves almost nothing"
 date: 2027-01-05
 url: my-2026-investing-results
-description: "My portfolio returned +22.6% in 2026, the S&P 500 +7.4% and the Nasdaq-100 about +9.6%. Here is why one good year still proves almost nothing about skill, and what I judge instead."
+description: "My portfolio returned +22.6% in 2026, the S&P 500 +7.4% and the Nasdaq-100 about +8.6%. Here is why one good year still proves almost nothing about skill, and what I judge instead."
 ---
-In 2026 the S&P 500 returned **+7.4%**, the Nasdaq-100 returned about **+9.6%**, and my portfolio returned **+22.6%**. A return only means something next to the alternative. That alternative is an index fund you can buy without any effort. I outperformed both the broad market index (the S&P 500) and the benchmark index for tech stocks (the Nasdaq-100).
+In 2026 the S&P 500 returned **+7.4%**, the Nasdaq-100 returned about **+8.6%**, and my portfolio returned **+22.6%**. A return only means something next to the alternative. That alternative is an index fund you can buy without any effort. I outperformed both the broad market index (the S&P 500) and the benchmark index for tech stocks (the Nasdaq-100).
 
-![Bar chart of 2026 returns in US dollars: S&P 500 +7.4%, Nasdaq-100 about +9.6%, my portfolio +22.6%](/images/my-2026-results-1-returns-2026.jpg)
+![Bar chart of 2026 returns in US dollars: S&P 500 +7.4%, Nasdaq-100 about +8.6%, my portfolio +22.6%](/images/my-2026-results-1-returns-2026-v2.jpg)
 
 Still, a good year proves almost nothing about skill, and I'll explain why.
 
@@ -42,4 +42,4 @@ I also put a percentage on my forecasts. For example, I give the S&P 500 a 79% c
 
 Not ready for that yet? [Subscribe to my newsletter](https://lennartwinnemuller.substack.com/subscribe) and follow my forecasts, the right ones and the wrong ones.
 
-*Personal results, not investment advice. Past returns do not guarantee future results. Figures in US dollars, whole portfolio, after costs, with dividends. Sources: S&P 500 and Nasdaq-100 returns via slickcharts.com and chartrow.com (QQQ); IFA, "How Long Is Long Enough" (ifa.com); S&P Dow Jones Indices, SPIVA U.S. Year-End 2025.*
+*Personal results, not investment advice. Past returns do not guarantee future results. Figures in US dollars, whole portfolio, after costs, with dividends. Sources: S&P 500 total return via slickcharts.com; Nasdaq-100 total return estimated from the index price return (slickcharts.com, +7.98%) plus dividends, in line with the QQQ fund's total return of +8.40% after fees (totalrealreturns.com), both to the 31 December 2026 close; IFA, "How Long Is Long Enough" (ifa.com); S&P Dow Jones Indices, SPIVA U.S. Year-End 2025.*
