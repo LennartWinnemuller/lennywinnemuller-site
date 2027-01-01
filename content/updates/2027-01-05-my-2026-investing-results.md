@@ -2,11 +2,11 @@
 title: "My 2026 return was 3x the stock market's. Here's why this still proves almost nothing"
 date: 2027-01-05
 url: my-2026-investing-results
-description: "My portfolio returned +22.6% in 2026, the S&P 500 +7.4% and the Nasdaq-100 about +8.6%. Here is why one good year still proves almost nothing about skill, and what I judge instead."
+description: "My portfolio returned +22.6% in 2026, the S&P 500 +7.4% and the Nasdaq-100 +8.6%. Here is why one good year still proves almost nothing about skill, and what I judge instead."
 ---
-In 2026 the S&P 500 returned **+7.4%**, the Nasdaq-100 returned about **+8.6%**, and my portfolio returned **+22.6%**. A return only means something next to the alternative. That alternative is an index fund you can buy without any effort. I outperformed both the broad market index (the S&P 500) and the benchmark index for tech stocks (the Nasdaq-100).
+In 2026 the S&P 500 returned **+7.4%**, the Nasdaq-100 returned **+8.6%**, and my portfolio returned **+22.6%**. A return only means something next to the alternative. That alternative is an index fund you can buy without any effort. I outperformed both the broad market index (the S&P 500) and the benchmark index for tech stocks (the Nasdaq-100).
 
-![Bar chart of 2026 returns in US dollars: S&P 500 +7.4%, Nasdaq-100 about +8.6%, my portfolio +22.6%](/images/my-2026-results-1-returns-2026-v2.jpg)
+![Bar chart of 2026 returns in US dollars: S&P 500 +7.4%, Nasdaq-100 +8.6%, my portfolio +22.6%](/images/my-2026-results-1-returns-2026-v3.jpg)
 
 Still, a good year proves almost nothing about skill, and I'll explain why.
 
