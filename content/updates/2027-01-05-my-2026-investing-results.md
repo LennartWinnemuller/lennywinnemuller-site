@@ -4,7 +4,7 @@ date: 2027-01-05
 url: my-2026-investing-results
 description: "My portfolio returned +22.6% in 2026, the S&P 500 +7.4% and the Nasdaq-100 about +9.6%. Here is why one good year still proves almost nothing about skill, and what I judge instead."
 ---
-In 2026 the S&P 500 returned **+7.4%**, the Nasdaq-100 returned about **+9.6%**, and my portfolio returned **+22.6%**. We always compare our stock market performance with these indexes, because a return only means something next to what could have been earned without any effort, by investing in an index fund such as an ETF. In other words, I outperformed both the broad market index (the S&P 500) and the benchmark index for tech stocks (the Nasdaq-100).
+In 2026 the S&P 500 returned **+7.4%**, the Nasdaq-100 returned about **+9.6%**, and my portfolio returned **+22.6%**. A return only means something next to the alternative. That alternative is an index fund you can buy without any effort. I outperformed both the broad market index (the S&P 500) and the benchmark index for tech stocks (the Nasdaq-100).
 
 Still, a good year proves almost nothing about skill, and I'll explain why.
 
@@ -16,7 +16,7 @@ For the cyclist, the wind that day is luck. For an investor, it's simply unclear
 
 On top of that, I own only six individual stocks. The S&P 500 holds 500 companies, and the Nasdaq-100 holds 100. A portfolio of a few companies moves up and down much more than an index of a hundred or several hundred companies.
 
-So even though I outperformed both the broad market index (the S&P 500) and the tech index (the Nasdaq-100), I can't be anywhere near sure that it was skill.
+So even though I outperformed both indexes, I can't be anywhere near sure that it was skill.
 
 There is no perfect base rate for a private investor like me. A base rate is how often something happens in a comparable group, before you look at your own case. But the closest comparisons all point the same way: most professionals don't beat the market over time. Over the 20 years to the end of 2025, about 93% of actively managed US large-company funds did worse than the S&P 500, and more than 99% of large-company growth funds did worse than their growth index (S&P Dow Jones Indices, SPIVA U.S. Year-End 2025).
 
