@@ -16,9 +16,9 @@
     {
       "year": "2026",
       "portfolio_usd": 22.6,
-      "benchmark_usd": 7.3,
+      "benchmark_usd": 7.4,
       "portfolio_eur": 36.2,
-      "benchmark_eur": 19.0
+      "benchmark_eur": 19.1
     }
   ],
   "history_note": "Whole portfolio, index funds included. Yearly returns by the Modified Dietz method, after costs, realised and unrealised gains and dividends included (2025 leaves out the dividends of one index fund, so it is slightly understated). Benchmark: S&P 500 total return.",

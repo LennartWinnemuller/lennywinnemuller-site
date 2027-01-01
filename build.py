@@ -248,6 +248,8 @@ def load_posts():
             'cover': str(m.get('image') or '').strip(),
             # Picture for lists and social media: the image field, or else the first image in the text.
             'image': str(m.get('image') or '').strip() or (re.search(r'!\[[^\]]*\]\(([^)\s]+)\)', body) or [None, ''])[1],
+            # Optional smaller picture for lists (16:10 crop); falls back to image.
+            'thumb': str(m.get('thumb') or '').strip(),
             'slug': slug,
             'path': f"/updates/{url or slug}/",
             'old_path': f"/updates/{slug}/" if url and url != slug else None,
@@ -271,7 +273,7 @@ def front_page(posts):
     if not posts:
         return '<p class="muted">The first update is published soon.</p>'
     lead, rest = posts[0], posts[1:4]
-    img = f'<a href="{lead["path"]}" tabindex="-1"><img src="{e(lead["image"])}" alt="" loading="lazy"></a>' if lead['image'] else ''
+    img = f'<a href="{lead["path"]}" tabindex="-1"><img src="{e(lead["thumb"] or lead["image"])}" alt="" loading="lazy"></a>' if lead['image'] else ''
     out = f'<article class="lead-story">{img}{post_meta(lead, True)}<h3><a href="{lead["path"]}">{e(lead["title"])}</a></h3><p>{e(lead["description"])}</p></article>'
     groups = [rest[:1], rest[1:]] if len(rest) > 1 else [rest]
     for g in groups:
@@ -287,7 +289,7 @@ def post_list(posts):
         return '<p class="muted">The first update is published soon.</p>'
     items = ''
     for p in posts:
-        thumb = f'<a class="thumb" href="{p["path"]}" tabindex="-1"><img src="{e(p["image"])}" alt="" loading="lazy"></a>' if p['image'] else ''
+        thumb = f'<a class="thumb" href="{p["path"]}" tabindex="-1"><img src="{e(p["thumb"] or p["image"])}" alt="" loading="lazy"></a>' if p['image'] else ''
         items += f'<li class="{"has-thumb" if thumb else ""}"><div>{post_meta(p)}<h2><a href="{p["path"]}">{e(p["title"])}</a></h2><p>{e(p["description"])}</p></div>{thumb}</li>'
     return f'<ul class="post-list">{items}</ul>'
 
@@ -608,15 +610,17 @@ def captioned_images(body_html):
     # takes that paragraph as its caption.
     def fig(m):
         src, alt, cap = m.group(1), m.group(2), None
-        if not alt and m.group(3):
-            cap = m.group(4)
+        if m.group('nocap'):
+            return f'<figure class="figure"><img src="{src}" alt="{alt}" loading="lazy"></figure>'
+        if not alt and m.group(4):
+            cap = m.group(5)
             alt = html.escape(html.unescape(re.sub(r'<[^>]+>', '', cap)))
         elif alt:
             cap = alt
-        rest = m.group(3) if m.group(3) and cap != m.group(4) else ''
+        rest = m.group(4) if m.group(4) and cap != m.group(5) else ''
         return (f'<figure class="figure"><img src="{src}" alt="{alt}" loading="lazy">'
                 + (f'<figcaption>{cap}</figcaption>' if cap else '') + '</figure>' + rest)
-    body_html = re.sub(r'<p><img src="([^"]+)" alt="([^"]*)"></p>(\n<p><em>((?:(?!</?p>).)*?)</em></p>)?', fig, body_html)
+    body_html = re.sub(r'<p><img src="([^"]+)" alt="([^"]*)"(?P<nocap> data-caption="off")?></p>(\n<p><em>((?:(?!</?p>).)*?)</em></p>)?', fig, body_html)
     return re.sub(r'</div></figure>\n<p><em>((?:(?!</?p>).)*?)</em></p>', r'</div><figcaption>\1</figcaption></figure>', body_html)
 
 

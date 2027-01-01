@@ -363,6 +363,14 @@ svg .bv { fill: var(--ink); font-size: 12px; font-weight: 600; }
 @media (max-width: 720px) { svg.barchart { min-width: 520px; } }
 .scoreboard .lead-stat b.up { color: var(--gain); }
 
+/* Tables inside articles (Markdown | tables) */
+.table-wrap { overflow-x: auto; margin: 1.5em 0; }
+table.prose-table { width: 100%; border-collapse: collapse; font: 400 .95rem/1.45 var(--sans); }
+table.prose-table th, table.prose-table td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hair); }
+table.prose-table thead th { font-size: .95rem; color: var(--ink); font-weight: 700; padding-top: 4px; border-bottom: 2px solid var(--rule); }
+table.prose-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.prose-table tr.total td, table.prose-table strong { font-weight: 600; }
+
 /* public forecasts band, very top of the homepage */
 .challenge { background: var(--ink); color: var(--paper); padding: 9px 0; font-family: var(--sans); }
 .challenge-row { display: flex; align-items: center; gap: 6px 28px; }
