@@ -6,11 +6,15 @@ description: "My portfolio returned +22.6% in 2026, the S&P 500 +7.4% and the Na
 ---
 In 2026 the S&P 500 returned **+7.4%**, the Nasdaq-100 returned about **+9.6%**, and my portfolio returned **+22.6%**. A return only means something next to the alternative. That alternative is an index fund you can buy without any effort. I outperformed both the broad market index (the S&P 500) and the benchmark index for tech stocks (the Nasdaq-100).
 
+![Bar chart of 2026 returns in US dollars: S&P 500 +7.4%, Nasdaq-100 about +9.6%, my portfolio +22.6%](/images/my-2026-results-1-returns-2026.jpg)
+
 Still, a good year proves almost nothing about skill, and I'll explain why.
 
 A quick word on who I am: I started as a professional trader in Amsterdam and now teach long-term investing.
 
 Many Dutch people cycle to work, and the Netherlands is a windy country. With the same effort, your average speed on the way to work could be 25 km/h one day and 15 km/h the next. Same effort, different result. The difference comes from how strong the wind is and which way it blows.
+
+![Two cyclists with the same effort: 25 km/h with the wind at their back, 15 km/h with the wind in their face](/images/my-2026-results-2-cyclist-wind.jpg)
 
 For the cyclist, the wind that day is luck. For an investor, it's simply unclear whether a short-term result comes from luck or skill. To be statistically confident that an investor who beats the market by 2% a year is skilled and not lucky, you need about 50 to 60 years of results. That estimate comes from the investment firm IFA, based on academic research into fund returns.
 
@@ -23,6 +27,8 @@ There is no perfect base rate for a private investor like me. A base rate is how
 So, in short: I beat the market in 2026. Whether that was skill or luck, nobody can tell from one year. And even most professionals don't beat the market over time. That leaves one thing I can judge right now: not the result, but the process behind it.
 
 But judging your own process has its own traps. First, after a win every process looks good, and after a loss you always find a mistake. Second, you find your own reasoning convincing, simply because it's yours. Third, a weak process that gets lucky a few times feels like a strong one, and that's when people start taking more risk. Finally, a good process can lose money for years, so you may give it up at exactly the wrong moment.
+
+![Four things a single good year can't give you: a system, probabilities, feedback and time](/images/my-2026-results-3-four-steps.jpg)
 
 So how do you judge a process honestly? First, you need a system: write down why you buy before you know the outcome, so you can't rewrite it later. Second, you need probabilities: put a number on what you expect, so you can be scored over many decisions, not just one win. Third, you need feedback: someone else who looks at your reasoning. Finally, you need time: enough decisions, and the bad years too, because the wind always turns at some point.
 
