@@ -6,7 +6,7 @@ description: "My portfolio returned +22.6% in 2026, the S&P 500 +7.4% and the Na
 ---
 In 2026 the S&P 500 returned **+7.4%**, the Nasdaq-100 returned **+8.6%**, and my portfolio returned **+22.6%**. A return only means something next to the alternative. That alternative is an index fund you can buy without any effort. I outperformed both the broad market index (the S&P 500) and the benchmark index for tech stocks (the Nasdaq-100).
 
-![Bar chart of 2026 returns in US dollars: S&P 500 +7.4%, Nasdaq-100 +8.6%, my portfolio +22.6%](/images/my-2026-results-1-returns-2026-v3.jpg)
+![Bar chart of 2026 returns in US dollars: S&P 500 +7.4%, Nasdaq-100 +8.6%, my portfolio +22.6%](/images/my-2026-results-1-returns-2026-v3.jpg "no caption")
 
 Still, a good year proves almost nothing about skill, and I'll explain why.
 
@@ -14,7 +14,7 @@ A quick word on who I am: I started as a professional trader in Amsterdam and no
 
 Many Dutch people cycle to work, and the Netherlands is a windy country. With the same effort, your average speed on the way to work could be 25 km/h one day and 15 km/h the next. Same effort, different result. The difference comes from how strong the wind is and which way it blows.
 
-![Two cyclists with the same effort: 25 km/h with a tailwind, 15 km/h with a headwind](/images/my-2026-results-2-cyclist-wind-v2.jpg)
+![Two cyclists with the same effort: 25 km/h with a tailwind, 15 km/h with a headwind](/images/my-2026-results-2-cyclist-wind-v2.jpg "no caption")
 
 For the cyclist, the wind that day is luck. For an investor, it's simply unclear whether a short-term result comes from luck or skill. To be statistically confident that an investor who beats the market by 2% a year is skilled and not lucky, you need about 50 to 60 years of results. That estimate comes from the investment firm IFA, based on academic research into fund returns.
 
@@ -28,9 +28,12 @@ So, in short: I beat the market in 2026. Whether that was skill or luck, nobody 
 
 But judging your own process has its own traps. First, after a win every process looks good, and after a loss you always find a mistake. Second, you find your own reasoning convincing, simply because it's yours. Third, a weak process that gets lucky a few times feels like a strong one, and that's when people start taking more risk. Finally, a good process can lose money for years, so you may give it up at exactly the wrong moment.
 
-![Four things a single good year can't give you: a system, probabilities, feedback and time](/images/my-2026-results-3-four-steps.jpg)
+So how do you judge a process honestly? You need four things:
 
-So how do you judge a process honestly? First, you need a system: write down why you buy before you know the outcome, so you can't rewrite it later. Second, you need probabilities: put a number on what you expect, so you can be scored over many decisions, not just one win. Third, you need feedback: someone else who looks at your reasoning. Finally, you need time: enough decisions, and the bad years too, because the wind always turns at some point.
+1. **A system.** Write down why you buy before you know the outcome, so you can't rewrite it later.
+2. **Probabilities.** Put a number on what you expect, so you can be scored over many decisions, not just one win.
+3. **Feedback.** Let someone else look at your reasoning.
+4. **Time.** You need enough decisions, and the bad years too, because the wind always turns at some point.
 
 Put together, this gives you something a single good year never can: a repeatable system. Because your reasons are written down, you can read back exactly what you thought and why. Because your expectations have numbers, you can check your forecasts with simple statistics: do the things you call 70% likely actually happen about 70% of the time? And because your thinking is on paper, peers can review it regularly, not just once. You stop judging yourself on one result, and start judging yourself on a record.
 

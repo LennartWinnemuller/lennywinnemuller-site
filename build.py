@@ -610,15 +610,17 @@ def captioned_images(body_html):
     # takes that paragraph as its caption.
     def fig(m):
         src, alt, cap = m.group(1), m.group(2), None
-        if not alt and m.group(3):
-            cap = m.group(4)
+        if m.group('nocap'):
+            return f'<figure class="figure"><img src="{src}" alt="{alt}" loading="lazy"></figure>'
+        if not alt and m.group(4):
+            cap = m.group(5)
             alt = html.escape(html.unescape(re.sub(r'<[^>]+>', '', cap)))
         elif alt:
             cap = alt
-        rest = m.group(3) if m.group(3) and cap != m.group(4) else ''
+        rest = m.group(4) if m.group(4) and cap != m.group(5) else ''
         return (f'<figure class="figure"><img src="{src}" alt="{alt}" loading="lazy">'
                 + (f'<figcaption>{cap}</figcaption>' if cap else '') + '</figure>' + rest)
-    body_html = re.sub(r'<p><img src="([^"]+)" alt="([^"]*)"></p>(\n<p><em>((?:(?!</?p>).)*?)</em></p>)?', fig, body_html)
+    body_html = re.sub(r'<p><img src="([^"]+)" alt="([^"]*)"(?P<nocap> data-caption="off")?></p>(\n<p><em>((?:(?!</?p>).)*?)</em></p>)?', fig, body_html)
     return re.sub(r'</div></figure>\n<p><em>((?:(?!</?p>).)*?)</em></p>', r'</div><figcaption>\1</figcaption></figure>', body_html)
 
 

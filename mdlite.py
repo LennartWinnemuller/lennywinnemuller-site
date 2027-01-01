@@ -39,6 +39,8 @@ def _inline(t):
     # A backslash before * _ [ ] shows the character itself instead of formatting.
     t = re.sub(r'\\([*_\[\]])', lambda m: ESC[m.group(1)], t)
     t = html.escape(t, quote=False)
+    # ![alt](src "no caption"): the description stays as alt text but is not shown under the picture.
+    t = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\s+"no caption"\)', r'<img src="\2" alt="\1" data-caption="off">', t)
     t = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)', r'<img src="\2" alt="\1">', t)
     t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', r'<a href="\2">\1</a>', t)
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
