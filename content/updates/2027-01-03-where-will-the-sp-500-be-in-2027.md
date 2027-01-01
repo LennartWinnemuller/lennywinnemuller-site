@@ -8,7 +8,7 @@ description: Wall Street gives you five exact targets for 2027, none with a prob
 ---
 Every December, the big banks publish where they think the S&P 500 will end next year. This year was no different. And every year, most of those targets miss.
 
-That doesn't mean forecasting the market is pointless. It means a single number is the wrong format. On December 22 I gave a presentation about this for the [Bear Bull Traders](https://bearbulltraders.com) community, and this article is the written version: why one target is not a forecast, what really moves the market in one year, and how I come to my own number for 2027 in four steps.
+That doesn't mean forecasting the market is pointless. It means a single number is the wrong format. A number without a probability doesn't tell you how sure the forecaster is, so you can't weigh it before, or judge it fairly after. On December 22 I gave a presentation about this for the [Bear Bull Traders](https://bearbulltraders.com) community, and this article is the written version: why one target is not a forecast, what really moves the market in one year, and how I come to my own number for 2027 in four steps.
 
 One thing up front: predicting the index is not my specialty. I spend most of my time researching individual companies. But "where will the market be next year?" is the question everyone asks in December, and it is a good way to show how I put a probability on any uncertain question. So read this as a worked example of the method, not as a call on the market.
 
