@@ -124,14 +124,37 @@ My forecast:
 
 > **79% chance that the S&P 500 ends 2027 above 7,349.** Made on December 22, 2026, scored on December 31, 2027.
 
-How does that compare with the market? From the prices of S&P 500 index options at the close of December 31, 2026, you can work out what the market pays for "above 7,265.61 at the end of 2027": about **68%**. I say 79%. Option prices also include a premium for risk, so 68% is not a pure forecast, but it is the closest thing to the market's own number. At the end of 2027, we'll know who was closer.
-
 To score it I use the Brier score: the squared difference between my probability and what happened. 0 is perfect, 1 is completely wrong, so lower is better.
 
 - If the S&P 500 ends higher, my score is 0.04. A coin flip (50%) would score 0.25.
 - If it ends lower, my score is 0.62. Worse than the coin flip.
 
 One forecast proves nothing. I can be right for the wrong reasons, or wrong with good reasoning. A hundred forecasts start to show whether you have skill. That's why, from January 1, 2027, I log my forecasts publicly, misses included, on my [forecast page](/forecasts/).
+
+## What does the market say?
+
+The banks' targets don't come with a probability. The options market does, if you know where to look.
+
+An option is a contract on where the S&P 500 will be on a certain date. A call pays out if the index ends above a certain level, a put pays out if it ends below. Take two options with almost the same level and compare their prices. The difference tells you how much investors pay for "above" and how much for "below". That ratio is the market's probability.
+
+These are the prices of S&P 500 index options that expire on December 31, 2027, at the close of December 31, 2026 (the middle of bid and ask):
+
+| | Level 7,250 | Level 7,275 | Difference |
+|---|---|---|---|
+| Calls (pay out if higher) | 697.60 | 681.50 | 16.10 |
+| Puts (pay out if lower) | 404.15 | 411.80 | 7.65 |
+
+Raising the level by 25 points makes the call 16.10 cheaper and the put 7.65 more expensive. So investors value "above" about twice as much as "below". Chance of higher: 16.10 / (16.10 + 7.65) = **about 68%**.
+
+Here is how that compares, and how each number would score at the end of 2027:
+
+| | Chance of higher | Brier if higher | Brier if lower |
+|---|---|---|---|
+| Me | 79% | 0.04 | 0.62 |
+| Options market | 68% | 0.10 | 0.46 |
+| History since 1950 | 74% | 0.07 | 0.55 |
+
+Two things to keep in mind. Option prices include a premium for risk: investors pay extra for protection against a fall, which pushes the market's number down a little. So 68% is not a pure forecast, but it is the closest thing to the market's own number. And I'm 11 points more optimistic than the market. If the S&P 500 ends higher, my score beats the market's. If it ends lower, the market wins. At the end of 2027, we'll know who was closer.
 
 ## What this means for long-term investing
 
