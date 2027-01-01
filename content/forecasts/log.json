@@ -1,3 +1,18 @@
 {
-  "forecasts": []
+  "forecasts": [
+    {
+      "id": "2027-001",
+      "type": "binary",
+      "date": "2027-01-03",
+      "question": "Will the S&P 500 end 2027 above 7,265.61 (the 2026 close)?",
+      "category": "Markets",
+      "probability": 79,
+      "benchmark": 68,
+      "benchmark_label": "market",
+      "resolves": "2027-12-31",
+      "resolution": "Yes if the official S&P 500 (SPX) close on the last trading day of 2027 is above 7,265.61. Benchmark: chance implied by SPX options expiring Dec 31, 2027, at the Dec 31, 2026 close. First made on Dec 22, 2026 against 7,349.",
+      "outcome": "open",
+      "source": "https://lennartwinnemuller.com/updates/where-will-the-sp-500-be-in-2027/"
+    }
+  ]
 }
