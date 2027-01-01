@@ -367,6 +367,6 @@ svg .bv { fill: var(--ink); font-size: 12px; font-weight: 600; }
 .table-wrap { overflow-x: auto; margin: 1.5em 0; }
 table.prose-table { width: 100%; border-collapse: collapse; font: 400 .95rem/1.45 var(--sans); }
 table.prose-table th, table.prose-table td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hair); }
-table.prose-table thead th { font-size: .8rem; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--rule); }
+table.prose-table thead th { font-size: .95rem; color: var(--ink); font-weight: 700; padding-top: 4px; border-bottom: 2px solid var(--rule); }
 table.prose-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.prose-table tr.total td, table.prose-table strong { font-weight: 600; }

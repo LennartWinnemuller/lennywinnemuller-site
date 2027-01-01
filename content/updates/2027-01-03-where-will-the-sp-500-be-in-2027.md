@@ -10,6 +10,8 @@ Every December, the big banks publish where they think the S&P 500 will end next
 
 That doesn't mean forecasting the market is pointless. It means a single number is the wrong format. On December 22 I gave a presentation about this for the [Bear Bull Traders](https://bearbulltraders.com) community, and this article is the written version: why one target is not a forecast, what really moves the market in one year, and how I come to my own number for 2027 in four steps.
 
+One thing up front: predicting the index is not my specialty. I spend most of my time researching individual companies. But "where will the market be next year?" is the question everyone asks in December, and it is a good way to show how I put a probability on any uncertain question. So read this as a worked example of the method, not as a call on the market.
+
 The S&P 500 is an index of about 500 of the largest US companies. It ended 2026 at 7,265.61, up 6.1% for the year. That is the level I use for this forecast. (In my presentation on December 22 I used the close of December 21, 7,349.)
 
 So here is the question: **will the S&P 500 end 2027 above 7,265.61?**
@@ -72,7 +74,7 @@ This is the method I use for every forecast, whether it's about the stock market
 3. **Think in scenarios.** What else could happen?
 4. **Commit and keep score.** What is my number, and was I right?
 
-This is a simple model, on purpose. Predicting the index is not my specialty: I spend most of my time researching individual companies. So I only included the factors I think matter most. The lesson here is the method, not the exact number.
+This is a simple model, on purpose: I only included the factors I think matter most. The lesson here is the method, not the exact number.
 
 ### Step 1: the base rate
 
@@ -92,7 +94,9 @@ The pre-election number looks attractive, but 19 years is a small sample, and th
 
 ### Step 2: adjust in small steps
 
-The trick is to only adjust for things where I see it differently from the market. What everyone already knows is already in the price.
+The trick is to only adjust for things where I see it differently from the market. What everyone already knows is already in the price. If I agree with the market, the factor gets 0 points, however important it is.
+
+I also keep each step small. Most news is already priced in, and a view that clearly beats the market is rare. So a weak signal moves my number 1 or 2 points, a strong one 3 to 5. Anything bigger needs evidence I almost never have.
 
 | Factor | What the market expects | My view | Points |
 |---|---|---|---|
@@ -102,7 +106,20 @@ The trick is to only adjust for things where I see it differently from the marke
 | Risks | Iran, inflation, high interest rates | I don't know better than the market | 0 |
 | **My number** | | | **79%** |
 
-Iran, inflation and high rates are real risks, but I don't know better than the market how they'll play out. So they don't move my number. That brings me from 74% to **79%**. These points are my own judgement. That's why I keep score.
+**Earnings: +3.** The market already expects a strong year, so "earnings will grow" is not a reason to move. My reason is where the growth comes from. The money the largest tech companies spend on AI is revenue for many other companies: chipmakers, but also power, cooling, networking and construction. And more and more companies outside tech are starting to use AI to cut costs, which shows up in their margins. I think that spread is not fully in the estimates yet. The argument against: analysts usually start the year too optimistic and cut their estimates as the year goes on. That's why it's +3 and not more.
+
+**Valuation: +2.** Chip stocks trade at lower multiples than their growth would suggest, as if investors expect AI spending to peak soon and then fall, like a classic chip cycle. I think growth slows, but lasts longer than that. Training AI models was the first wave. Using them, at companies and in everyday products, is the next one, and it needs a lot of computing power too. If investors slowly come to believe this, they pay more for the same earnings. The argument against: the market as a whole is already expensive (see the CAPE above), so there is less room for valuations to rise. That's why it's only +2.
+
+**Risks: 0.** Iran and the oil price, inflation that doesn't come down and interest rates that stay high are real risks. Each of them could turn the mood in a few weeks. But everyone knows about them, they are in the price, and I don't know better than the market how they'll play out. So they don't move my number. Instead, they show up in step 3, in the scenarios where the mood turns.
+
+That brings me from 74% to **79%**. These points are my own judgement. That's why I keep score.
+
+**What would change my mind.** I write down in advance what would make me lower my number, so I can't explain it away later:
+
+- Analysts cut their 2027 earnings estimates for several months in a row.
+- The big tech companies lower their AI spending plans.
+- The oil price jumps and stays high because of a conflict in the Middle East.
+- Inflation rises again and the Fed raises interest rates.
 
 ### Step 3: think in scenarios
 
