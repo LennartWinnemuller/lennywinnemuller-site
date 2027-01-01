@@ -96,7 +96,7 @@ The pre-election number looks attractive, but 19 years is a small sample, and th
 
 The trick is to only adjust for things where I see it differently from the market. What everyone already knows is already in the price. If I agree with the market, the factor gets 0 points, however important it is.
 
-I also keep each step small. Most news is already priced in, and a view that clearly beats the market is rare. So a weak signal moves my number 1 or 2 points, a strong one 3 to 5. Anything bigger needs evidence I almost never have.
+I also keep each step small. Most news is already priced in, and a view that clearly beats the market is rare. In Philip Tetlock's research, the best forecasters also tend to adjust in many small steps rather than a few big jumps.
 
 | Factor | What the market expects | My view | Points |
 |---|---|---|---|
@@ -112,7 +112,7 @@ I also keep each step small. Most news is already priced in, and a view that cle
 
 **Risks: 0.** Iran and the oil price, inflation that doesn't come down and interest rates that stay high are real risks. Each of them could turn the mood in a few weeks. But everyone knows about them, they are in the price, and I don't know better than the market how they'll play out. So they don't move my number. Instead, they show up in step 3, in the scenarios where the mood turns.
 
-That brings me from 74% to **79%**. These points are my own judgement. That's why I keep score.
+That brings me from 74% to **79%**. How big a step is that? In odds, 74% is about 2.8 to 1 and 79% about 3.8 to 1. So all my adjustments together count as evidence that is only about 1.3 times more likely in an up year than in a down year: a weak signal, on purpose. These points are my own judgement. That's why I keep score.
 
 **What would change my mind.** I write down in advance what would make me lower my number, so I can't explain it away later:
 
