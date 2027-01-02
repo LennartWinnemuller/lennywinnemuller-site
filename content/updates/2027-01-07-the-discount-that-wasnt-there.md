@@ -6,7 +6,7 @@ description: I wrote "without insider risk, it seems a steal", and that afternoo
 ---
 > *"Without insider risk, it seems a steal."*
 
-I wrote that line in a chat with a fellow trader on January 1, 2027, about a bet I was looking at. In that one sentence I saw both the discount and the risk that made it disappear. That same afternoon, I bought. The next day I had lost.
+I wrote that line in a chat with a fellow trader on January 1, 2027, about a bet I was looking at. In that one sentence I saw both the discount and the risk that made it disappear. That same afternoon, I bought. That evening, I had lost.
 
 Losing is part of this. What bothers me is how I lost. Investors make this mistake all the time.
 
