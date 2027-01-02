@@ -6,60 +6,36 @@ url: your-stock-is-down-25
 seo_title: "Your Stock Is Down 25%: What to Ask Before You Buy or Sell"
 description: Should you buy more or sell when a stock you own drops? Neither, until you know why. Five questions to ask first, with Netflix, Meta, Intel and Amazon as examples.
 ---
-The stock you own is down 25%.
+If you feel fear, the crowd calls you a newbie. If you stay confident, the same crowd calls you experienced. But both are reading the price as a signal: *Sell, it's falling. Buy, it's cheaper.* Either way, they let the price decide. Neither stops to understand the decline.
 
-If you feel fear, the crowd calls you a beginner. If you stay calm and buy more, the same crowd calls you experienced. "It's on sale."
+**Did the company get worse, or only the price?** That is the question you need to answer.
 
-But look closer. Both are reading the price as a signal. Sell, it's falling. Buy, it's cheaper. Neither stops to ask the only question that matters: *did the company get worse, or only the price?*
+A falling price isn't an answer. It's a question: what might the market know that I don't? The more convinced you are, the harder it is to ask. That's why you need a method, not more conviction.
 
-If you can't answer that, fear isn't the problem. And confidence isn't the solution.
+## Before the price falls
 
-A falling price isn't an answer. It's a question: *what might the market know that I don't?* The more convinced you are, the harder it is to ask. That's why you need a method, not more conviction.
+The work starts when you buy. Write down four things:
 
-## Should you buy more or sell when a stock drops?
+- Why you're buying, in two or three reasons.
+- Your number: what you think the company is worth, and how much growth that assumes.
+- What the current price already expects.
+- What would change your mind.
 
-Neither, until you know why it fell. If only the price dropped and the business is fine, a lower price can be a real opportunity. If the reason you bought is broken, a lower price is not a discount, and buying more ("averaging down") just makes the mistake bigger. The five questions below help you find out which one it is.
+It takes one page. That page is your structure for the day the stock is down 25%.
 
-## Why conviction gets in the way
+## When the price falls
 
-Two well-known mental habits make this question hard, and they hit experienced investors as much as beginners.
+Should you buy more or sell? Neither, until you know why it fell. If only the price dropped and the business is fine, a lower price can be a real opportunity. If a reason you bought is broken, buying more just makes the mistake bigger.
 
-**Anchoring.** We start from a number and adjust too little when things change ([Tversky and Kahneman, 1974](https://pubmed.ncbi.nlm.nih.gov/17835457/)). For investors, the anchor is usually the price they paid, or the value they once calculated. Bought at 100, now at 75? It *feels* 25% cheap. But 100 was only a number from before the news.
+So stop, and find out why. First, what fell: only this stock, or the sector and the whole market too? Second, what changed: the market, the company, the mood, or does someone know something you don't? Third, what does the new price expect? Fourth, what is the best argument against you? Only then, fifth, recalculate your own number and compare it with the price.
 
-**Confirmation bias.** We look for what fits our story and explain away what doesn't ([Nickerson, 1998](https://pages.ucsd.edu/~cmckenzie/nickersonConfirmationBias.pdf)). If the stock rises, I was right. If it falls, it's a bargain. Nothing the market does can change my mind. That's not conviction. That's a closed door.
+If you can't answer these questions, you're not ready to buy or sell.
 
-You can't think your way out of these in the moment. When a price is falling, you won't feel calm, and you can't trust feeling sure either. That's why you write your rules down in advance. A rule doesn't make you immune. But it gives you something to check.
-
-## Before you buy: write down four things
-
-When you buy, write down:
-
-1. **Why I'm buying**, in two or three reasons.
-2. **My number:** what I think it's worth, and what growth goes with that.
-3. **What the price expects.** This is a reverse DCF in plain words: not "what is it worth?", but "what growth does this price assume?"
-4. **What would change my mind.**
-
-Takes ten minutes. Saves you from your future self.
-
-## When the price falls: five questions
-
-1. **What fell?** Only this stock, or everything?
-2. **What changed?** The market, the company, the mood, or does someone know more than I do?
-3. **What does the price expect now?**
-4. **What's the best argument against me?**
-5. **What's my number now?** Only then compare it with the price.
-
-Then go back to what you wrote down when you bought. Not to your old number. To your *reasons*. If a reason broke, the number goes with it.
-
-## Not every headline
-
-Updating doesn't mean reacting to every headline. Decide in advance what would make you look again, like quarterly results or a guidance cut, and ignore the rest. When that moment comes, work through the five questions.
-
-Most of the time, the right move will still be to do nothing. That's fine. Doing nothing after checking is very different from doing nothing because you didn't look.
+This doesn't mean reacting to every headline. Decide in advance what would make you look again, and ignore the rest. When that moment comes, work through the five questions. Often, the right move will still be to do nothing. But now you'll know why.
 
 ## Four examples
 
-Here's how that looked for four well-known falls. I picked them knowing how they ended, a luxury you won't have. So read them as practice, not as proof.
+Here's how the questions looked for four well-known falls. I picked them knowing how they ended, a luxury you won't have. So read them as practice, not as proof.
 
 - **Netflix, April 2022.** Paid subscribers fell by 200,000 in a quarter, the first loss since 2011 ([Al Jazeera](https://www.aljazeera.com/economy/2022/4/20/netflix-suffers-first-subscriber-loss-in-a-decade)). *The company changed.* Still, the stock later hit a record high after ads and a crackdown on password sharing ([Forbes](https://www.forbes.com.au/news/investing/netflix-stock-hits-record-high-amid-password-crackdown/)). A broken reason doesn't mean a dead company. It means you redo your number.
 - **PayPal, February 2022.** Net new accounts fell 33% in 2021, and the goal of 750 million accounts by 2025 was dropped ([Payments Dive](https://www.paymentsdive.com/news/paypal-scraps-account-growth-goal/618158/)). *The growth story changed.*
