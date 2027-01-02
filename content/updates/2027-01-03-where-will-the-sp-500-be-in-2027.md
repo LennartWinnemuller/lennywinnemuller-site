@@ -2,7 +2,7 @@
 title: "Where will the S&P 500 be at the end of 2027? I have a probability, not a target."
 date: 2027-01-03
 url: where-will-the-sp-500-be-in-2027
-image: /images/sp500-2027-79-percent-dots-7265.jpg
+image: /images/sp500-2027-79-percent-dots-jan.jpg
 thumb: /images/sp500-2027-thumb-green.jpg
 description: "Wall Street gives you five exact targets for 2027, none with a probability. Without one, you can't base a decision on them. And you can never calculate the quality of the forecaster or the forecasting firm. Here is my full analysis, my number (79%), and my public score."
 ---
