@@ -1,5 +1,5 @@
 ---
-title: "Where will the S&P 500 be at the end of 2027? How to put a probability on this year's market"
+title: "Where will the S&P 500 be at the end of 2027? I have a probability, not a target."
 date: 2027-01-03
 url: where-will-the-sp-500-be-in-2027
 image: /images/sp500-2027-79-percent-dots-7265.jpg
