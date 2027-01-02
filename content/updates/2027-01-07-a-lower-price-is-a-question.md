@@ -2,7 +2,7 @@
 title: A lower price is a question, not a discount
 date: 2027-01-07
 url: a-lower-price-is-a-question
-description: If you liked it at 100, you must love it at 60? The more convinced you are, the more a falling price looks like a bargain, and the less you ask why. How to question a price instead of ignoring it or obeying it.
+description: If you liked it at 100, you must love it at 60? Only if the one number your investment depends on is still intact. How to question a falling price, with Netflix, PayPal, Meta and Intel as examples.
 ---
 There's a saying among investors: *"If you liked it at 100, you must love it at 60."*
 
@@ -30,31 +30,45 @@ But my 86% was from before the warning. If you give the warning even a 50/50 cha
 
 This forecast wasn't in my public log beforehand, so it doesn't count toward my score. I'm sharing it because it shows the mechanism so clearly: I didn't ignore the price, and I didn't fear it. I let it flatter me.
 
-## The solution: question the price
+## The solution: know the one number
 
-Don't ignore the price. Don't obey it. Question it.
+Don't ignore the price. Don't obey it. Question it. And the fastest way to question a price is this:
 
-When something you own, or want to own, drops sharply, work through five questions:
+**Know the one number your investment depends on. When the price falls, check that number first.**
 
-1. **What fell?** This stock, its sector, or the whole market?
-2. **What changed?** The market (rates, a sell-off), the company (customers, margins, guidance), the mood (headlines, panic), or does someone know more than I do? In stocks, that last one is rarely an insider. It's usually someone who legally did more homework.
-3. **What does the price expect now?** This is a reverse DCF in plain words: not "what is it worth?", but "what growth does this price assume?"
-4. **What is the best argument against me?** Write it down as if you believed it.
-5. **What is my number now?** Only after the first four.
+**1. Find your number.** Finish this sentence when you buy: *"I own this because ___ keeps ___."* For example: "I own Netflix because subscribers keep growing." The first blank is your number: subscribers, users, accounts, margin.
 
-One important detail: go back to your *reasons*, not your number. Compare what happened with what you wrote down when you bought. Your old number was built on those reasons. If a reason broke, the number goes with it.
+**2. Write down your doubt level.** Also when you buy, write down what would make you doubt: "If subscribers stop growing for two quarters, my story is in trouble." Now you've decided in advance, while you're calm.
 
-And no, this doesn't mean reacting to every headline. Most investors don't have the time, and nervous updating is its own mistake. Set a fixed check, for example every quarter, and decide in advance which events make you look earlier: an earnings report, a guidance cut, or a fall well beyond the market (say 20%, as an example). Often, updating your number means doing nothing at all.
+**3. When the price falls, open the latest quarterly results.** Not the headlines, not social media. Find your number and compare the last four quarters.
 
-## An example: Meta in 2022
+**4. Then one of two things is true:**
 
-In February 2022, Meta reported the first decline in daily users on record and said Apple's privacy changes would cost it about $10 billion in revenue that year. The stock fell more than 20% in a day ([CNBC](https://www.cnbc.com/2022/02/03/facebook-shares-plummet-22percent-after-reporting-weak-guidance.html)). In October it fell another 24%, to its lowest price since 2016, down more than 61% for the year. Revenue was shrinking, profit had halved, and the metaverse division had lost $9.4 billion in nine months ([CNBC](https://www.cnbc.com/amp/2022/10/27/meta-stock-falls-23percent-on-earnings-miss-analyst-downgrades.html)).
+- **Your number is intact.** Then the fall is about something else: the whole market, the mood, costs, interest rates. Figure out which. Then compare price and value: does the price already assume the worst? That's the question a reverse DCF answers: not "what is it worth?", but "what does this price expect?"
+- **Your number is broken.** Then lower your own estimate *before* you look at the price again. Only if the price is still below your new, lower value is there a discount.
 
-Run the questions. *What fell?* Mostly Meta itself, far more than the market. *What changed?* The company: slower ads, rising costs. *What did the price expect?* Very little, for a company that was still earning billions every quarter. *Best argument against?* The core business was shrinking and management kept spending. *New number?* That came down to one question: would the spending come down?
+That's also the honest answer to "if you liked it at 100, you must love it at 60." Only if your number is still intact.
 
-In 2023 it did, and the stock had its best year ever ([CNBC](https://www.cnbc.com/2023/12/18/metas-stock-wrapping-up-record-year-spurred-by-cost-cuts.html)). That's easy to see in hindsight. At the time, it was a real bet on one specific question. But that's the point: the questions turned a vague "it's cheap" into something you could actually check.
+## Four examples
 
-Compare Wirecard. In 2019 the Financial Times reported alleged accounting fraud, and the stock started falling. Anyone who treated every drop as a bargain was buying into a warning. In June 2020, the auditor couldn't find €1.9 billion in cash, and the shares collapsed ([CNBC](https://www.cnbc.com/2020/06/19/wirecards-future-is-in-doubt-as-accounting-scandal-deepens.html)). Same signal, a falling price. Opposite meaning.
+Here are four well-known falls, with the number an investor could have checked at the time.
+
+- **Netflix, April 2022. Number: paid subscribers.** It lost 200,000 in the first quarter, its first loss since 2011, and expected to lose 2 million more. *Broken: lower your estimate first.*
+- **PayPal, February 2022. Number: new active accounts.** Net new accounts fell 33% in 2021, the goal of 750 million by 2025 was dropped, and 4.5 million fake accounts were removed. *Broken: the growth story was weaker.*
+- **Meta, October 2022. Number: daily active people.** Still growing: 2.93 billion, up 4% in a year. *Intact: the fall came from costs, up 19%.*
+- **Intel, 2022 to 2024. Number: gross margin.** 55.4% in 2021, then 42.6%, 40.0% and 32.7%. *Broken, and breaking further every year.*
+
+Sources: [Netflix](https://www.aljazeera.com/economy/2022/4/20/netflix-suffers-first-subscriber-loss-in-a-decade) · [PayPal](https://www.paymentsdive.com/news/paypal-scraps-account-growth-goal/618158/) · [Meta](https://sec.gov/Archives/edgar/data/1326801/000132680122000105/meta09302022-exhibit991.htm) · Intel [2021](https://www.intc.com/news-events/press-releases/detail/1522/intel-reports-fourth-quarter-and-full-year-2021-financial), [2022-2023](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-24-000008/q423_earningsrelease.htm), [2024](https://www.intc.com/news-events/press-releases/detail/1726/intel-reports-fourth-quarter-and-full-year-2024-financial-results)
+
+Meta is the interesting one. People were still using its apps more every year. The fall was about spending: costs were up 19% while revenue shrank. You didn't have to predict that Zuckerberg would cut costs. You only had to ask whether the price already assumed he never would. In 2023 he did, and the stock had its best year ever ([CNBC](https://www.cnbc.com/2023/12/18/metas-stock-wrapping-up-record-year-spurred-by-cost-cuts.html)).
+
+Intel shows the other side. The margin kept falling for three years, and so did the price. Anyone who bought only because it was cheaper waited a long time. When the stock finally rose sharply in 2025, it was on new events: a new CEO, deep cost cuts, and investments from the US government, SoftBank and Nvidia ([Yahoo Finance](https://finance.yahoo.com/news/why-intel-stock-soared-84-141000828.html)). That's a new story, not the old number recovering.
+
+To be fair: I picked these examples with hindsight. A healthy number doesn't guarantee a recovery, and a broken number doesn't mean a company never comes back. The number doesn't give you the answer. It tells you which question to ask.
+
+## Not every headline
+
+This doesn't mean reacting to every piece of news. Most investors don't have the time, and nervous updating is its own mistake. Check your number every quarter, when the results come out, and decide in advance which events make you look earlier: a guidance cut, a big acquisition, or a fall well beyond the market (say 20%, as an example). Often, checking your number means doing nothing at all.
 
 ## Where this fits in how I decide
 
