@@ -100,6 +100,19 @@ def numbered(items, cls='numbered'):
     return f'<ol class="{cls}">{li}</ol>'
 
 
+def rules_list(items, cls='numbered two-up rules'):
+    """Numbered rules: the title and a one-line summary, the full text (unchanged) behind a click."""
+    li = ''
+    for c in items:
+        short = str(c.get('short') or '').strip()
+        if short:
+            li += (f'<li><span><b>{e(c["title"])}</b>{e(short)}'
+                   f'<details class="rule-full"><summary>Full rule</summary><p>{e(c["text"])}</p></details></span></li>')
+        else:
+            li += f'<li><span><b>{e(c["title"])}</b>{e(c["text"])}</span></li>'
+    return f'<ol class="{cls}">{li}</ol>'
+
+
 def columns(items, label_key=None):
     """Items side by side, separated by thin vertical rules, like newspaper columns."""
     out = ''
@@ -755,10 +768,24 @@ def benchmark_cell(r):
     return f'{r["m"] * 100:.0f}% <span class="muted">{e(label)}</span>'
 
 
+def source_link(r):
+    """Link to where the forecast was published: my own article ("analysis") or a post on X."""
+    url = str(r.get('source') or '').strip()
+    if not url:
+        return ''
+    own = url.startswith('/') or url.startswith(SITE)
+    if own:
+        url = url[len(SITE):] if url.startswith(SITE) else url
+        return f'<a class="src" href="{e(url)}">Read my analysis →</a>'
+    return f'<a class="src" href="{e(url)}" rel="noopener" target="_blank">Post on X →</a>'
+
+
 def question_cell(r):
-    src = f' <a class="src" href="{e(r["source"])}" rel="noopener" target="_blank">post</a>' if str(r.get('source') or '').strip() else ''
+    why = str(r.get('why') or '').strip()
+    link = source_link(r)
+    why = f'<span class="why">{e(why)} {link}</span>' if why else (f'<span class="why">{link}</span>' if link else '')
     rule = f'<span class="rule">{e(r["resolution"])}</span>' if str(r.get('resolution') or '').strip() else ''
-    return f'<th scope="row">{e(r["question"])}{src}{rule}</th>'
+    return f'<th scope="row">{e(r["question"])}{why}{rule}</th>'
 
 
 def mark(hit):
@@ -884,6 +911,49 @@ def proof_list():
     return f'<ul class="proofs">{items}</ul>{more}'
 
 
+def how_to_read(fc):
+    """Short explanation for new readers at the top of the forecast page."""
+    text = str(fc.get('how_text') or '').strip()
+    if not text:
+        return ''
+    terms = ''.join(f'<div><dt>{e(t["title"])}</dt><dd>{e(t["text"])}</dd></div>' for t in fc.get('how_terms') or [])
+    terms = f'<dl class="how-terms">{terms}</dl>' if terms else ''
+    return f'<div class="how-to-read"><h2>{e(fc.get("how_title") or "How to read this page")}</h2><p>{e(text)}</p>{terms}</div>'
+
+
+def later_sections(rows, binary, done):
+    """Resolved forecasts, calibration, ranges and scores per month/category: each section only appears once it has something to show."""
+    out = ''
+    if done:
+        out += f'''
+  <section>
+    <div class="wrap">
+      {sec_head('Resolved, misses included')}
+      {forecast_table(done, True)}
+    </div>
+  </section>
+'''
+    blocks = []
+    if any(r['o'] is not None for r in binary):
+        blocks.append(f"<div>{sec_head('Calibration')}{calibration_chart(binary)}</div>")
+    if any(r['type'] == 'range' for r in rows):
+        blocks.append(f"<div>{sec_head('Range forecasts')}{range_table(rows)}</div>")
+    if any(r['brier'] is not None for r in binary):
+        month = lambda m: datetime.date.fromisoformat(m + '-01').strftime('%B %Y')
+        blocks.append(f"<div>{sec_head('Score per month')}{group_table(binary, resolved_month, 'Month resolved', month, '')}</div>")
+        blocks.append(f"<div>{sec_head('Score per category')}{group_table(binary, lambda r: str(r.get('category') or 'Other'), 'Category', str, '')}</div>")
+    for i in range(0, len(blocks), 2):
+        pair = blocks[i:i + 2]
+        out += f'''
+  <section>
+    <div class="wrap{' two-text' if len(pair) == 2 else ''}">
+      {''.join(pair)}
+    </div>
+  </section>
+'''
+    return out
+
+
 def build_forecasts():
     fc = C['forecasts']
     rows = FORECASTS
@@ -898,17 +968,22 @@ def build_forecasts():
     clv = [r for r in binary if r['clv'] is not None]
     clv_share = f'{sum(r["clv"] for r in clv) / len(clv) * 100:.0f}%' if clv else '–'
     misses = sum(1 for r in binary if r['hit'] is False) + sum(1 for r in rows if r['type'] == 'range' and r['hit'] is False)
-    board = (f'<div class="lead-stat">{skill}</div>'
-             f'<div><b>{fmt_num(sc["brier"])}</b>My Brier<span>Market {fmt_num(sc["market"])} · lower is better</span></div>'
-             f'<div><b>{len(open_rows)} · {len(done)}</b>Open · resolved<span>{misses} misses, all still listed</span></div>'
-             f'<div><b>{clv_share}</b>Positive CLV<span>Price moved my way after logging · n = {len(clv)}</span></div>')
+    # Scores only show once there is something to score; until then the board says what is open.
+    board = f'<div class="lead-stat">{skill}</div>'
+    if sc['n']:
+        board += f'<div><b>{fmt_num(sc["brier"])}</b>My Brier<span>Market {fmt_num(sc["market"])} · lower is better</span></div>'
+    board += f'<div><b>{len(open_rows)} · {len(done)}</b>Open · resolved<span>{misses} misses, all still listed</span></div>'
+    if clv:
+        board += f'<div><b>{clv_share}</b>Positive CLV<span>Price moved my way after logging · n = {len(clv)}</span></div>'
+    board_cls = 'scoreboard' + ('' if sc['n'] and clv else ' short')
     last = max([r['date'] for r in rows] + [str(r.get('resolved_on') or '') for r in rows if r.get('resolved_on')]) if rows else None
     head = f'''
   <section class="pagehead">
     <div class="wrap">
       <p class="kicker">{e(fc['eyebrow'])}</p>
       <h1>{e(fc['title'])}</h1>
-      <p class="deck">{e(fc['intro'])}</p>'''
+      <p class="deck">{e(fc['intro'])}</p>
+      {how_to_read(fc)}'''
     if not rows:
         # Before the first forecast: one clear start block instead of a row of empty sections.
         x = f' or on <a href="{e(S["x"])}" rel="noopener" target="_blank">X</a>' if S.get('x') else ''
@@ -927,8 +1002,8 @@ def build_forecasts():
 '''
     else:
         body = head + f'''
-      <div class="scoreboard">{board}</div>
-      <p class="muted small">Skill vs market above zero means my probabilities beat the market price at the time of the forecast; the 90% range shows how much of that could be luck. Last change to the log: {fmt_date(last)}. Data: <a href="/forecasts/log.json">JSON</a> · <a href="/forecasts/log.csv">CSV</a></p>
+      <div class="{board_cls}">{board}</div>
+      <p class="muted small">{'Skill vs market above zero means my probabilities beat the market price at the time of the forecast; the 90% range shows how much of that could be luck.' if sc['n'] else 'Scores appear here as soon as the first question resolves.'} Last change to the log: {fmt_date(last)}. Data: <a href="/forecasts/log.json">JSON</a> · <a href="/forecasts/log.csv">CSV</a></p>
     </div>
   </section>
 
@@ -939,39 +1014,7 @@ def build_forecasts():
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      {sec_head('Resolved, misses included')}
-      {forecast_table(done, True)}
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap two-text">
-      <div>
-        {sec_head('Calibration')}
-        {calibration_chart(binary)}
-      </div>
-      <div>
-        {sec_head('Range forecasts')}
-        {range_table(rows)}
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap two-text">
-      <div>
-        {sec_head('Score per month')}
-        {group_table(binary, resolved_month, 'Month resolved', lambda m: datetime.date.fromisoformat(m + '-01').strftime('%B %Y'), 'The monthly score appears here as soon as the first questions resolve.')}
-      </div>
-      <div>
-        {sec_head('Score per category')}
-        {group_table(binary, lambda r: str(r.get('category') or 'Other'), 'Category', str, 'Geopolitics, macro, markets: the split appears once questions resolve.')}
-      </div>
-    </div>
-  </section>
-
+{later_sections(rows, binary, done)}
   <section class="follow-sec">
     <div class="wrap">{follow_box()}</div>
   </section>
@@ -982,7 +1025,7 @@ def build_forecasts():
     <div class="wrap">
       {sec_head(fc['rules_title'])}
       <p class="muted small">Published {fmt_date(fc['rules_date'])}. Any change to these rules is dated and announced here.</p>
-      {numbered(fc['rules'], 'numbered two-up')}
+      {rules_list(fc['rules'])}
     </div>
   </section>
 
@@ -1006,7 +1049,7 @@ def build_forecasts():
     shutil.copy(os.path.join(HERE, 'content', 'forecasts', 'log.json'), os.path.join(OUT, 'forecasts', 'log.json'))
     import csv
     cols = ['id', 'type', 'date', 'question', 'category', 'probability', 'benchmark', 'benchmark_label', 'closing', 'low', 'high', 'unit',
-            'resolves', 'resolution', 'outcome', 'actual', 'resolved_on', 'source']
+            'resolves', 'resolution', 'outcome', 'actual', 'resolved_on', 'source', 'why']
     clean = lambda v: fmt_num(v, 4).replace('–', '').replace('−', '-')
     with open(os.path.join(OUT, 'forecasts', 'log.csv'), 'w', encoding='utf-8', newline='') as fh:
         w = csv.writer(fh)

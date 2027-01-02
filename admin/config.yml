@@ -67,7 +67,8 @@ collections:
               - { label: "Outcome (Yes/No: yes or no; Range: resolved)", name: outcome, widget: select, options: [open, "yes", "no", resolved, void], default: open }
               - { label: "Range: actual value (only for ranges)", name: actual, widget: number, value_type: float, required: false }
               - { label: "Resolved on (fill in with the outcome)", name: resolved_on, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
-              - { label: "Link to the post on X (optional)", name: source, widget: string, required: false }
+              - { label: "Link to the post on X or to my article (optional)", name: source, widget: string, required: false }
+              - { label: "Why, in one sentence (optional)", name: why, widget: string, required: false, hint: "Shown under the question, with a link to the post or article above. Written when the forecast is logged." }
 
   - name: pages
     label: Pages
@@ -211,6 +212,15 @@ collections:
           - { label: "Small line above the title", name: eyebrow, widget: string }
           - { label: Title, name: title, widget: string }
           - { label: Intro, name: intro, widget: text }
+          - { label: "How to read this page: title", name: how_title, widget: string, required: false }
+          - { label: "How to read this page: text", name: how_text, widget: text, required: false, hint: "Leave empty to hide the box." }
+          - label: "How to read this page: terms"
+            name: how_terms
+            widget: list
+            required: false
+            fields:
+              - { label: Term, name: title, widget: string }
+              - { label: Explanation, name: text, widget: string }
           - { label: "Before the first forecast: title", name: start_title, widget: string, required: false }
           - { label: "Before the first forecast: text", name: start_text, widget: text, required: false }
           - { label: "Rules: section title", name: rules_title, widget: string }
@@ -220,7 +230,8 @@ collections:
             widget: list
             fields:
               - { label: Title, name: title, widget: string }
-              - { label: Text, name: text, widget: text }
+              - { label: "Short version (one sentence, always visible)", name: short, widget: string, required: false }
+              - { label: "Full text (behind 'Full rule')", name: text, widget: text }
           - { label: "Check it yourself: title", name: verify_title, widget: string }
           - { label: "Check it yourself: text", name: verify_text, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
           - *seo_title
