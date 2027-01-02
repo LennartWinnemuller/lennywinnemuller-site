@@ -60,10 +60,19 @@ def video(video_id):
 
 
 def markdown(text):
-    out, para, lst, quote = [], [], None, []
+    out, para, lst, quote, tbl = [], [], None, [], []
 
     def flush():
-        nonlocal para, lst, quote
+        nonlocal para, lst, quote, tbl
+        if tbl:
+            # A Markdown table: header row, a |---| divider row, then body rows.
+            rows = [[c.strip() for c in r.strip().strip('|').split('|')] for r in tbl]
+            head, body = rows[0], [r for r in rows[1:] if not all(re.match(r'^:?-{3,}:?$', c) for c in r)]
+            num = lambda c: ' class="num"' if re.match(r'^[-+−~]?[\d$][\d.,%x×$ ]*%?$', c) else ''
+            html = '<div class="table-wrap"><table class="prose-table"><thead><tr>' + ''.join(f'<th>{_inline(c)}</th>' for c in head) + '</tr></thead><tbody>'
+            html += ''.join('<tr>' + ''.join(f'<td{num(c)}>{_inline(c)}</td>' for c in r) + '</tr>' for r in body)
+            out.append(html + '</tbody></table></div>')
+            tbl = []
         if para:
             # A line ending in a backslash (how the editor writes Shift+Enter) is a line break.
             text = ' '.join(x[:-1].rstrip() + '\x00' if x.endswith('\\') else x for x in para)
@@ -90,6 +99,13 @@ def markdown(text):
         ul = re.match(r'^[-*+]\s+(.*)$', s)
         ol = re.match(r'^(\d+)[.)]\s+(.*)$', s)
         yt = YOUTUBE.match(s)
+        if s.startswith('|') and s.endswith('|'):
+            if not tbl:
+                flush()
+            tbl.append(s)
+            continue
+        if tbl:
+            flush()
         if re.match(r'^(-{3,}|\*{3,}|_{3,})$', s):
             # A line of three or more dashes is a divider.
             flush()
