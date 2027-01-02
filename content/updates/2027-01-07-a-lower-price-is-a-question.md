@@ -2,7 +2,8 @@
 title: A lower price is a question, not a discount
 date: 2027-01-07
 url: a-lower-price-is-a-question
-description: A stock you own falls 25%. Fear calls you a beginner, confidence calls you experienced. Both let the price decide. What to write down before you buy, five questions for when it falls, and how I apply it to Amazon.
+seo_title: "Stock dropped? Buy more or sell: 5 questions to ask first"
+description: Should you buy more or sell when a stock you own drops? Neither, until you know why. Five questions to ask first, with Netflix, Meta, Intel and Amazon as examples.
 ---
 The stock you own is down 25%.
 
@@ -13,6 +14,10 @@ But look closer. Both are reading the price as a signal. Sell, it's falling. Buy
 If you can't answer that, fear isn't the problem. And confidence isn't the solution.
 
 A falling price isn't an answer. It's a question: *what might the market know that I don't?* The more convinced you are, the harder it is to ask. That's why you need a method, not more conviction.
+
+## Should you buy more or sell when a stock drops?
+
+Neither, until you know why it fell. If only the price dropped and the business is fine, a lower price can be a real opportunity. If the reason you bought is broken, a lower price is not a discount, and buying more ("averaging down") just makes the mistake bigger. The five questions below help you find out which one it is.
 
 ## Why conviction gets in the way
 
@@ -60,7 +65,7 @@ Here's how that looked for four well-known falls. I picked them knowing how they
 - **Meta, October 2022.** Daily users were still growing, up 4% to 2.93 billion. Costs were up 19% ([Meta](https://sec.gov/Archives/edgar/data/1326801/000132680122000105/meta09302022-exhibit991.htm)). *The users didn't change, the spending did.* You didn't have to predict the cost cuts. You only had to ask whether the price already assumed they'd never come. In 2023 they came, and the stock had its best year ever ([CNBC](https://www.cnbc.com/2023/12/18/metas-stock-wrapping-up-record-year-spurred-by-cost-cuts.html)).
 - **Intel, 2022 to 2024.** Gross margin went from 55.4% in 2021 to 32.7% in 2024 ([2021](https://www.intc.com/news-events/press-releases/detail/1522/intel-reports-fourth-quarter-and-full-year-2021-financial), [2024](https://www.intc.com/news-events/press-releases/detail/1726/intel-reports-fourth-quarter-and-full-year-2024-financial-results)). *The business changed, year after year.* Buying because it got cheaper meant a long wait.
 
-## Applying it: Amazon
+## Worked example: Amazon and AWS growth
 
 Now a live one. I own Amazon. This is not investment advice, and it's not a price target. It's how I put a number on my reason.
 

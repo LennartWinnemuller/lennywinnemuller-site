@@ -257,6 +257,8 @@ def load_posts():
             'week': f'Week {week}, {year}',
             'title': str(m['title']).strip(),
             'description': str(m.get('description', '')).strip(),
+            # Optional title for Google and the browser tab; the headline on the page stays 'title'.
+            'seo_title': str(m.get('seo_title') or '').strip(),
             'body': markdown(body),
             'cover': str(m.get('image') or '').strip(),
             # Picture for lists and social media: the image field, or else the first image in the text.
@@ -670,7 +672,7 @@ def build_post(p):
   </article>
   {cta_band()}
 '''
-    page(p['path'], f"{p['title']} | Lennart Winnemuller", p['description'], body,
+    page(p['path'], p['seo_title'] or f"{p['title']} | Lennart Winnemuller", p['description'], body,
          active='/updates/', graph=[article, crumbs, PERSON], og_type='article', image=p['image'])
 
 
