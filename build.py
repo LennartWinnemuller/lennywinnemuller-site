@@ -259,6 +259,8 @@ def load_posts():
             'description': str(m.get('description', '')).strip(),
             # Optional title for Google and the browser tab; the headline on the page stays 'title'.
             'seo_title': str(m.get('seo_title') or '').strip(),
+        # Optional line under the headline; without it the page shows the description there.
+        'subtitle': str(m.get('subtitle') or '').strip(),
             'body': markdown(body),
             'cover': str(m.get('image') or '').strip(),
             # Picture for lists and social media: the image field, or else the first image in the text.
@@ -657,7 +659,7 @@ def build_post(p):
       <div class="wrap prose">
         <p class="kicker"><a href="/updates/">Market updates</a> · {p['week']}</p>
         <h1>{e(p['title'])}</h1>
-        <p class="deck">{e(p['description'])}</p>
+        <p class="deck">{e(p['subtitle'] or p['description'])}</p>
         <p class="byline">By <a href="/about/">Lennart Winnemuller</a> · <time datetime="{p['date']}">{p['date_label']}</time></p>
       </div>
     </header>

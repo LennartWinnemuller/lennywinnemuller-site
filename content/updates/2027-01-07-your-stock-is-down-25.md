@@ -1,8 +1,9 @@
 ---
-title: A lower price is a question, not a discount
+title: "Your Stock Is Down 25%: What to Ask Before You Buy or Sell"
+subtitle: Did the company get worse, or only the price?
 date: 2027-01-07
-url: a-lower-price-is-a-question
-seo_title: "Stock dropped? Buy more or sell: 5 questions to ask first"
+url: your-stock-is-down-25
+seo_title: "Your Stock Is Down 25%: What to Ask Before You Buy or Sell"
 description: Should you buy more or sell when a stock you own drops? Neither, until you know why. Five questions to ask first, with Netflix, Meta, Intel and Amazon as examples.
 ---
 The stock you own is down 25%.
