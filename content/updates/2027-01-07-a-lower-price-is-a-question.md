@@ -10,13 +10,11 @@ It sounds like conviction. It's actually an assumption. It assumes you were righ
 
 ## Two camps, both half right
 
-When a price falls, most people end up in one of two camps.
-
 **The believers** say: ignore the price. Benjamin Graham called the market "Mr. Market", a moody partner who offers you a different price every day. You don't have to follow his mood. True: most daily moves are noise.
 
 **The worried** say: if it's falling, something must be wrong. Also sometimes true.
 
-But look at what they have in common. The believer buys more because the price fell. The worried investor sells because the price fell. Either way, the price makes the decision.
+What they have in common: either way, the price makes the decision.
 
 ## The paradox
 
@@ -24,15 +22,15 @@ The more convinced you are, the better a lower price looks, and the less you ask
 
 If the price rises, you were right. If it falls, it's a bargain. Nothing the market does can change your mind. That's not conviction. That's a closed door.
 
-I walked through that door on January 1, 2027. I had a small bet on a prediction market that the ceasefire between Israel and Iran would still hold the next day. The market said 81%. I said 86%. After months of threats, the risk of war had become background noise to me, and I gave it too little weight. Then a large, sudden trade came in on the other side. A fellow trader flagged it as suspicious, and I sold. The price dropped to 74, and 74 against my 86% looked like a 12-point discount. So I bought back in.
+I walked through that door on January 1, 2027. I had a small bet that the ceasefire between Israel and Iran would still hold the next day. The market said 81%, I said 86%. After months of threats, the risk of war had become background noise to me. Then a large, sudden trade came in on the other side. A fellow trader flagged it as suspicious, and I sold. The price dropped to 74, and 74 against my 86% looked like a 12-point discount. So I bought back in.
 
 But my 86% was from before the warning. If you give the warning even a 50/50 chance of being real, the honest number is closer to 43%. That evening, the United States and Israel attacked Iran ([NPR](https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran)).
 
-This forecast wasn't in my public log beforehand, so it doesn't count toward my score. I'm sharing it because it shows the mechanism so clearly: I didn't ignore the price, and I didn't fear it. I let it flatter me.
+(This forecast wasn't in my public log beforehand, so it doesn't count toward my score.) I didn't ignore the price, and I didn't fear it. I let it flatter me.
 
 ## The solution: know the one number
 
-Don't ignore the price. Don't obey it. Question it. The fastest way:
+Don't ignore the price. Don't obey it. Question it:
 
 **Know the one number your investment depends on. When the price falls, check that number first.**
 
@@ -58,7 +56,7 @@ That's the honest answer to "if you liked it at 100, you must love it at 60." On
 
 Sources: [Netflix](https://www.aljazeera.com/economy/2022/4/20/netflix-suffers-first-subscriber-loss-in-a-decade) · [PayPal](https://www.paymentsdive.com/news/paypal-scraps-account-growth-goal/618158/) · [Meta](https://sec.gov/Archives/edgar/data/1326801/000132680122000105/meta09302022-exhibit991.htm) · Intel [2021](https://www.intc.com/news-events/press-releases/detail/1522/intel-reports-fourth-quarter-and-full-year-2021-financial), [2022-2023](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-24-000008/q423_earningsrelease.htm), [2024](https://www.intc.com/news-events/press-releases/detail/1726/intel-reports-fourth-quarter-and-full-year-2024-financial-results)
 
-Meta is the interesting one. People kept using its apps more. The fall was about spending. You didn't have to predict that the spending would come down. You only had to ask whether the price already assumed it never would. In 2023 it did come down, and the stock had its best year ever ([CNBC](https://www.cnbc.com/2023/12/18/metas-stock-wrapping-up-record-year-spurred-by-cost-cuts.html)).
+Meta is the interesting one. You didn't have to predict that the spending would come down. You only had to ask whether the price already assumed it never would. In 2023 it came down, and the stock had its best year ever ([CNBC](https://www.cnbc.com/2023/12/18/metas-stock-wrapping-up-record-year-spurred-by-cost-cuts.html)).
 
 ## What the number can't do
 
@@ -68,13 +66,13 @@ And the number won't tell you what the stock will do. Netflix's number broke, an
 
 What the number does tell you is whether *your reason* for owning the stock is still true. That's why you write it down before the price falls, not after.
 
-This also doesn't mean reacting to every headline. Check your number when the quarterly results come out, and decide in advance what makes you look earlier: a guidance cut, or a fall well beyond the market (say 20%, as an example). Often, checking your number means doing nothing at all.
+And you don't need to react to every headline. Check your number when quarterly results come out, plus any alarm you set in advance, like a guidance cut. Often, checking means doing nothing at all.
 
 ## A reason is a forecast without a number
 
-Here's what ties it together. "I own this because subscribers keep growing" is a forecast. It just doesn't have a number or a date.
+"I own this because subscribers keep growing" is a forecast. It just doesn't have a number or a date.
 
-Give it both: "I think there's a 70% chance revenue grows more than 10% this year." (A made-up example.) Now you can check afterwards whether you were right. And when the price falls, you know exactly what to look at.
+Give it both: "I think there's a 70% chance revenue grows more than 10% this year." (A made-up example.) Now you can check afterwards whether you were right.
 
 That's how I try to decide: start with a number, decide, update it when something changes, and check afterwards whether I was right. I do the checking in public, in my [forecast log](/forecasts/).
 
