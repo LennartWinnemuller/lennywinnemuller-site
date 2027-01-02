@@ -24,7 +24,7 @@ The experienced investor has Benjamin Graham on their side: the market is a mood
 
 Experience makes this harder, not easier. The more research you've done, the more a falling price feels like confirmation. If it rises, you were right. If it falls, it's a bargain. Nothing the market does can change your mind. That's not conviction. That's a closed door.
 
-Experience doesn't protect you from it. I walked through that door on January 1, 2027. I had a small bet that the ceasefire between Israel and Iran would still hold the next day. The market said 81%, I said 86%. After months of threats, the risk of war had become background noise to me. Then a large, sudden trade came in on the other side. A fellow trader flagged it as suspicious, and I sold. The price dropped to 74, and 74 against my 86% looked like a 12-point discount. So I bought back in.
+I walked through that door on January 1, 2027. I had a small bet that the ceasefire between Israel and Iran would still hold the next day. The market said 81%, I said 86%. After months of threats, the risk of war had become background noise to me. Then a large, sudden trade came in on the other side. A fellow trader flagged it as suspicious, and I sold. The price dropped to 74, and 74 against my 86% looked like a 12-point discount. So I bought back in.
 
 But my 86% was from before the warning. If you give the warning even a 50/50 chance of being real, the honest number is closer to 43%. That evening, the United States and Israel attacked Iran ([NPR](https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran)).
 
