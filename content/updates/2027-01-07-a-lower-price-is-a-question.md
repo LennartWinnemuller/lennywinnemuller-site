@@ -14,9 +14,7 @@ The more convinced you are, the harder it is to ask. That's why you need a metho
 
 ## Two camps, both half right
 
-Both reactions have a point. The believer can lean on Benjamin Graham, who called the market "Mr. Market": a moody partner who offers you a different price every day, whose mood you don't have to follow. Most daily moves really are noise. The beginner has a point too: prices fall for a reason more often than we like to admit.
-
-The problem isn't that either one is wrong. It's that neither one asks what actually changed.
+The believer has Benjamin Graham on their side: the market is a moody "Mr. Market", and most daily moves are noise. The beginner has a point too: prices often fall for a reason. The problem is that neither asks what actually changed.
 
 ## The paradox
 
