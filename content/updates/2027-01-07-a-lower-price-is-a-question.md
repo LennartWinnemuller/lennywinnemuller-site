@@ -4,23 +4,23 @@ date: 2027-01-07
 url: a-lower-price-is-a-question
 description: If you liked it at 100, you must love it at 60? Only if the one number your investment depends on is still intact. How to question a falling price, with Netflix, PayPal, Meta and Intel as examples.
 ---
-There's a saying among investors: *"If you liked it at 100, you must love it at 60."*
+*"If you liked it at 100, you must love it at 60."*
 
-It sounds like conviction. It's actually an assumption. It assumes you were right at 100.
+Only if you were right at 100. And a falling price is the best moment to check.
+
+Most of us don't. When a price falls, the beginner gets scared and the believer sees a discount. Both let the price decide. But a falling price isn't an answer. It's a question: what might the market know that I don't?
+
+The more convinced you are, the harder it is to ask. That's why you need a method, not more conviction.
 
 ## Two camps, both half right
 
-**The believers** say: ignore the price. Benjamin Graham called the market "Mr. Market", a moody partner who offers you a different price every day. You don't have to follow his mood. True: most daily moves are noise.
+Both reactions have a point. The believer can lean on Benjamin Graham, who called the market "Mr. Market": a moody partner who offers you a different price every day, whose mood you don't have to follow. Most daily moves really are noise. The beginner has a point too: prices fall for a reason more often than we like to admit.
 
-**The worried** say: if it's falling, something must be wrong. Also sometimes true.
-
-What they have in common: either way, the price makes the decision.
+The problem isn't that either one is wrong. It's that neither one asks what actually changed.
 
 ## The paradox
 
-The more convinced you are, the better a lower price looks, and the less you ask why it fell.
-
-If the price rises, you were right. If it falls, it's a bargain. Nothing the market does can change your mind. That's not conviction. That's a closed door.
+For the believer, every outcome confirms the story. If the price rises, they were right. If it falls, it's a bargain. Nothing the market does can change their mind. That's not conviction. That's a closed door.
 
 I walked through that door on January 1, 2027. I had a small bet that the ceasefire between Israel and Iran would still hold the next day. The market said 81%, I said 86%. After months of threats, the risk of war had become background noise to me. Then a large, sudden trade came in on the other side. A fellow trader flagged it as suspicious, and I sold. The price dropped to 74, and 74 against my 86% looked like a 12-point discount. So I bought back in.
 
