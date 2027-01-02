@@ -6,21 +6,25 @@ description: If you liked it at 100, you must love it at 60? Only if the one num
 ---
 *"If you liked it at 100, you must love it at 60."*
 
-Only if you were right at 100. And a falling price is the best moment to check.
+Only if you were right at 100.
 
-Most of us don't. When a price falls, the beginner gets scared and the believer sees a discount. Both let the price decide. But a falling price isn't an answer. It's a question: what might the market know that I don't?
+A stock falls 40%. The beginner panics: "Something is wrong." The experienced investor smiles: "It's on sale." We call the first one naive and the second one disciplined.
+
+But sometimes the beginner is right. At least they're treating the fall as news. The experienced investor has learned to ignore their fear, and sometimes they ignore the information along with it.
+
+Both let the price decide. But a falling price isn't an answer. It's a question: what might the market know that I don't?
 
 The more convinced you are, the harder it is to ask. That's why you need a method, not more conviction.
 
 ## Two camps, both half right
 
-The believer has Benjamin Graham on their side: the market is a moody "Mr. Market", and most daily moves are noise. The beginner has a point too: prices often fall for a reason. The problem is that neither asks what actually changed.
+The experienced investor has Benjamin Graham on their side: the market is a moody "Mr. Market", and most daily moves are noise. The beginner has a point too: prices often fall for a reason. The problem is that neither asks what actually changed.
 
 ## The paradox
 
-For the believer, every outcome confirms the story. If the price rises, they were right. If it falls, it's a bargain. Nothing the market does can change their mind. That's not conviction. That's a closed door.
+Experience makes this harder, not easier. The more research you've done, the more a falling price feels like confirmation. If it rises, you were right. If it falls, it's a bargain. Nothing the market does can change your mind. That's not conviction. That's a closed door.
 
-I walked through that door on January 1, 2027. I had a small bet that the ceasefire between Israel and Iran would still hold the next day. The market said 81%, I said 86%. After months of threats, the risk of war had become background noise to me. Then a large, sudden trade came in on the other side. A fellow trader flagged it as suspicious, and I sold. The price dropped to 74, and 74 against my 86% looked like a 12-point discount. So I bought back in.
+Experience doesn't protect you from it. I walked through that door on January 1, 2027. I had a small bet that the ceasefire between Israel and Iran would still hold the next day. The market said 81%, I said 86%. After months of threats, the risk of war had become background noise to me. Then a large, sudden trade came in on the other side. A fellow trader flagged it as suspicious, and I sold. The price dropped to 74, and 74 against my 86% looked like a 12-point discount. So I bought back in.
 
 But my 86% was from before the warning. If you give the warning even a 50/50 chance of being real, the honest number is closer to 43%. That evening, the United States and Israel attacked Iran ([NPR](https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran)).
 
