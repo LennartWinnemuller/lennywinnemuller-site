@@ -335,6 +335,8 @@ ul.proofs { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1px soli
 ul.proofs li { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
 ul.proofs li span:first-child { min-width: 12em; color: var(--ink); }
 ul.proofs code { font-size: .8rem; color: var(--muted); }
+.article-proofs { margin: 34px 0 10px; }
+.article-proofs h2 { font-size: 1.15rem; margin: 0 0 6px; }
 @media (max-width: 720px) {
   .scoreboard { grid-template-columns: 1fr 1fr; }
   .scoreboard > div { border-left: 0; padding-left: 0; border-bottom: 1px solid var(--hair); }
