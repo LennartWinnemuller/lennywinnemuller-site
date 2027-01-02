@@ -2,82 +2,86 @@
 title: A lower price is a question, not a discount
 date: 2027-01-07
 url: a-lower-price-is-a-question
-description: If you liked it at 100, you must love it at 60? Only if the one number your investment depends on is still intact. How to question a falling price, with Netflix, PayPal, Meta and Intel as examples.
+description: A stock you own falls 25%. Fear calls you a beginner, confidence calls you experienced. Both let the price decide. What to write down before you buy, five questions for when it falls, and how I apply it to Amazon.
 ---
-*"If you liked it at 100, you must love it at 60."*
+The stock you own is down 25%.
 
-Only if you were right at 100.
+If you feel fear, the crowd calls you a beginner. If you stay calm and buy more, the same crowd calls you experienced. "It's on sale."
 
-A stock falls 40%. The beginner panics: "Something is wrong." The experienced investor smiles: "It's on sale." We call the first one naive and the second one disciplined.
+But look closer. Both are reading the price as a signal. Sell, it's falling. Buy, it's cheaper. Neither stops to ask the only question that matters: *did the company get worse, or only the price?*
 
-But sometimes the beginner is right. At least they're treating the fall as news. The experienced investor has learned to ignore their fear, and sometimes they ignore the information along with it.
+If you can't answer that, fear isn't the problem. And confidence isn't the solution.
 
-Both let the price decide. But a falling price isn't an answer. It's a question: what might the market know that I don't?
+A falling price isn't an answer. It's a question: *what might the market know that I don't?* The more convinced you are, the harder it is to ask. That's why you need a method, not more conviction.
 
-The more convinced you are, the harder it is to ask. That's why you need a method, not more conviction.
+## Why conviction gets in the way
 
-## Two camps, both half right
+Two well-known mental habits make this question hard, and they hit experienced investors as much as beginners.
 
-The experienced investor has Benjamin Graham on their side: most daily moves are noise from a moody "Mr. Market". The beginner has a point too: prices often fall for a reason. Neither asks what actually changed.
+**Anchoring.** We start from a number and adjust too little when things change ([Tversky and Kahneman, 1974](https://pubmed.ncbi.nlm.nih.gov/17835457/)). For investors, the anchor is usually the price they paid, or the value they once calculated. Bought at 100, now at 75? It *feels* 25% cheap. But 100 was only a number from before the news.
 
-## The paradox
+**Confirmation bias.** We look for what fits our story and explain away what doesn't ([Nickerson, 1998](https://pages.ucsd.edu/~cmckenzie/nickersonConfirmationBias.pdf)). If the stock rises, I was right. If it falls, it's a bargain. Nothing the market does can change my mind. That's not conviction. That's a closed door.
 
-Experience makes this harder, not easier. The more research you've done, the more a falling price feels like confirmation. If it rises, you were right. If it falls, it's a bargain. Nothing the market does can change your mind. Psychologists call this confirmation bias: we look for what fits our story and explain away what doesn't ([Nickerson, 1998](https://pages.ucsd.edu/~cmckenzie/nickersonConfirmationBias.pdf)). That's not conviction. That's a closed door.
+You can't think your way out of these in the moment. When a price is falling, you won't feel calm, and you can't trust feeling sure either. That's why you write your rules down in advance. A rule doesn't make you immune. But it gives you something to check.
 
-I walked through that door on January 1, 2027. I had a small bet that the ceasefire between Israel and Iran would still hold the next day. The market said 81%, I said 86%. After months of threats, the risk of war had become background noise to me. Then a large, sudden trade came in on the other side. A fellow trader flagged it as suspicious, and I sold. The price dropped to 74, and 74 against my 86% looked like a 12-point discount. So I bought back in. That fits anchoring: we start from a number and adjust too little when things change ([Tversky and Kahneman, 1974](https://pubmed.ncbi.nlm.nih.gov/17835457/)). My 86% had become the yardstick, even after the reason for it had changed. For investors, the anchor is often the price they paid.
+## Before you buy: write down four things
 
-If you give the warning even a 50/50 chance of being real, the honest number is closer to 43%. That evening, the United States and Israel attacked Iran ([NPR](https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran)).
+When you buy, write down:
 
-(This forecast wasn't in my public log beforehand, so it doesn't count toward my score.) I didn't ignore the price, and I didn't fear it. I let it flatter me.
+1. **Why I'm buying**, in two or three reasons.
+2. **My number:** what I think it's worth, and what growth goes with that.
+3. **What the price expects.** This is a reverse DCF in plain words: not "what is it worth?", but "what growth does this price assume?"
+4. **What would change my mind.**
 
-## The solution: know the one number
+Takes ten minutes. Saves you from your future self.
 
-Don't ignore the price. Don't obey it. Question it:
+## When the price falls: five questions
 
-**Know the one number your investment depends on. When the price falls, check that number first.**
+1. **What fell?** Only this stock, or everything?
+2. **What changed?** The market, the company, the mood, or does someone know more than I do?
+3. **What does the price expect now?**
+4. **What's the best argument against me?**
+5. **What's my number now?** Only then compare it with the price.
 
-**1. Find your number.** When you buy, finish this sentence: *"I own this because ___ keeps ___."* For example: "I own Netflix because subscribers keep growing." The first blank is your number.
+Then go back to what you wrote down when you bought. Not to your old number. To your *reasons*. If a reason broke, the number goes with it.
 
-**2. Write down your doubt level.** "If subscribers stop growing for two quarters, I start doubting."
+## Not every headline
 
-**3. When the price falls, open the latest quarterly results.** Not the headlines. Find your number and compare the last four quarters.
+Updating doesn't mean reacting to every headline. Decide in advance what would make you look again, like quarterly results or a guidance cut, and ignore the rest. When that moment comes, work through the five questions.
 
-**4. Then one of two things is true:**
-
-- **Your number is intact.** The fall is about something else: the market, the mood, costs, rates. Then ask whether the price already assumes the worst. That's a reverse DCF in plain words: not "what is it worth?", but "what does this price expect?"
-- **Your number is broken.** Lower your own estimate *before* you look at the price again. Only if the price is still below your new value is there a discount.
-
-So yes, love it at 60. But only if your number is still intact.
+Most of the time, the right move will still be to do nothing. That's fine. Doing nothing after checking is very different from doing nothing because you didn't look.
 
 ## Four examples
 
-- **Netflix, April 2022. Paid subscribers.** Lost 200,000 in a quarter, the first loss since 2011. *Broken.*
-- **PayPal, February 2022. New active accounts.** Net new accounts down 33% in 2021, the goal of 750 million by 2025 dropped. *Broken.*
-- **Meta, October 2022. Daily active people.** Still growing: 2.93 billion, up 4% in a year. *Intact. The fall came from costs, up 19%.*
-- **Intel, 2022 to 2024. Gross margin.** 55.4% in 2021, then 42.6%, 40.0% and 32.7%. *Broken, and breaking further.*
+Here's how that looked for four well-known falls. I picked them knowing how they ended, a luxury you won't have. So read them as practice, not as proof.
 
-Sources: [Netflix](https://www.aljazeera.com/economy/2022/4/20/netflix-suffers-first-subscriber-loss-in-a-decade) · [PayPal](https://www.paymentsdive.com/news/paypal-scraps-account-growth-goal/618158/) · [Meta](https://sec.gov/Archives/edgar/data/1326801/000132680122000105/meta09302022-exhibit991.htm) · Intel [2021](https://www.intc.com/news-events/press-releases/detail/1522/intel-reports-fourth-quarter-and-full-year-2021-financial), [2022-2023](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-24-000008/q423_earningsrelease.htm), [2024](https://www.intc.com/news-events/press-releases/detail/1726/intel-reports-fourth-quarter-and-full-year-2024-financial-results)
+- **Netflix, April 2022.** Paid subscribers fell by 200,000 in a quarter, the first loss since 2011 ([Al Jazeera](https://www.aljazeera.com/economy/2022/4/20/netflix-suffers-first-subscriber-loss-in-a-decade)). *The company changed.* Still, the stock later hit a record high after ads and a crackdown on password sharing ([Forbes](https://www.forbes.com.au/news/investing/netflix-stock-hits-record-high-amid-password-crackdown/)). A broken reason doesn't mean a dead company. It means you redo your number.
+- **PayPal, February 2022.** Net new accounts fell 33% in 2021, and the goal of 750 million accounts by 2025 was dropped ([Payments Dive](https://www.paymentsdive.com/news/paypal-scraps-account-growth-goal/618158/)). *The growth story changed.*
+- **Meta, October 2022.** Daily users were still growing, up 4% to 2.93 billion. Costs were up 19% ([Meta](https://sec.gov/Archives/edgar/data/1326801/000132680122000105/meta09302022-exhibit991.htm)). *The users didn't change, the spending did.* You didn't have to predict the cost cuts. You only had to ask whether the price already assumed they'd never come. In 2023 they came, and the stock had its best year ever ([CNBC](https://www.cnbc.com/2023/12/18/metas-stock-wrapping-up-record-year-spurred-by-cost-cuts.html)).
+- **Intel, 2022 to 2024.** Gross margin went from 55.4% in 2021 to 32.7% in 2024 ([2021](https://www.intc.com/news-events/press-releases/detail/1522/intel-reports-fourth-quarter-and-full-year-2021-financial), [2024](https://www.intc.com/news-events/press-releases/detail/1726/intel-reports-fourth-quarter-and-full-year-2024-financial-results)). *The business changed, year after year.* Buying because it got cheaper meant a long wait.
 
-Meta is the interesting one. You didn't have to predict that the spending would come down. You only had to ask whether the price already assumed it never would. In 2023 it came down, and the stock had its best year ever ([CNBC](https://www.cnbc.com/2023/12/18/metas-stock-wrapping-up-record-year-spurred-by-cost-cuts.html)).
+## Applying it: Amazon
 
-## What the number can't do
+Now a live one. I own Amazon. This is not investment advice, and it's not a price target. It's how I put a number on my reason.
 
-Honestly: I picked these examples knowing how they ended. You won't have that luxury.
+**My reason:** AWS, Amazon's cloud business, keeps growing fast.
 
-And the number won't tell you what the stock will do. Netflix's number broke, and the stock still went on to a record high, helped by ads and a crackdown on password sharing ([Forbes](https://www.forbes.com.au/news/investing/netflix-stock-hits-record-high-amid-password-crackdown/)). Intel's stock only jumped in 2025 on new events, like a new CEO and outside investments ([Yahoo Finance](https://finance.yahoo.com/news/why-intel-stock-soared-84-141000828.html)).
+**Where it stands:** in the third quarter of 2026, AWS grew 39%, its fastest in years. Amazon expects to invest about $220 billion in 2026, mostly in AI and data centers. The stock still fell about 7% after the results, partly on worries about that spending ([Amazon](https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx), [Vested](https://vestedfinance.com/blog/us-stocks/amazon-falls-7-after-q3-2026-earnings-aws-surges-39-as-operating-margin-hits-record-high/)).
 
-What the number does tell you is whether *your reason* for owning the stock is still true. That's why you write it down before the price falls, not after.
+So was that fall the company, or only the price? My reason got stronger. The price got worried.
 
-You don't need to react to every headline. Check your number when quarterly results come out. Often, that means doing nothing at all.
+**The strongest case against me:** AWS has been here before. Growth was around 40% at the end of 2021 ([CNBC](https://www.cnbc.com/2022/02/03/amazon-web-services-earnings-q4-2021.html)) and fell to 12% by mid-2023 ([TechCrunch](https://techcrunch.com/2023/08/04/aws-revenue-growth-dropped-to-12-in-q2-but-company-remains-optimistic-about-cloud-biz/)). High growth can slow down fast.
 
-## A reason is a forecast without a number
+**My forecast:** will AWS grow faster in the fourth quarter of 2027 than the 39% of the third quarter of 2026? My probability: **[__]%**.
 
-"I own this because subscribers keep growing" is a forecast. It just doesn't have a number or a date.
+That's a reason with a number and a date. In a year, I'll know whether I was right. It's the same idea as my [forecast log](/forecasts/): a number, a date, and checking afterwards. And if the stock falls before then, I know exactly what to check first.
 
-Give it both: "I think there's a 70% chance revenue grows more than 10% this year." (A made-up example.) Now you can check it later.
+## Experience only teaches if you survive it
 
-That's how I try to decide: start with a number, decide, update it when something changes, and check afterwards whether I was right. I do the checking in public, in my [forecast log](/forecasts/).
+People say this all comes with experience. That's true. But experience only teaches you if you survive long enough to learn from it.
 
-A lower price is not a discount. It's a question. The more sure you are, the more carefully you should answer it.
+That's why you need structure around it. Risk management, so one mistake doesn't end the lesson. And writing down your numbers, because a number you wrote down can become a lesson. A feeling you had can't.
 
-Learning to invest with this kind of structure is what my [1:1 program](/program/) is about. You can start with a [free intro call](https://calendly.com/lenny-peakcapitaltrading).
+A lower price is not a discount. It's a question.
+
+That structure is what I teach. If you want to learn it, have a look at my [1:1 program](/program/), or start with a [free intro call](https://calendly.com/lenny-peakcapitaltrading).
