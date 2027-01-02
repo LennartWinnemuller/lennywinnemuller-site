@@ -38,12 +38,21 @@ Here's how to put a number on a warning sign. It's easiest with odds instead of 
 
 86% means odds of about 6 to 1 that the ceasefire holds. Now ask: *how much more likely would I see that sudden trade if the ceasefire was about to break, compared to if it would hold?*
 
-I can't know the real answer. So take two assumptions, just to illustrate:
+I can't know the real answer. So take three assumptions, just to illustrate:
 
 - **Twice as likely.** The odds halve, from 6 to 1 to about 3 to 1. That's roughly **75%**. At 74 cents, the bargain is practically gone.
 - **Three times as likely.** The odds drop to about 2 to 1. That's roughly **67%**. At 74 cents, I'm now paying too much.
+- **Five times as likely.** The odds drop to about 1.2 to 1. That's roughly **55%**. At 74 cents, I'm paying far too much.
 
-In neither case was there a 12-point discount. The gap only existed because I skipped this step.
+In none of these cases was there a 12-point discount. The gap only existed because I skipped this step.
+
+## Why this market deserved a heavy weight
+
+Which factor is right depends on the market. And this is the prediction-market lesson I take from it: in a market about a military decision, inside information is a real danger. An attack is planned in advance, and many people know about it before it happens: in the military, in government, among allies. Some of them may trade on it.
+
+So in this kind of market, a large and sudden trade against the consensus deserves more weight than in most markets. Not twice as likely, but closer to three or five times. My probability should have come down a lot, not stayed at 86%.
+
+To be clear: I don't know whether this trader knew anything. And picking the right factor is always easier in hindsight. But the question of who could know more than me should have been part of my number from the start.
 
 And the price drop itself? If someone knew an attack was coming, you'd expect more selling and a falling price. So the fall from 79 to 74 didn't weaken the warning. It fit it.
 
@@ -67,7 +76,7 @@ Sources: [Strahilevitz, Odean and Barber, 2011 (study)](https://www.psychologyto
 
 You like a company. You think it's worth about $100 a share. It trades at $90, then drops to $75 on news. It feels like a 25% discount.
 
-But that's your old number against a new price. The price of a stock is the market's expectation of the future, and it just went down for a reason. Maybe the market is overreacting, and that's your chance. Or maybe the news means the business is worth less than you thought: lower margins, a lost customer, a guidance cut. If the company is now worth $75 to you, there is no discount at all.
+But that's your old number against a new price. The price of a stock is the market's expectation of the future, and it just went down for a reason. Maybe the market is overreacting, and that's your chance. Or maybe the news means the business is worth less than you thought: lower margins, a lost customer, a guidance cut. If the company is now worth $75 to you, there is no discount at all. So before you buy, ask who is on the other side of your trade, and what they might know that you don't.
 
 This is how investors end up in a **value trap**: a stock that looks cheaper and cheaper, while the business behind it keeps getting worse. Each drop looks like a bigger discount, because the investor keeps measuring it against a value that has quietly gone out of date.
 
