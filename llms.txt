@@ -11,6 +11,7 @@
 - Instagram: https://www.instagram.com/lennartwinnemuller/
 - X: https://x.com/TradingwLenny
 - LinkedIn: https://www.linkedin.com/in/lennartwinnemuller
+- Substack (newsletter): https://lennartwinnemuller.substack.com
 
 ## Market updates
 - Articles for long-term investors that explain what moves the markets, from company news to geopolitics, and how to think about it in probabilities. Education only: no tips, no advice.
@@ -20,7 +21,7 @@
 {{UPDATES}}
 
 ## Forecast log
-- Public log of Lennart's probability forecasts on markets, macro and geopolitics, logged before the outcome with the market price at that moment, misses included, scored with Brier and skill score against the market, and timestamped with OpenTimestamps and the Wayback Machine. Starts 1 January 2027.
+- Public log of Lennart's probability forecasts on markets, macro and geopolitics, logged before the outcome with the market price at that moment, misses included, scored with Brier and skill score against the market, and timestamped with OpenTimestamps and the Wayback Machine.
 - https://lennartwinnemuller.com/forecasts/ (data: https://lennartwinnemuller.com/forecasts/log.json)
 - Portfolio: his own long-term portfolio against the S&P 500 (total return), year by year, in percentages only, USD and EUR. Results only, no holdings or trades. Education, not advice: https://lennartwinnemuller.com/portfolio/
 
