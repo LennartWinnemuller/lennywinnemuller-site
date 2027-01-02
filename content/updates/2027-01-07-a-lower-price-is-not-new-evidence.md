@@ -16,13 +16,13 @@ I thought it was closer to 86%. My reasoning: there were no concrete signs of an
 
 ## The warning sign
 
-A few hours later, someone placed a large, sudden trade on the other side. The size and the timing stood out. Maybe this person knew something I didn't. I couldn't know, but I took it seriously and sold my position at 79 cents.
+Not long after, someone placed a large, sudden trade on the other side. The size and the timing stood out. Maybe this person knew something I didn't. I couldn't know, but I took it seriously and sold my position at 79 cents.
 
 That was a good decision. Not because I knew what would happen, but because new information had come in, and I updated on it.
 
 ## The mistake
 
-Then the price fell to 74 cents. And I thought: that's a good price. Maybe the big trade wasn't inside information after all. I bought back in, with a smaller position. My plan was to sell again if the price bounced back to 82.
+Then the price fell to 74 cents. And I thought: that's a good price. Maybe the big trade meant nothing after all. I bought back in, with a smaller position. My plan was to sell again if the price bounced back to 82.
 
 Then I went out to dinner. When I came back, the United States and Israel had attacked Iran, and Iran had fired missiles at Israel. The ceasefire was over, and so was my bet.
 
