@@ -40,7 +40,8 @@ def _inline(t):
     t = re.sub(r'\\([*_\[\]])', lambda m: ESC[m.group(1)], t)
     t = html.escape(t, quote=False)
     t = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)', r'<img src="\2" alt="\1">', t)
-    t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', r'<a href="\2">\1</a>', t)
+    # Stars and underscores inside a link address (e.g. Wayback Machine's /web/*/) stay part of the address, not italics.
+    t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: '<a href="' + m.group(2).replace('*', '&#42;').replace('_', '&#95;') + '">' + m.group(1) + '</a>', t)
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
     t = re.sub(r'__(.+?)__', r'<strong>\1</strong>', t)
     t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', t)

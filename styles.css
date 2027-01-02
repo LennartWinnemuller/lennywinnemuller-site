@@ -413,3 +413,21 @@ svg .bv { fill: var(--ink); font-size: 12px; font-weight: 600; }
 .prose .follow form { margin: 4px 0 0; }
 .start-block .start-text { font-size: 1.08rem; line-height: 1.6; color: var(--ink); margin-top: 0; }
 .mast-top { justify-content: center; }
+
+/* forecast page: how to read, short scoreboard, reasons, rules with full text behind a click */
+.how-to-read { margin: 28px 0 4px; padding: 18px 22px; background: rgba(27,31,36,.04); border-left: 3px solid var(--accent); max-width: 46em; }
+.how-to-read h2 { font-family: var(--sans); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.how-to-read p { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--ink); }
+.how-terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 24px; margin: 14px 0 0; font-size: .86rem; line-height: 1.45; }
+.how-terms dt { font-weight: 700; color: var(--ink); }
+.how-terms dd { margin: 2px 0 0; color: var(--muted); }
+.scoreboard.short { grid-template-columns: 1.4fr 1fr; max-width: 40em; }
+table.log .why { display: block; font: 400 .9rem/1.5 var(--sans); color: var(--text); margin-top: 6px; white-space: normal; }
+table.log .why .src { margin-left: 2px; white-space: nowrap; }
+ol.rules details.rule-full { margin-top: 6px; font-size: .88rem; }
+ol.rules details.rule-full summary { cursor: pointer; color: var(--accent); font: 600 .8rem var(--sans); }
+ol.rules details.rule-full p { margin: 6px 0 0; color: var(--muted); line-height: 1.55; }
+@media (max-width: 720px) {
+  .how-terms { grid-template-columns: 1fr; }
+  .scoreboard.short { grid-template-columns: 1fr 1fr; }
+}

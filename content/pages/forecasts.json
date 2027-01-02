@@ -1,44 +1,69 @@
 {
-  "eyebrow": "Forecast log",
-  "title": "I put a number on uncertainty, publicly",
+  "eyebrow": "Forecasts",
+  "title": "My public forecast log",
   "intro": "Every forecast I make on markets, macro and geopolitics, logged before the outcome with my probability and the market price at that moment. Misses stay on the page. The score is calculated, not chosen.",
+  "how_title": "How to read this page",
+  "how_text": "I give a probability before something happens. Then we wait. Afterwards you can see whether I was right, and whether I did better than the market.",
+  "how_terms": [
+    {
+      "title": "My %",
+      "text": "My chance that the answer is Yes."
+    },
+    {
+      "title": "Market",
+      "text": "The chance the market priced in on the same day, so you can compare."
+    },
+    {
+      "title": "Brier score",
+      "text": "How far off a forecast was, from 0 (perfect) to 1. Lower is better; always saying 50% scores 0.25."
+    }
+  ],
   "rules_title": "The rules, published before the first forecast",
   "rules_date": "2026-12-19",
   "rules": [
     {
       "title": "Logged before the outcome",
+      "short": "Every forecast has a date, a clear question and my probability before the outcome is known.",
       "text": "Every forecast gets a date, a question with a clear resolution rule and date, my probability that the answer is Yes, and the market price or another benchmark at that moment."
     },
     {
       "title": "Nothing is deleted or rewritten",
+      "short": "Misses stay on the page; only the outcome is added later.",
       "text": "Misses stay. After publication only the outcome is added. A question that cannot be resolved fairly is marked void: it stays visible but is not scored."
     },
     {
       "title": "Changing my mind is a new line",
+      "short": "When I change my mind, I add a new line and both are scored.",
       "text": "When new information moves my probability, I log a new forecast with a new date. Both lines stay and both are scored, so updating has to be worth it."
     },
     {
       "title": "Scored against the market",
+      "short": "My probabilities are scored against the market price on the same day.",
       "text": "Each forecast gets a Brier score: the squared difference between my probability and the outcome (0 is perfect, 0.25 is what always saying 50% earns). The market price gets the same score. The headline number is my skill score against the market: 1 minus my Brier divided by the market's Brier. Above zero means I beat the market price. It is only shown from 30 scored forecasts, with a 90% range for how much of it could be luck."
     },
     {
       "title": "Calibration counts too",
+      "short": "When I say 80%, it should happen about 8 times out of 10.",
       "text": "Being right is not enough. When I say 80%, it should happen about 8 times out of 10. The calibration chart checks that. Range forecasts (\"80% sure it ends between X and Y\") are scored the same way: the outcome should land inside about 8 out of 10 times."
     },
     {
       "title": "Did the price move my way?",
+      "short": "I track whether the market price moved my way after I logged it.",
       "text": "For market questions I also log the price just before the market closes. If it moved towards my probability after I logged it, that counts as positive closing line value (CLV), an early sign of an edge. It is shown as a share of forecasts, never in money."
     },
     {
       "title": "Updated monthly, reviewed quarterly",
+      "short": "The score updates as questions resolve, with a review every quarter.",
       "text": "The score updates whenever a question resolves. Every month I publish the score, every quarter a review of what I got wrong and why."
     },
     {
       "title": "Timestamps I cannot change",
+      "short": "Every version of this log is timestamped, so nothing can be changed quietly.",
       "text": "Every change to this log is fingerprinted in the Bitcoin blockchain with OpenTimestamps and archived on the Wayback Machine. Forecasts are also posted on X."
     },
     {
       "title": "Education, not advice",
+      "short": "These are probabilities, not tips to buy, sell or bet.",
       "text": "These are probabilities about events, published to show how thinking in probabilities works. They are not tips to buy, sell or bet, and I publish no profit figures."
     }
   ],
